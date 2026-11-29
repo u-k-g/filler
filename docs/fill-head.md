@@ -89,16 +89,15 @@ bridges and no supports are needed. All shared numbers live in
 | Part | Qty | Material | Notes |
 | --- | --- | --- | --- |
 | Drum segment | 4 | PETG or ASA | One cavity each, 63.5 wide, pocket open on one face. 1/2 in hex hole in the centre, 3 holes for the M5 rods. Prints web-face down, no supports. ~1.08 L solid volume. Comes apart: swap one segment to retune volume or try a new cavity shape. |
-| Drum end cap, drive | 1 | PETG or ASA | 10 mm thick. Hex hole, 3 rod holes with 13 mm round counterbores 5.5 deep, so the nut and washer sit below the face and a socket fits. Press-fit hole for a 6 x 3 mm magnet at r = 60, 90 deg from the pocket (home sensor target). |
-| Drum end cap, idle | 1 | PETG or ASA | 19.5 mm thick, closes the last pocket. Hex nut pockets hold the rod nuts so they can't turn; tighten from the drive end. |
-| Shaft collar | 2 | PA12-CF | 32 mm OD, 10 wide, hex bore. M4 heat-set insert and set screw pressing on a hex flat. One against each end cap, so the drum can't slide along the shaft. Side plates need a recess for them. |
+| Drum end cap, drive | 1 | PETG or ASA | 10 mm thick. Hex hole, 3 rod holes with 13 mm round counterbores 5.5 deep, so the nut and washer sit below the face and a socket fits. Press-fit hole for a 6 x 3 mm magnet at r = 60, 90 deg from the pocket (home sensor target). 18 mm raised ring, 0.8 mm tall, around the hex hole on the outer face: it bears on the bearing's inner ring. |
+| Drum end cap, idle | 1 | PETG or ASA | 19.5 mm thick, closes the last pocket. Hex nut pockets hold the rod nuts so they can't turn; tighten from the drive end. Same 18 mm ring as the drive cap. |
 | Jaw coupling | 1 | hubs PA12-CF, spider TPU | Joins the gearbox shaft to the hex shaft. One hub keyed to the gearbox shaft, one hex. The TPU spider takes up small misalignment between gearbox and shaft. |
-| Side plate | 2 | PA12-CF or PC-CF | One design for both sides; the far side is the same part turned 180 deg about Z. 200 x 215 x 22. Flat inner face 1 mm from the drum end, which also forms the throat end wall. Press-fit bearing bore from the outside, 36 mm recess for the shaft collar, 3 mm grooves that hold the throat walls, 4 counterbored M5 holes for the 2020 cross members, 4 counterbored M5 holes for a vertical 2020 post, 8 mm hall sensor hole 1.5 mm behind the inner face (unused on the far side). |
+| Side plate | 2 | PA12-CF or PC-CF | One design for both sides; the far side is the same part turned 180 deg about Z. 200 x 215 x 22. Flat inner face 1 mm from the drum end, which also forms the throat end wall. Press-fit bearing bore from the inside, with a 1.6 mm recess so the bearing flange sits flush with the inner face and the plate holds the bearing against outward push, 3 mm grooves that hold the throat walls, 4 counterbored M5 holes for the 2020 cross members, 4 counterbored M5 holes for a vertical 2020 post, 8 mm hall sensor hole 1.5 mm behind the inner face (unused on the far side). |
 | Throat wall | 2 | PETG | 6 mm thick, x = 42..48 either side of the drum axis, z = 72..115. Ends sit in the side plate grooves. Two M3 heat-set inserts for the lip or seal. The rear wall is the same part turned 180 deg. Full-length walls split at Y = 0 to fit the bed. |
 | Scraping lip | 1 | PETG | Front wall. 3 mm strip, bottom edge an arc at drum radius + 0.5 mm, vertical slots (±4 mm) to set `lip_gap`. Perlite crushes, so a stiff lip is fine. |
 | Rear seal | 1 | TPU | Rear wall. One continuous profile: the 3 mm slotted mounting strip runs straight into a 1.2 mm flap angled 60 deg from horizontal, both flap faces carrying on from the strip's corners, leaning the way the drum surface moves, pressing 0.5 mm into the drum. Its tip rests at the pocket's rear edge when the drum is home. |
 | Hopper (test rig) | 1 | PETG | 1.5 L, 60 deg walls, 181 x 192 x 90. Skirt drops 10 mm inside the throat to locate it. The full head uses Delrin walls instead. |
-| Crank (test rig) | 1 | PETG | 90 mm arm, hex hub with an M4 set screw. Sits outboard of the drive bearing. |
+| Crank (test rig) | 1 | PETG | 90 mm arm, hex hub with an M3 × 10 set screw. Sits outboard of the drive bearing. |
 | Dump funnel | 4 | PETG | Top follows the drum radius with 2 mm clearance, outlet ~50 x 50, walls 60 deg or steeper. One per cell so a bad one reprints alone. |
 | Catch tray | 1-2 | PETG | Around the funnels, sheds to one side. |
 | Hopper corner brackets | 8 | PETG | Clamp the Delrin walls to the extrusion frame. |
@@ -116,7 +115,10 @@ metric hardware, bearings, Delrin sheet, and the hex shaft.
   size that bearings with a hex hole are sold for. It runs through the centre
   of every drum piece. The motor turns the shaft, and the hex hole makes every
   piece turn with it.
-- 2 flanged bearings with a 1/2 in hex hole, sealed, one in each side plate.
+- 2 flanged bearings with a 1/2 in hex hole, sealed, one in each side plate,
+  flange on the inside. The drum's end-cap rings bear on the bearings' inner
+  rings, so the drum is trapped between the bearings with 0.4 mm total play
+  and no collars.
   The drum hangs between them, so the gearbox only turns it and holds no
   weight.
 - 3 x M5 threaded rod, nuts and washers, on a 55 mm radius.
@@ -127,7 +129,7 @@ metric hardware, bearings, Delrin sheet, and the hex shaft.
 - Magnet, 6 x 3 mm round, press fit. A small magnet gives a sharper home
   position than the 20 x 10 x 2 bar.
 - Delrin sheet, 2 mm, for the hopper walls, 60 deg or steeper.
-- Screws: M5 for the extrusion and spacers, M4 for collars and crank, M3 for lip and seal, with heat-set
+- Screws: only M5 and M3 sizes: M5 for the extrusion, spacers and drum rods, M3 for crank, lip and seal, with heat-set
   inserts where a printed part takes a screw more than once. Plain
   zinc-plated, since the mix is dry.
 
@@ -171,11 +173,10 @@ Built so far is marked with *.
 parameters.json             * shared numbers, imported into every part
 modules/
   fill-head/
-    drum.json               * subassembly: 4 segments, end caps, collars, 3 M5 rods
+    drum.json               * subassembly: 4 segments, end caps, 3 M5 rods
     drum-segment.json       *
     drum-cap-drive.json     *
     drum-cap-idle.json      *
-    shaft-collar.json       *
     side-plate.json         * used on both sides
     fill-head.json          * drum, side plates, bearings, 360 mm shaft, 4 x 285.5 mm V-slot; throat, hopper, motor and funnels still to add
     throat-wall-*.json      full-length halves
@@ -237,8 +238,8 @@ It answers:
 - Dose repeatability: weigh 10 doses with the hopper full and 10 near empty.
   Sets `cav_vol`.
 
-Print list: 1 drum segment, 1 drive end cap, 1 idle end cap, 2 shaft
-collars, 2 side plates, 2 throat walls, 1 scraping lip, 1 rear seal (TPU),
+Print list: 1 drum segment, 1 drive end cap, 1 idle end cap,
+2 side plates, 2 throat walls, 1 scraping lip, 1 rear seal (TPU),
 1 hopper, 1 crank, 4 cross spacers.
 
 Buy list:
@@ -250,8 +251,8 @@ Buy list:
   members), M5 T-nuts and screws, corner brackets or access holes for the
   post-to-foot joints
 - M5 heat-set inserts (cross spacers)
-- M4 heat-set inserts and M4 set screws (collars, crank)
-- M3 heat-set inserts and M3 screws (lip, seal)
+- 1 M3 × 10 set screw, cup point (crank)
+- 5 short M3 heat-set inserts, 4 mm hole (4 in the throat walls, 1 crank) and 4 M3 × 8 screws with washers (lip, seal)
 - 6 x 3 mm magnet (for later, the hall sensor is not needed for the hand test)
 
 ## Full head CAD, after the test

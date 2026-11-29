@@ -205,6 +205,7 @@
       "least_face_piece_order": true,
       "link_faces": [
         [
+          "F9:start",
           "F1:side",
           "F1:top",
           "F1:bottom",
@@ -224,7 +225,8 @@
           "F5:top@F6.2",
           "F5:side@F6.2",
           "F7:top",
-          "F7:side"
+          "F7:side",
+          "F9:side:c1"
         ]
       ],
       "type": "import",
@@ -240,7 +242,7 @@
             [0.0, 0.0, 0.0, 1.0]
           ],
           "bodies": [0],
-          "items": [874]
+          "items": [928]
         }
       ]
     },
@@ -303,6 +305,7 @@
       "least_face_piece_order": true,
       "link_faces": [
         [
+          "F9:top",
           "F1:side",
           "F1:top",
           "F1:bottom",
@@ -335,7 +338,8 @@
           "F6:side:l1@F7.2",
           "F6:side:l2@F7.2",
           "F6:side:l3@F7.2",
-          "F6:side:l4@F7.2"
+          "F6:side:l4@F7.2",
+          "F9:side:c1"
         ]
       ],
       "type": "import",
@@ -351,47 +355,7 @@
             [0.0, 0.0, 0.0, 1.0]
           ],
           "bodies": [0],
-          "items": [1519]
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "name": "shaft-collar",
-      "suppressed": false,
-      "body_names": [
-        "Collar"
-      ],
-      "component": 13,
-      "least_face_piece_order": true,
-      "link_faces": [
-        [
-          "F1:side",
-          "F1:top",
-          "F1:bottom",
-          "F3:side:l4",
-          "F3:side:l3",
-          "F3:side:l2",
-          "F3:side:l1",
-          "F3:side:l6",
-          "F3:side:l5",
-          "F4:side"
-        ]
-      ],
-      "type": "import",
-      "file": "shaft-collar.json",
-      "step": "",
-      "components": [
-        {
-          "name": "shaft-collar",
-          "transform": [
-            [1.0, 0.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0, 0.0],
-            [0.0, 0.0, 1.0, 0.0],
-            [0.0, 0.0, 0.0, 1.0]
-          ],
-          "bodies": [0],
-          "items": [683]
+          "items": [1570]
         }
       ]
     },
@@ -447,12 +411,6 @@
       "id": 10,
       "identification_color_index": 2,
       "name": "drum-cap-idle",
-      "parent": 0
-    },
-    {
-      "id": 13,
-      "identification_color_index": 3,
-      "name": "shaft-collar",
       "parent": 0
     },
     {
@@ -543,32 +501,6 @@
       "grounded": false
     },
     {
-      "id": 14,
-      "component": 13,
-      "parent": 0,
-      "name": "shaft-collar:1",
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, -151.75, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
-      "id": 16,
-      "component": 13,
-      "parent": 0,
-      "name": "shaft-collar:2",
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, 141.75, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
       "id": 18,
       "component": 17,
       "parent": 0,
@@ -618,7 +550,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "62aa95e41dd49665f574dd9848edc7d09e4dc2f99b6a9bbea0b815e8b3d18ab5"
+      "file_sha256": "e513a985ae07283db23d3c787ae6f8fb80912ef9a23e6536b21692a6a984e279"
     },
     "4": {
       "path": "drum-segment.json",
@@ -640,18 +572,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "c5652910f5723f99323ddc1ad37500640baccf85a316bad5e96b71f150eb6637"
-    },
-    "13": {
-      "path": "shaft-collar.json",
-      "feature": 15,
-      "inherited": [
-        {
-          "material": "Default",
-          "faces": []
-        }
-      ],
-      "file_sha256": "f6ca0892baaa8cbb9ff17f7c31454ef46ead2bd800b35e69e2b1a0953c73acf1"
+      "file_sha256": "87e84c3196c4b6acaeb6ae99233d88164975b1368f679205878ea93bf317d7b5"
     },
     "17": {
       "path": "../off-the-shelf/m5-threaded-rod.json",
@@ -669,7 +590,6 @@
   },
   "linked_bodies_left_out": true,
   "materials": {
-    "Collar": "Default",
     "DriveCap": "Default",
     "IdleCap": "Default",
     "M5Rod": "Default",

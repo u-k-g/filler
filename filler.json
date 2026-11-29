@@ -457,25 +457,24 @@
         "Slice (drum-segment:3)",
         "Slice (drum-segment:4)",
         "IdleCap",
-        "Collar",
-        "Collar (shaft-collar:2)",
         "M5Rod",
         "M5Rod (m5-threaded-rod:2)",
         "M5Rod (m5-threaded-rod:3)",
         "SidePlate",
         "SidePlate (side-plate:2)",
-        "Bearing",
-        "Bearing (hex-flange-bearing:2)",
         "HexShaft",
         "VSlot2020",
         "VSlot2020 (vslot-2020:2)",
         "VSlot2020 (vslot-2020:3)",
-        "VSlot2020 (vslot-2020:4)"
+        "VSlot2020 (vslot-2020:4)",
+        "Bearing",
+        "Bearing (hex-flange-bearing:2)"
       ],
       "component": 1,
       "least_face_piece_order": true,
       "link_faces": [
         [
+          "F3:link:7c890dc662f88e71",
           "F3:link:bb288d7e68755524",
           "F3:link:324c64c836478259",
           "F3:link:cdec91ec85a58aa9",
@@ -495,7 +494,8 @@
           "F3:link:4a6c3f68a0424ad8",
           "F3:link:be03a1b2bead8cee",
           "F3:link:12e777a3fc17e5de",
-          "F3:link:d29c44bf715ce6b7"
+          "F3:link:d29c44bf715ce6b7",
+          "F3:link:bebd482ec5b221ae"
         ],
         [
           "F3:link:ae12c60cf77124b6",
@@ -578,6 +578,7 @@
           "F3:link:c152010b3da9c283"
         ],
         [
+          "F3:link:90e40d7c248eac6d",
           "F3:link:6e78c9084d7fd384",
           "F3:link:1df823bfda7276b9",
           "F3:link:29154cb28d20ea09",
@@ -610,31 +611,8 @@
           "F3:link:f3c08d39409d8822",
           "F3:link:7e55c96b321e095f",
           "F3:link:4ea37f814a16abd8",
-          "F3:link:f9748a8d7fdbe30c"
-        ],
-        [
-          "F3:link:1117237432249859",
-          "F3:link:fcbfd690c4957ea8",
-          "F3:link:a40fb1a514b9d374",
-          "F3:link:a4588a9655d334cf",
-          "F3:link:7eaa0d9ac07901e6",
-          "F3:link:ebe761d2db36005e",
-          "F3:link:4b0ef54ba8f2013a",
-          "F3:link:6d5b5a372effa078",
-          "F3:link:5daedc82db16b952",
-          "F3:link:aac0cc4751d34e97"
-        ],
-        [
-          "F3:link:1117237432249859",
-          "F3:link:fcbfd690c4957ea8",
-          "F3:link:a40fb1a514b9d374",
-          "F3:link:a4588a9655d334cf",
-          "F3:link:7eaa0d9ac07901e6",
-          "F3:link:ebe761d2db36005e",
-          "F3:link:4b0ef54ba8f2013a",
-          "F3:link:6d5b5a372effa078",
-          "F3:link:5daedc82db16b952",
-          "F3:link:aac0cc4751d34e97"
+          "F3:link:f9748a8d7fdbe30c",
+          "F3:link:f7dc4506482f980e"
         ],
         [
           "F3:link:f33a1159217b488d",
@@ -656,11 +634,6 @@
           "F6:link:af38c98b2f991778",
           "F6:link:af3fd68b2f9f4c3d",
           "F6:link:af38cc8b2f991c91",
-          "F6:link:fe387981f043ddbe",
-          "F6:link:bfb2b6adafa375ba",
-          "F6:link:57a080a1513107af",
-          "F6:link:5d1eca5865bf9327",
-          "F6:link:3ecbd8baed35ea2c",
           "F6:link:a3979cac39211a1d",
           "F6:link:a38296ac390eb3e1",
           "F6:link:a3979aac392116b7",
@@ -696,18 +669,18 @@
           "F6:link:a13371753c296434",
           "F6:link:5ec37bd5152b811f",
           "F6:link:103682f21f023996",
-          "F6:link:625b82756895020c"
+          "F6:link:625b82756895020c",
+          "F6:link:649f8efab5ccfa53",
+          "F6:link:8dae57967b2f9c1b",
+          "F6:link:2c9f73b13f22d5ea",
+          "F6:link:dfdcfcd57ae53b1e",
+          "F6:link:86f1a0dde2f49a1d"
         ],
         [
           "F6:link:af38ca8b2f99192b",
           "F6:link:af38c98b2f991778",
           "F6:link:af3fd68b2f9f4c3d",
           "F6:link:af38cc8b2f991c91",
-          "F6:link:fe387981f043ddbe",
-          "F6:link:bfb2b6adafa375ba",
-          "F6:link:57a080a1513107af",
-          "F6:link:5d1eca5865bf9327",
-          "F6:link:3ecbd8baed35ea2c",
           "F6:link:a3979cac39211a1d",
           "F6:link:a38296ac390eb3e1",
           "F6:link:a3979aac392116b7",
@@ -743,33 +716,12 @@
           "F6:link:a13371753c296434",
           "F6:link:5ec37bd5152b811f",
           "F6:link:103682f21f023996",
-          "F6:link:625b82756895020c"
-        ],
-        [
-          "F10:link:eb25d870dc3c9480",
-          "F10:link:d924d4f1d29cb2c5",
-          "F10:link:68286480c8e44a31",
-          "F10:link:bfb2b6adafa375ba",
-          "F10:link:fe387981f043ddbe",
-          "F10:link:ce756d86822cff9a",
-          "F10:link:ce756886822cf71b",
-          "F10:link:ce756786822cf568",
-          "F10:link:ce756a86822cfa81",
-          "F10:link:ce756b86822cfc34",
-          "F10:link:ce756e86822d014d"
-        ],
-        [
-          "F10:link:eb25d870dc3c9480",
-          "F10:link:d924d4f1d29cb2c5",
-          "F10:link:68286480c8e44a31",
-          "F10:link:bfb2b6adafa375ba",
-          "F10:link:fe387981f043ddbe",
-          "F10:link:ce756d86822cff9a",
-          "F10:link:ce756886822cf71b",
-          "F10:link:ce756786822cf568",
-          "F10:link:ce756a86822cfa81",
-          "F10:link:ce756b86822cfc34",
-          "F10:link:ce756e86822d014d"
+          "F6:link:625b82756895020c",
+          "F6:link:649f8efab5ccfa53",
+          "F6:link:8dae57967b2f9c1b",
+          "F6:link:2c9f73b13f22d5ea",
+          "F6:link:dfdcfcd57ae53b1e",
+          "F6:link:86f1a0dde2f49a1d"
         ],
         [
           "F14:link:eb25d870dc3c9480",
@@ -1072,6 +1024,32 @@
           "F17:link:3f1bf640d1e8a023",
           "F17:link:602912722d5365bb",
           "F17:link:637384976b694325"
+        ],
+        [
+          "F23:link:eb25d870dc3c9480",
+          "F23:link:d924d4f1d29cb2c5",
+          "F23:link:68286480c8e44a31",
+          "F23:link:bfb2b6adafa375ba",
+          "F23:link:fe387981f043ddbe",
+          "F23:link:ce756d86822cff9a",
+          "F23:link:ce756886822cf71b",
+          "F23:link:ce756786822cf568",
+          "F23:link:ce756a86822cfa81",
+          "F23:link:ce756b86822cfc34",
+          "F23:link:ce756e86822d014d"
+        ],
+        [
+          "F23:link:eb25d870dc3c9480",
+          "F23:link:d924d4f1d29cb2c5",
+          "F23:link:68286480c8e44a31",
+          "F23:link:bfb2b6adafa375ba",
+          "F23:link:fe387981f043ddbe",
+          "F23:link:ce756d86822cff9a",
+          "F23:link:ce756886822cf71b",
+          "F23:link:ce756786822cf568",
+          "F23:link:ce756a86822cfa81",
+          "F23:link:ce756b86822cfc34",
+          "F23:link:ce756e86822d014d"
         ]
       ],
       "type": "import",
@@ -1104,31 +1082,27 @@
             14,
             15,
             16,
-            17,
-            18,
-            19
+            17
           ],
           "items": [
-            860,
-            1672,
-            2231,
-            2766,
-            3293,
-            4658,
-            5241,
-            5689,
-            5757,
-            5826,
-            5870,
-            7450,
-            8577,
-            9050,
-            9397,
-            9716,
-            12396,
-            14481,
-            16566,
-            18651
+            927,
+            1767,
+            2326,
+            2861,
+            3388,
+            4808,
+            4876,
+            4945,
+            4989,
+            6570,
+            7700,
+            8039,
+            10718,
+            12803,
+            14888,
+            16973,
+            17457,
+            17775
           ]
         }
       ]
@@ -1235,17 +1209,9 @@
         {
           "material": "Default",
           "faces": []
-        },
-        {
-          "material": "Default",
-          "faces": []
-        },
-        {
-          "material": "Default",
-          "faces": []
         }
       ],
-      "file_sha256": "c57848d9a0b7852cc36e37bf06b899db0b2fb298be661adda3816d25223782d9"
+      "file_sha256": "b702b76675d6a35f513fc322ac61ada2dca9e4864f4e9877ab4b9561bf1b3c87"
     }
   },
   "linked_bodies_left_out": true,

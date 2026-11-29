@@ -457,8 +457,6 @@
         "Slice (drum-segment:3)",
         "Slice (drum-segment:4)",
         "IdleCap",
-        "Collar",
-        "Collar (shaft-collar:2)",
         "M5Rod",
         "M5Rod (m5-threaded-rod:2)",
         "M5Rod (m5-threaded-rod:3)"
@@ -467,6 +465,7 @@
       "least_face_piece_order": true,
       "link_faces": [
         [
+          "F3:link:167e47cfe752307e",
           "F3:link:d924d4f1d29cb2c5",
           "F3:link:68286480c8e44a31",
           "F3:link:ce16312cdb487a9d",
@@ -486,7 +485,8 @@
           "F3:link:2642c470c17b8f23",
           "F3:link:a3bde087d44d097f",
           "F3:link:65537868b230e3ab",
-          "F3:link:6a1eaddbffd0843b"
+          "F3:link:6a1eaddbffd0843b",
+          "F3:link:5986e1aecaf20b99"
         ],
         [
           "F6:link:ce16312cdb487a9d",
@@ -569,6 +569,7 @@
           "F6:link:f7a28f7ea146d0bb"
         ],
         [
+          "F12:link:5712ecbf7d0785b9",
           "F12:link:d924d4f1d29cb2c5",
           "F12:link:68286480c8e44a31",
           "F12:link:ce16312cdb487a9d",
@@ -601,31 +602,8 @@
           "F12:link:cfa5e1141bf03c96",
           "F12:link:be03b9babddfc0fd",
           "F12:link:d0989157edf57ae8",
-          "F12:link:142ae36852d514cf"
-        ],
-        [
-          "F15:link:d924d4f1d29cb2c5",
-          "F15:link:68286480c8e44a31",
-          "F15:link:ce16312cdb487a9d",
-          "F15:link:c924872a3dc853df",
-          "F15:link:c924842a3dc84ec6",
-          "F15:link:c924852a3dc85079",
-          "F15:link:c924822a3dc84b60",
-          "F15:link:c924892a3dc85745",
-          "F15:link:c924862a3dc8522c",
-          "F15:link:3ecbd8baed35ea2c"
-        ],
-        [
-          "F15:link:d924d4f1d29cb2c5",
-          "F15:link:68286480c8e44a31",
-          "F15:link:ce16312cdb487a9d",
-          "F15:link:c924872a3dc853df",
-          "F15:link:c924842a3dc84ec6",
-          "F15:link:c924852a3dc85079",
-          "F15:link:c924822a3dc84b60",
-          "F15:link:c924892a3dc85745",
-          "F15:link:c924862a3dc8522c",
-          "F15:link:3ecbd8baed35ea2c"
+          "F12:link:142ae36852d514cf",
+          "F12:link:5986e1aecaf20b99"
         ],
         [
           "F19:link:d924d4f1d29cb2c5",
@@ -655,8 +633,8 @@
             [0.0, 0.0, 1.0, 0.0],
             [0.0, 0.0, 0.0, 1.0]
           ],
-          "bodies": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-          "items": [859, 1674, 2194, 2720, 3243, 4609, 5218, 5664, 5733, 5778, 5821]
+          "bodies": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+          "items": [925, 1769, 2289, 2815, 3338, 4754, 4823, 4868, 4911]
         }
       ]
     },
@@ -675,11 +653,6 @@
           "F1:-y",
           "F1:+x",
           "F1:-z",
-          "F2:bottom",
-          "F2:side",
-          "F3:top",
-          "F3:side",
-          "F4:side",
           "F5:-z",
           "F5:+x",
           "F5:-x",
@@ -715,7 +688,12 @@
           "F14:cbore:side:0",
           "F14:bore:side:0",
           "F15:top",
-          "F15:side"
+          "F15:side",
+          "F16:bottom",
+          "F16:side",
+          "F17:bottom",
+          "F17:side",
+          "F18:side"
         ]
       ],
       "type": "import",
@@ -732,47 +710,6 @@
           ],
           "bodies": [0],
           "items": [1648]
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "name": "hex-flange-bearing",
-      "suppressed": false,
-      "body_names": [
-        "Bearing"
-      ],
-      "component": 8,
-      "least_face_piece_order": true,
-      "link_faces": [
-        [
-          "F2:top",
-          "F1:side",
-          "F1:top",
-          "F2:side",
-          "F2:bottom",
-          "F4:side:l4",
-          "F4:side:l3",
-          "F4:side:l2",
-          "F4:side:l1",
-          "F4:side:l6",
-          "F4:side:l5"
-        ]
-      ],
-      "type": "import",
-      "file": "hex-flange-bearing.json",
-      "step": "",
-      "components": [
-        {
-          "name": "hex-flange-bearing",
-          "transform": [
-            [1.0, 0.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0, 0.0],
-            [0.0, 0.0, 1.0, 0.0],
-            [0.0, 0.0, 0.0, 1.0]
-          ],
-          "bodies": [0],
-          "items": [512]
         }
       ]
     },
@@ -914,9 +851,49 @@
           "items": [2656]
         }
       ]
+    },
+    {
+      "id": 23,
+      "name": "hex-flange-bearing",
+      "suppressed": false,
+      "body_names": [
+        "Bearing"
+      ],
+      "component": 21,
+      "link_faces": [
+        [
+          "F2:top",
+          "F1:side",
+          "F1:top",
+          "F2:side",
+          "F2:bottom",
+          "F4:side:l4",
+          "F4:side:l3",
+          "F4:side:l2",
+          "F4:side:l1",
+          "F4:side:l6",
+          "F4:side:l5"
+        ]
+      ],
+      "type": "import",
+      "file": "hex-flange-bearing.json",
+      "step": "",
+      "components": [
+        {
+          "name": "hex-flange-bearing",
+          "transform": [
+            [1.0, 0.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0, 0.0],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "bodies": [0],
+          "items": [512]
+        }
+      ]
     }
   ],
-  "next_id": 21,
+  "next_id": 25,
   "components": [
     {
       "id": 1,
@@ -931,12 +908,6 @@
       "parent": 0
     },
     {
-      "id": 8,
-      "identification_color_index": 2,
-      "name": "hex-flange-bearing",
-      "parent": 0
-    },
-    {
       "id": 12,
       "identification_color_index": 3,
       "name": "hex-shaft",
@@ -947,9 +918,15 @@
       "identification_color_index": 4,
       "name": "vslot-2020",
       "parent": 0
+    },
+    {
+      "id": 21,
+      "identification_color_index": 5,
+      "name": "hex-flange-bearing",
+      "parent": 0
     }
   ],
-  "next_component_color_index": 5,
+  "next_component_color_index": 6,
   "occurrences": [
     {
       "id": 2,
@@ -987,32 +964,6 @@
         [-1.2246467991473532e-16, -1.0, 0.0, 0.0],
         [0.0, 0.0, 1.0, 0.0],
         [0.0, 142.75, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
-      "id": 9,
-      "component": 8,
-      "parent": 0,
-      "name": "hex-flange-bearing:1",
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, -164.75, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
-      "id": 11,
-      "component": 8,
-      "parent": 0,
-      "name": "hex-flange-bearing:2",
-      "transform": [
-        [-1.0, 1.2246467991473532e-16, 0.0, 0.0],
-        [-1.2246467991473532e-16, -1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, 164.75, 0.0, 1.0]
       ],
       "grounded": false
     },
@@ -1080,6 +1031,32 @@
         [-90.0, -142.75, -90.0, 1.0]
       ],
       "grounded": false
+    },
+    {
+      "id": 22,
+      "component": 21,
+      "parent": 0,
+      "name": "hex-flange-bearing:1",
+      "transform": [
+        [-1.0, 1.2246467991473532e-16, 0.0, 0.0],
+        [-1.2246467991473532e-16, -1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, -144.3375, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 24,
+      "component": 21,
+      "parent": 0,
+      "name": "hex-flange-bearing:2",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 144.3375, 0.0, 1.0]
+      ],
+      "grounded": false
     }
   ],
   "links": {
@@ -1122,17 +1099,9 @@
         {
           "material": "Default",
           "faces": []
-        },
-        {
-          "material": "Default",
-          "faces": []
-        },
-        {
-          "material": "Default",
-          "faces": []
         }
       ],
-      "file_sha256": "238adb9cd7b64c721ef1b14fdb93c60fe37b923ceaaa438729199d68ae570894"
+      "file_sha256": "5da99f4266933935420cebc4de75869c4372b3bbf79dbbcd90aef04ed5524af4"
     },
     "4": {
       "path": "side-plate.json",
@@ -1143,18 +1112,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "5659074d1ed54c29163486c13496c22fc790637bd1590487e373fa125db451cd"
-    },
-    "8": {
-      "path": "../off-the-shelf/hex-flange-bearing.json",
-      "feature": 10,
-      "inherited": [
-        {
-          "material": "Default",
-          "faces": []
-        }
-      ],
-      "file_sha256": "8a2953fe297702684722bf0e4f3ae98b991389a9b274be89c0715d8f280c9744"
+      "file_sha256": "cec4b03ed951cd98daa41b5926a30625c22d6a003d5fc456d2f6a9b2078e531e"
     },
     "12": {
       "path": "../off-the-shelf/hex-shaft.json",
@@ -1181,6 +1139,17 @@
         }
       ],
       "file_sha256": "72c24a3ec8ca01300d6ed93fe694ab1d506bde4924acf8817f896aacba5a10e6"
+    },
+    "21": {
+      "path": "../off-the-shelf/hex-flange-bearing.json",
+      "feature": 23,
+      "inherited": [
+        {
+          "material": "Default",
+          "faces": []
+        }
+      ],
+      "file_sha256": "8a2953fe297702684722bf0e4f3ae98b991389a9b274be89c0715d8f280c9744"
     }
   },
   "linked_bodies_left_out": true,

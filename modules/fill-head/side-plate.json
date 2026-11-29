@@ -1,5 +1,5 @@
 {
-  "format": "solidcraft/68",
+  "format": "solidcraft/75",
   "name": "side-plate",
   "units": "mm",
   "params": [
@@ -172,20 +172,6 @@
       "model": false
     },
     {
-      "name": "collar_d",
-      "expr": "32 mm",
-      "unit": "mm",
-      "comment": "shaft collar outside diameter",
-      "model": false
-    },
-    {
-      "name": "collar_w",
-      "expr": "10 mm",
-      "unit": "mm",
-      "comment": "shaft collar width along the shaft",
-      "model": false
-    },
-    {
       "name": "insert_d",
       "expr": "5.6 mm",
       "unit": "mm",
@@ -288,13 +274,6 @@
       "expr": "20 mm",
       "unit": "mm",
       "comment": "shaft clearance hole through the side plate",
-      "model": false
-    },
-    {
-      "name": "collar_clr",
-      "expr": "2 mm",
-      "unit": "mm",
-      "comment": "radial clearance around the shaft collar in the side plate recess",
       "model": false
     },
     {
@@ -458,6 +437,7 @@
         "d2",
         "d3"
       ],
+      "least_face_piece_order": true,
       "type": "box",
       "corner": [
         0.0,
@@ -471,72 +451,6 @@
       "centred": true
     },
     {
-      "id": 2,
-      "name": "CollarRecess",
-      "suppressed": false,
-      "param_names": [
-        "d4",
-        "d5"
-      ],
-      "participants": [
-        "SidePlate"
-      ],
-      "type": "cylinder",
-      "base": [
-        0.0,
-        "-collar_w",
-        0.0
-      ],
-      "axis": [0.0, 1.0, 0.0],
-      "radius": "(collar_d + 2*collar_clr) / 2",
-      "height": "collar_w + 1 mm",
-      "operation": "cut"
-    },
-    {
-      "id": 3,
-      "name": "BearingBore",
-      "suppressed": false,
-      "param_names": [
-        "d6",
-        "d7"
-      ],
-      "participants": [
-        "SidePlate"
-      ],
-      "type": "cylinder",
-      "base": [
-        0.0,
-        "-plate_t - 1 mm",
-        0.0
-      ],
-      "axis": [0.0, 1.0, 0.0],
-      "radius": "(brg_od + brg_fit) / 2",
-      "height": "brg_w - brg_fl_t + 1 mm",
-      "operation": "cut"
-    },
-    {
-      "id": 4,
-      "name": "ShaftHole",
-      "suppressed": false,
-      "param_names": [
-        "d8",
-        "d9"
-      ],
-      "participants": [
-        "SidePlate"
-      ],
-      "type": "cylinder",
-      "base": [
-        0.0,
-        "-plate_t - 1 mm",
-        0.0
-      ],
-      "axis": [0.0, 1.0, 0.0],
-      "radius": "(shaft_clr_d) / 2",
-      "height": "plate_t + 2 mm",
-      "operation": "cut"
-    },
-    {
       "id": 5,
       "name": "GrooveFront",
       "suppressed": false,
@@ -548,6 +462,7 @@
       "participants": [
         "SidePlate"
       ],
+      "least_face_piece_order": true,
       "type": "box",
       "corner": [
         "throat_x + wall_t/2",
@@ -572,6 +487,7 @@
       "participants": [
         "SidePlate"
       ],
+      "least_face_piece_order": true,
       "type": "box",
       "corner": [
         "-(throat_x + wall_t/2)",
@@ -596,6 +512,7 @@
       "face_names": [
         "F1:-y"
       ],
+      "least_face_piece_order": true,
       "type": "hole",
       "position": [90.0, -22.0, 105.0],
       "at": [
@@ -623,6 +540,7 @@
       "face_names": [
         "F1:-y"
       ],
+      "least_face_piece_order": true,
       "type": "hole",
       "position": [-90.0, -22.0, 105.0],
       "at": [
@@ -650,6 +568,7 @@
       "face_names": [
         "F1:-y"
       ],
+      "least_face_piece_order": true,
       "type": "hole",
       "position": [90.0, -22.0, -90.0],
       "at": [
@@ -677,6 +596,7 @@
       "face_names": [
         "F1:-y"
       ],
+      "least_face_piece_order": true,
       "type": "hole",
       "position": [-90.0, -22.0, -90.0],
       "at": [
@@ -704,6 +624,7 @@
       "face_names": [
         "F1:+y"
       ],
+      "least_face_piece_order": true,
       "type": "hole",
       "position": [70.0, 0.0, 50.0],
       "at": [
@@ -731,6 +652,7 @@
       "face_names": [
         "F1:+y"
       ],
+      "least_face_piece_order": true,
       "type": "hole",
       "position": [-70.0, 0.0, 50.0],
       "at": [
@@ -758,6 +680,7 @@
       "face_names": [
         "F1:+y"
       ],
+      "least_face_piece_order": true,
       "type": "hole",
       "position": [70.0, 0.0, -60.0],
       "at": [
@@ -785,6 +708,7 @@
       "face_names": [
         "F1:+y"
       ],
+      "least_face_piece_order": true,
       "type": "hole",
       "position": [-70.0, 0.0, -60.0],
       "at": [
@@ -811,6 +735,7 @@
       "participants": [
         "SidePlate"
       ],
+      "least_face_piece_order": true,
       "type": "cylinder",
       "base": [
         "mag_r*sin(mag_a)",
@@ -821,8 +746,74 @@
       "radius": "(hall_d) / 2",
       "height": "plate_t - hall_wall + 1 mm",
       "operation": "cut"
+    },
+    {
+      "id": 16,
+      "name": "FlangeRecess",
+      "suppressed": false,
+      "param_names": [
+        "d4",
+        "d5"
+      ],
+      "participants": [
+        "SidePlate"
+      ],
+      "type": "cylinder",
+      "base": [
+        0.0,
+        "-brg_fl_t",
+        0.0
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(brg_fl_d + 0.5 mm) / 2",
+      "height": "brg_fl_t + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 17,
+      "name": "BearingBore",
+      "suppressed": false,
+      "param_names": [
+        "d6",
+        "d7"
+      ],
+      "participants": [
+        "SidePlate"
+      ],
+      "type": "cylinder",
+      "base": [
+        0.0,
+        "-brg_w",
+        0.0
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(brg_od + brg_fit) / 2",
+      "height": "brg_w - brg_fl_t",
+      "operation": "cut"
+    },
+    {
+      "id": 18,
+      "name": "ShaftHole",
+      "suppressed": false,
+      "param_names": [
+        "d8",
+        "d9"
+      ],
+      "participants": [
+        "SidePlate"
+      ],
+      "type": "cylinder",
+      "base": [
+        0.0,
+        "-plate_t - 1 mm",
+        0.0
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(shaft_clr_d) / 2",
+      "height": "plate_t + 2 mm",
+      "operation": "cut"
     }
   ],
-  "next_id": 16,
+  "next_id": 19,
   "next_component_color_index": 0
 }

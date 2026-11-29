@@ -470,6 +470,7 @@
       "component": 1,
       "link_faces": [
         [
+          "F9:start",
           "F1:side",
           "F1:top",
           "F1:bottom",
@@ -489,7 +490,8 @@
           "F5:top@F6.2",
           "F5:side@F6.2",
           "F7:top",
-          "F7:side"
+          "F7:side",
+          "F9:side:c1"
         ]
       ],
       "type": "import",
@@ -505,7 +507,7 @@
             [0.0, 0.0, 0.0, 1.0]
           ],
           "bodies": [0],
-          "items": [874]
+          "items": [928]
         }
       ]
     },
@@ -566,6 +568,7 @@
       "component": 7,
       "link_faces": [
         [
+          "F9:top",
           "F1:side",
           "F1:top",
           "F1:bottom",
@@ -598,7 +601,8 @@
           "F6:side:l1@F7.2",
           "F6:side:l2@F7.2",
           "F6:side:l3@F7.2",
-          "F6:side:l4@F7.2"
+          "F6:side:l4@F7.2",
+          "F9:side:c1"
         ]
       ],
       "type": "import",
@@ -614,46 +618,7 @@
             [0.0, 0.0, 0.0, 1.0]
           ],
           "bodies": [0],
-          "items": [1519]
-        }
-      ]
-    },
-    {
-      "id": 12,
-      "name": "shaft-collar",
-      "suppressed": false,
-      "body_names": [
-        "Collar"
-      ],
-      "component": 10,
-      "link_faces": [
-        [
-          "F1:side",
-          "F1:top",
-          "F1:bottom",
-          "F3:side:l4",
-          "F3:side:l3",
-          "F3:side:l2",
-          "F3:side:l1",
-          "F3:side:l6",
-          "F3:side:l5",
-          "F4:side"
-        ]
-      ],
-      "type": "import",
-      "file": "shaft-collar.json",
-      "step": "",
-      "components": [
-        {
-          "name": "shaft-collar",
-          "transform": [
-            [1.0, 0.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0, 0.0],
-            [0.0, 0.0, 1.0, 0.0],
-            [0.0, 0.0, 0.0, 1.0]
-          ],
-          "bodies": [0],
-          "items": [683]
+          "items": [1570]
         }
       ]
     },
@@ -671,11 +636,6 @@
           "F1:-y",
           "F1:+x",
           "F1:-z",
-          "F2:bottom",
-          "F2:side",
-          "F3:top",
-          "F3:side",
-          "F4:side",
           "F5:-z",
           "F5:+x",
           "F5:-x",
@@ -711,7 +671,12 @@
           "F14:cbore:side:0",
           "F14:bore:side:0",
           "F15:top",
-          "F15:side"
+          "F15:side",
+          "F16:bottom",
+          "F16:side",
+          "F17:bottom",
+          "F17:side",
+          "F18:side"
         ]
       ],
       "type": "import",
@@ -728,46 +693,6 @@
           ],
           "bodies": [0],
           "items": [1648]
-        }
-      ]
-    },
-    {
-      "id": 20,
-      "name": "hex-flange-bearing",
-      "suppressed": false,
-      "body_names": [
-        "Bearing"
-      ],
-      "component": 18,
-      "link_faces": [
-        [
-          "F2:top",
-          "F1:side",
-          "F1:top",
-          "F2:side",
-          "F2:bottom",
-          "F4:side:l4",
-          "F4:side:l3",
-          "F4:side:l2",
-          "F4:side:l1",
-          "F4:side:l6",
-          "F4:side:l5"
-        ]
-      ],
-      "type": "import",
-      "file": "hex-flange-bearing.json",
-      "step": "",
-      "components": [
-        {
-          "name": "hex-flange-bearing",
-          "transform": [
-            [1.0, 0.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0, 0.0],
-            [0.0, 0.0, 1.0, 0.0],
-            [0.0, 0.0, 0.0, 1.0]
-          ],
-          "bodies": [0],
-          "items": [512]
         }
       ]
     },
@@ -971,7 +896,7 @@
             [0.0, 0.0, 0.0, 1.0]
           ],
           "bodies": [0],
-          "items": [961]
+          "items": [970]
         }
       ]
     },
@@ -1201,9 +1126,49 @@
           "items": [704]
         }
       ]
+    },
+    {
+      "id": 66,
+      "name": "hex-flange-bearing",
+      "suppressed": false,
+      "body_names": [
+        "Bearing"
+      ],
+      "component": 64,
+      "link_faces": [
+        [
+          "F2:top",
+          "F1:side",
+          "F1:top",
+          "F2:side",
+          "F2:bottom",
+          "F4:side:l4",
+          "F4:side:l3",
+          "F4:side:l2",
+          "F4:side:l1",
+          "F4:side:l6",
+          "F4:side:l5"
+        ]
+      ],
+      "type": "import",
+      "file": "hex-flange-bearing.json",
+      "step": "",
+      "components": [
+        {
+          "name": "hex-flange-bearing",
+          "transform": [
+            [1.0, 0.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0, 0.0],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "bodies": [0],
+          "items": [512]
+        }
+      ]
     }
   ],
-  "next_id": 64,
+  "next_id": 68,
   "components": [
     {
       "id": 1,
@@ -1224,21 +1189,9 @@
       "parent": 0
     },
     {
-      "id": 10,
-      "identification_color_index": 3,
-      "name": "shaft-collar",
-      "parent": 0
-    },
-    {
       "id": 14,
       "identification_color_index": 4,
       "name": "side-plate",
-      "parent": 0
-    },
-    {
-      "id": 18,
-      "identification_color_index": 5,
-      "name": "hex-flange-bearing",
       "parent": 0
     },
     {
@@ -1294,9 +1247,15 @@
       "identification_color_index": 16,
       "name": "rear-seal",
       "parent": 0
+    },
+    {
+      "id": 64,
+      "identification_color_index": 17,
+      "name": "hex-flange-bearing",
+      "parent": 0
     }
   ],
-  "next_component_color_index": 17,
+  "next_component_color_index": 18,
   "occurrences": [
     {
       "id": 2,
@@ -1338,32 +1297,6 @@
       "grounded": false
     },
     {
-      "id": 11,
-      "component": 10,
-      "parent": 0,
-      "name": "shaft-collar:1",
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, -56.5, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
-      "id": 13,
-      "component": 10,
-      "parent": 0,
-      "name": "shaft-collar:2",
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, 46.5, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
       "id": 15,
       "component": 14,
       "parent": 0,
@@ -1386,32 +1319,6 @@
         [-1.2246467991473532e-16, -1.0, 0.0, 0.0],
         [0.0, 0.0, 1.0, 0.0],
         [0.0, 47.5, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
-      "id": 19,
-      "component": 18,
-      "parent": 0,
-      "name": "hex-flange-bearing:1",
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, -69.5, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
-      "id": 21,
-      "component": 18,
-      "parent": 0,
-      "name": "hex-flange-bearing:2",
-      "transform": [
-        [-1.0, 1.2246467991473532e-16, 0.0, 0.0],
-        [-1.2246467991473532e-16, -1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, 69.5, 0.0, 1.0]
       ],
       "grounded": false
     },
@@ -1648,6 +1555,32 @@
         [0.0, 0.0, 0.0, 1.0]
       ],
       "grounded": false
+    },
+    {
+      "id": 65,
+      "component": 64,
+      "parent": 0,
+      "name": "hex-flange-bearing:1",
+      "transform": [
+        [-1.0, 1.2246467991473532e-16, 0.0, 0.0],
+        [-1.2246467991473532e-16, -1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, -49.0875, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 67,
+      "component": 64,
+      "parent": 0,
+      "name": "hex-flange-bearing:2",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 49.0875, 0.0, 1.0]
+      ],
+      "grounded": false
     }
   ],
   "links": {
@@ -1660,7 +1593,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "62aa95e41dd49665f574dd9848edc7d09e4dc2f99b6a9bbea0b815e8b3d18ab5"
+      "file_sha256": "e513a985ae07283db23d3c787ae6f8fb80912ef9a23e6536b21692a6a984e279"
     },
     "4": {
       "path": "../fill-head/drum-segment.json",
@@ -1682,18 +1615,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "c5652910f5723f99323ddc1ad37500640baccf85a316bad5e96b71f150eb6637"
-    },
-    "10": {
-      "path": "../fill-head/shaft-collar.json",
-      "feature": 12,
-      "inherited": [
-        {
-          "material": "Default",
-          "faces": []
-        }
-      ],
-      "file_sha256": "f6ca0892baaa8cbb9ff17f7c31454ef46ead2bd800b35e69e2b1a0953c73acf1"
+      "file_sha256": "87e84c3196c4b6acaeb6ae99233d88164975b1368f679205878ea93bf317d7b5"
     },
     "14": {
       "path": "../fill-head/side-plate.json",
@@ -1704,18 +1626,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "5659074d1ed54c29163486c13496c22fc790637bd1590487e373fa125db451cd"
-    },
-    "18": {
-      "path": "../off-the-shelf/hex-flange-bearing.json",
-      "feature": 20,
-      "inherited": [
-        {
-          "material": "Default",
-          "faces": []
-        }
-      ],
-      "file_sha256": "8a2953fe297702684722bf0e4f3ae98b991389a9b274be89c0715d8f280c9744"
+      "file_sha256": "cec4b03ed951cd98daa41b5926a30625c22d6a003d5fc456d2f6a9b2078e531e"
     },
     "22": {
       "path": "../off-the-shelf/hex-shaft.json",
@@ -1774,7 +1685,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "feae4700a006f4abfc26f254ce035425f6ff9beaf9cb5ce9bfbf2992c6753f46"
+      "file_sha256": "060ae60e6e46e2a5ea9e66b44999ff5ce7487c1ff2cff0bf9a5bb7aa7e6204c7"
     },
     "46": {
       "path": "cross-spacer.json",
@@ -1821,12 +1732,22 @@
         }
       ],
       "file_sha256": "40b11214768a3394f9776129018ef8ef24c52f461e4c893daf217dfbd867f7d7"
+    },
+    "64": {
+      "path": "../off-the-shelf/hex-flange-bearing.json",
+      "feature": 66,
+      "inherited": [
+        {
+          "material": "Default",
+          "faces": []
+        }
+      ],
+      "file_sha256": "8a2953fe297702684722bf0e4f3ae98b991389a9b274be89c0715d8f280c9744"
     }
   },
   "linked_bodies_left_out": true,
   "materials": {
     "Bearing": "Default",
-    "Collar": "Default",
     "Crank": "Default",
     "CrossSpacer": "Default",
     "DriveCap": "Default",

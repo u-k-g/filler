@@ -1,5 +1,5 @@
 {
-  "format": "solidcraft/68",
+  "format": "solidcraft/75",
   "name": "crank",
   "units": "mm",
   "params": [
@@ -183,13 +183,6 @@
       "expr": "10 mm",
       "unit": "mm",
       "comment": "shaft collar width along the shaft",
-      "model": false
-    },
-    {
-      "name": "insert_d",
-      "expr": "5.6 mm",
-      "unit": "mm",
-      "comment": "hole for an M4 heat-set insert",
       "model": false
     },
     {
@@ -484,6 +477,7 @@
         "d1",
         "d2"
       ],
+      "least_face_piece_order": true,
       "type": "cylinder",
       "base": [
         0.0,
@@ -507,6 +501,7 @@
       "participants": [
         "Crank"
       ],
+      "least_face_piece_order": true,
       "type": "box",
       "corner": [
         "(crank_r + 10 mm)/2",
@@ -530,6 +525,7 @@
       "participants": [
         "Crank"
       ],
+      "least_face_piece_order": true,
       "type": "cylinder",
       "base": [
         "crank_r",
@@ -548,6 +544,7 @@
       "param_names": [
         "d8"
       ],
+      "least_face_piece_order": true,
       "type": "sketch",
       "plane": {
         "type": "offset",
@@ -782,6 +779,7 @@
       "param_names": [
         "d10"
       ],
+      "least_face_piece_order": true,
       "type": "extrude",
       "sketch": 4,
       "profiles": {
@@ -805,6 +803,7 @@
       "participants": [
         "Crank"
       ],
+      "least_face_piece_order": true,
       "type": "cylinder",
       "base": [
         0.0,
@@ -812,7 +811,7 @@
         0.0
       ],
       "axis": [-1.0, 0.0, 0.0],
-      "radius": "(insert_d) / 2",
+      "radius": "m3_insert_d / 2",
       "height": "crank_hub_d/2 + 1 mm",
       "operation": "cut"
     }

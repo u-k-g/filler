@@ -150,28 +150,22 @@
     "comment": "magnet angle from the pocket centreline; the hall sensor sits here when the drum is home"
   },
   {
-    "name": "collar_d",
-    "expression": "32 mm",
-    "unit": "mm",
-    "comment": "shaft collar outside diameter"
-  },
-  {
-    "name": "collar_w",
-    "expression": "10 mm",
-    "unit": "mm",
-    "comment": "shaft collar width along the shaft"
-  },
-  {
-    "name": "insert_d",
-    "expression": "5.6 mm",
-    "unit": "mm",
-    "comment": "hole for an M4 heat-set insert"
-  },
-  {
     "name": "end_gap",
     "expression": "1 mm",
     "unit": "mm",
     "comment": "drum end cap face to side plate inner face"
+  },
+  {
+    "name": "hub_d",
+    "expression": "18 mm",
+    "unit": "mm",
+    "comment": "raised ring on each end cap's outer face; touches only the bearing's inner ring (check against the bought bearing)"
+  },
+  {
+    "name": "hub_h",
+    "expression": "end_gap - 0.2 mm",
+    "unit": "mm",
+    "comment": "ring height; leaves 0.2 mm each side, 0.4 mm total end play between the bearings"
   },
   {
     "name": "test_drum_len",
@@ -250,12 +244,6 @@
     "expression": "20 mm",
     "unit": "mm",
     "comment": "shaft clearance hole through the side plate"
-  },
-  {
-    "name": "collar_clr",
-    "expression": "2 mm",
-    "unit": "mm",
-    "comment": "radial clearance around the shaft collar in the side plate recess"
   },
   {
     "name": "throat_x",
@@ -387,7 +375,7 @@
     "name": "m3_insert_d",
     "expression": "4 mm",
     "unit": "mm",
-    "comment": "hole for an M3 heat-set insert"
+    "comment": "hole for an M3 heat-set insert (throat walls, shaft collars, crank)"
   },
   {
     "name": "m3_insert_depth",
