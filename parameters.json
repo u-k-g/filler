@@ -1,0 +1,164 @@
+[
+  {
+    "name": "pitch",
+    "expression": "63.5 mm",
+    "unit": "mm",
+    "comment": "cell pitch, both directions"
+  },
+  {
+    "name": "drum_d",
+    "expression": "160 mm",
+    "unit": "mm",
+    "comment": "drum outside diameter"
+  },
+  {
+    "name": "cav_ax",
+    "expression": "54 mm",
+    "unit": "mm",
+    "comment": "pocket length along the drum axis"
+  },
+  {
+    "name": "cav_w",
+    "expression": "67 mm",
+    "unit": "mm",
+    "comment": "pocket width at its floor, across the drum axis; tuned for 180 cm3"
+  },
+  {
+    "name": "cav_depth",
+    "expression": "50 mm",
+    "unit": "mm",
+    "comment": "drum surface to pocket floor, at the pocket centre"
+  },
+  {
+    "name": "cav_draft",
+    "expression": "5 deg",
+    "unit": "deg",
+    "comment": "pocket side walls open outward"
+  },
+  {
+    "name": "cav_fillet",
+    "expression": "6 mm",
+    "unit": "mm",
+    "comment": "pocket floor corners"
+  },
+  {
+    "name": "web",
+    "expression": "pitch - cav_ax",
+    "unit": "mm",
+    "comment": "solid wall between neighbouring pockets"
+  },
+  {
+    "name": "hex_af",
+    "expression": "0.5 in",
+    "unit": "mm",
+    "comment": "hex shaft across flats"
+  },
+  {
+    "name": "hex_clr",
+    "expression": "0.25 mm",
+    "unit": "mm",
+    "comment": "added to hex_af for the printed hex hole"
+  },
+  {
+    "name": "rod_r",
+    "expression": "drum_d / 4",
+    "unit": "mm",
+    "comment": "clamp rod circle radius, half the drum radius"
+  },
+  {
+    "name": "rod_d",
+    "expression": "5.5 mm",
+    "unit": "mm",
+    "comment": "M5 clearance hole"
+  },
+  {
+    "name": "rod_a0",
+    "expression": "60 deg",
+    "unit": "deg",
+    "comment": "first clamp rod angle from the pocket centreline; the others follow at 120 deg"
+  },
+  {
+    "name": "cap_drive_t",
+    "expression": "10 mm",
+    "unit": "mm",
+    "comment": "drive end cap thickness"
+  },
+  {
+    "name": "cap_idle_t",
+    "expression": "cap_drive_t + web",
+    "unit": "mm",
+    "comment": "idle end cap closes the last open pocket, so it carries one extra web"
+  },
+  {
+    "name": "drum_len",
+    "expression": "cap_drive_t + 4 * pitch + cap_idle_t",
+    "unit": "mm",
+    "comment": "overall drum length"
+  },
+  {
+    "name": "nut_af",
+    "expression": "8.2 mm",
+    "unit": "mm",
+    "comment": "M5 nut pocket across flats, 0.2 mm over the nut"
+  },
+  {
+    "name": "nut_depth",
+    "expression": "4.5 mm",
+    "unit": "mm",
+    "comment": "M5 nut pocket depth in the idle end cap"
+  },
+  {
+    "name": "cb_d",
+    "expression": "13 mm",
+    "unit": "mm",
+    "comment": "round counterbore for the tightened M5 nut and washer, room for a socket"
+  },
+  {
+    "name": "cb_depth",
+    "expression": "5.5 mm",
+    "unit": "mm",
+    "comment": "counterbore depth in the drive end cap, nut plus washer below the face"
+  },
+  {
+    "name": "mag_d",
+    "expression": "6.1 mm",
+    "unit": "mm",
+    "comment": "press-fit hole for a 6 x 3 mm round magnet"
+  },
+  {
+    "name": "mag_t",
+    "expression": "3.2 mm",
+    "unit": "mm",
+    "comment": "magnet hole depth, magnet sits just below the face"
+  },
+  {
+    "name": "mag_r",
+    "expression": "60 mm",
+    "unit": "mm",
+    "comment": "magnet radius on the drive end cap"
+  },
+  {
+    "name": "mag_a",
+    "expression": "90 deg",
+    "unit": "deg",
+    "comment": "magnet angle from the pocket centreline; the hall sensor sits here when the drum is home"
+  },
+  {
+    "name": "collar_d",
+    "expression": "32 mm",
+    "unit": "mm",
+    "comment": "shaft collar outside diameter"
+  },
+  {
+    "name": "collar_w",
+    "expression": "10 mm",
+    "unit": "mm",
+    "comment": "shaft collar width along the shaft"
+  },
+  {
+    "name": "insert_d",
+    "expression": "5.6 mm",
+    "unit": "mm",
+    "comment": "hole for an M4 heat-set insert"
+  }
+]
