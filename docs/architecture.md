@@ -21,8 +21,8 @@
   them that far upstream of the drum. Trigger point is the alignment point.
   Two sensors at the same travel position give skew as a time difference.
 - Fill head: trough hopper, steep throat, a drum fed by gravity alone.
-  Drum has 4 cavities at the column pitch, about 180 cm3 each for a 10 percent
-  overfill. Turns one way only; one turn dumps 4 cells. Trough lip scrapes
+  Drum has 4 cavities at the column pitch, 210 cm3 each, about 27 percent
+  over the 165 cm3 cell. Turns one way only; one turn dumps 4 cells. Trough lip scrapes
   flush where the pockets leave, a TPU seal where they return.
 - Drum size: the cavity is about 60 x 62 x 50 mm, forcing roughly 160 mm
   diameter. Shearing four cavities needs a few Nm, so about 10:1 reduction.

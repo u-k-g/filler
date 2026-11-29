@@ -1,5 +1,5 @@
 {
-  "format": "solidcraft/68",
+  "format": "solidcraft/75",
   "name": "drum-cap-drive",
   "units": "mm",
   "params": [
@@ -33,7 +33,7 @@
     },
     {
       "name": "cav_depth",
-      "expr": "50 mm",
+      "expr": "57.5 mm",
       "unit": "mm",
       "comment": "drum surface to pocket floor, at the pocket centre",
       "model": false
@@ -75,7 +75,7 @@
     },
     {
       "name": "rod_r",
-      "expr": "drum_d / 4",
+      "expr": "55 mm",
       "unit": "mm",
       "comment": "clamp rod circle radius, half the drum radius",
       "model": false
@@ -197,6 +197,13 @@
       "expr": "(hex_af + hex_clr)/2",
       "unit": "mm",
       "model": true
+    },
+    {
+      "name": "rod_span",
+      "expr": "360 deg",
+      "unit": "deg",
+      "comment": "angle the 3 clamp rods spread over, from rod_a0",
+      "model": false
     }
   ],
   "features": [
@@ -211,6 +218,7 @@
         "d1",
         "d2"
       ],
+      "least_face_piece_order": true,
       "type": "cylinder",
       "base": [
         0.0,
@@ -229,6 +237,7 @@
       "param_names": [
         "d3"
       ],
+      "least_face_piece_order": true,
       "type": "sketch",
       "plane": {
         "type": "offset",
@@ -463,6 +472,7 @@
       "param_names": [
         "d5"
       ],
+      "least_face_piece_order": true,
       "type": "extrude",
       "sketch": 2,
       "profiles": {
@@ -487,6 +497,7 @@
       "participants": [
         "DriveCap"
       ],
+      "least_face_piece_order": true,
       "type": "cylinder",
       "base": [
         "rod_r*sin(rod_a0)",
@@ -509,6 +520,7 @@
       "participants": [
         "DriveCap"
       ],
+      "least_face_piece_order": true,
       "type": "cylinder",
       "base": [
         "rod_r*sin(rod_a0)",
@@ -528,6 +540,7 @@
         "d10",
         "d11"
       ],
+      "least_face_piece_order": true,
       "type": "pattern",
       "features": [4, 5],
       "pattern": {
@@ -535,7 +548,7 @@
         "origin": [0.0, 0.0, 0.0],
         "axis": [0.0, 1.0, 0.0],
         "count": "3",
-        "angle": "360 deg"
+        "angle": "rod_span"
       }
     },
     {
@@ -549,6 +562,7 @@
       "participants": [
         "DriveCap"
       ],
+      "least_face_piece_order": true,
       "type": "cylinder",
       "base": [
         "mag_r*sin(mag_a)",

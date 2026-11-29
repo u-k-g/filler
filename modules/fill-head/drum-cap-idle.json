@@ -1,5 +1,5 @@
 {
-  "format": "solidcraft/68",
+  "format": "solidcraft/75",
   "name": "drum-cap-idle",
   "units": "mm",
   "params": [
@@ -33,7 +33,7 @@
     },
     {
       "name": "cav_depth",
-      "expr": "50 mm",
+      "expr": "57.5 mm",
       "unit": "mm",
       "comment": "drum surface to pocket floor, at the pocket centre",
       "model": false
@@ -75,7 +75,7 @@
     },
     {
       "name": "rod_r",
-      "expr": "drum_d / 4",
+      "expr": "55 mm",
       "unit": "mm",
       "comment": "clamp rod circle radius, half the drum radius",
       "model": false
@@ -215,6 +215,13 @@
       "expr": "rod_r*cos(rod_a0)",
       "unit": "mm",
       "model": true
+    },
+    {
+      "name": "rod_span",
+      "expr": "360 deg",
+      "unit": "deg",
+      "comment": "angle the 3 clamp rods spread over, from rod_a0",
+      "model": false
     }
   ],
   "features": [
@@ -229,6 +236,7 @@
         "d1",
         "d2"
       ],
+      "least_face_piece_order": true,
       "type": "cylinder",
       "base": [0.0, 0.0, 0.0],
       "axis": [0.0, 1.0, 0.0],
@@ -243,6 +251,7 @@
       "param_names": [
         "d3"
       ],
+      "least_face_piece_order": true,
       "type": "sketch",
       "plane": {
         "type": "offset",
@@ -477,6 +486,7 @@
       "param_names": [
         "d5"
       ],
+      "least_face_piece_order": true,
       "type": "extrude",
       "sketch": 2,
       "profiles": {
@@ -501,6 +511,7 @@
       "participants": [
         "IdleCap"
       ],
+      "least_face_piece_order": true,
       "type": "cylinder",
       "base": [
         "rod_r*sin(rod_a0)",
@@ -519,6 +530,7 @@
       "param_names": [
         "d8"
       ],
+      "least_face_piece_order": true,
       "type": "sketch",
       "plane": {
         "type": "offset",
@@ -537,42 +549,42 @@
           },
           {
             "id": "p1",
-            "pos": [37.00815225505428, -15.900000000000173],
+            "pos": [49.99853331181306, -23.40000000001166],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [32.273880047700175, -15.900000000000162],
+            "pos": [45.2642611044752, -23.40000000001165],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [29.90674394402265, -19.999999999999186],
+            "pos": [42.8971250008054, -27.499999999997275],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [32.27388004769897, -24.09999999999912],
+            "pos": [45.26426110447301, -31.599999999984913],
             "fixed": false
           },
           {
             "id": "p5",
-            "pos": [37.00815225505362, -24.100000000000165],
+            "pos": [49.99853331181279, -31.59999999998632],
             "fixed": false
           },
           {
             "id": "p6",
-            "pos": [39.37528835873175, -20.00000000000046],
+            "pos": [52.36566941548283, -27.499999999999154],
             "fixed": false
           },
           {
             "id": "c1.center",
-            "pos": [34.64101615137754, -20.000000000000004],
+            "pos": [47.63139720814412, -27.500000000000007],
             "fixed": false
           },
           {
             "id": "c2.center",
-            "pos": [34.64101615137754, -20.000000000000004],
+            "pos": [47.63139720814412, -27.500000000000007],
             "fixed": false
           }
         ],
@@ -730,15 +742,15 @@
             "type": "distance_x",
             "p": 0,
             "q": 7,
-            "value": 34.64101615137754,
+            "value": 47.63139720814412,
             "param": "d10"
           },
           {
             "id": "k17",
             "type": "distance_y",
-            "p": 0,
-            "q": 7,
-            "value": 20.000000000000004,
+            "p": 7,
+            "q": 0,
+            "value": 27.500000000000007,
             "param": "d11"
           }
         ],
@@ -757,6 +769,7 @@
       "param_names": [
         "d12"
       ],
+      "least_face_piece_order": true,
       "type": "extrude",
       "sketch": 5,
       "profiles": {
@@ -777,6 +790,7 @@
         "d13",
         "d14"
       ],
+      "least_face_piece_order": true,
       "type": "pattern",
       "features": [4, 6],
       "pattern": {
@@ -784,7 +798,7 @@
         "origin": [0.0, 0.0, 0.0],
         "axis": [0.0, 1.0, 0.0],
         "count": "3",
-        "angle": "360 deg"
+        "angle": "rod_span"
       }
     }
   ],

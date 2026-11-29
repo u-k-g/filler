@@ -27,8 +27,8 @@ Side view, looking along the drum. The belt runs left to right underneath.
 - **Drum:** a plastic cylinder 160 mm across and 283.5 mm long, lying across the
   belt. It turns on a steel shaft through its middle.
 - **Pocket (cavity):** a scoop-shaped hole in the drum's surface. There are 4
-  in a line, one over each cell of a row. Each holds 180 cm3, a bit more than
-  the 165 cm3 cell, because loose mix settles.
+  in a line, one over each cell of a row. Each holds 210 cm3, about 27% more
+  than the 165 cm3 cell, because loose mix settles.
 - **Cycle:** the drum turns one way only, one full turn per row. Pockets
   face up under the hopper and fill, turn down past the front wall, face down
   and drop the mix into the 4 cells, then come back up past the rear wall
@@ -65,14 +65,14 @@ Side view, looking along the drum. The belt runs left to right underneath.
 | `drum_d` | 160 | |
 | `cav_ax` | 54 | cavity width along Y. Leaves a 9.5 mm web between cavities and lands inside the ~60 mm cell opening |
 | `cav_w` | 67 | pocket width at its floor, along X. Walls flare at the draft angle, ~74 mm at the drum surface |
-| `cav_depth` | 50 | at the cavity centre, leaves a 30 mm core radius |
+| `cav_depth` | 57.5 | at the cavity centre, floor at r = 22.5; deepened rather than widened so the opening (~75 mm) still fits the 84 mm throat |
 | `cav_draft` | 5 deg | walls open outward so the mix drops cleanly |
-| `cav_vol` | 180 cm3 | target. Measured in CAD: 179.8 cm3 with the floor fillets |
+| `cav_vol` | 210 cm3 | target. Measured in CAD: 210.1 cm3 with the floor fillets |
 | `web` | 9.5 | `pitch - cav_ax`, the wall between pockets |
 | `cap_drive_t` | 10 | drive end cap |
 | `cap_idle_t` | 19.5 | idle end cap, `cap_drive_t + web`, because it closes the last open pocket |
 | `drum_len` | 283.5 | `cap_drive_t + 4 * pitch + cap_idle_t`, symmetric about the belt centreline |
-| `rod_r` | 40 | clamp rods at half the drum radius, 60/180/300 deg from the pocket centreline |
+| `rod_r` | 55 | clamp rods at 60/180/300 deg from the pocket centreline (`rod_a0`, `rod_span`). Moved out from 40 so the two near the pocket clear the 57.5 mm deep pocket by ~11 mm; 22 mm of plastic outside them |
 | `lip_gap` | 0.5 | scraping lip edge to drum, set by hand through slots |
 | `funnel_clear` | 10 | funnel outlet above cell rim; must clear the overfill heap or the funnel becomes a strike |
 
@@ -119,11 +119,11 @@ metric hardware, bearings, Delrin sheet, and the hex shaft.
 - 2 flanged bearings with a 1/2 in hex hole, sealed, one in each side plate.
   The drum hangs between them, so the gearbox only turns it and holds no
   weight.
-- 3 x M5 threaded rod, nuts and washers, at half the drum radius (r = 40).
+- 3 x M5 threaded rod, nuts and washers, on a 55 mm radius.
   They clamp the 6 pieces into one drum. Undo the nuts and it comes apart.
-  Placed at 60, 180 and 300 deg from the pocket centreline so they miss the
-  pockets: the two near the pocket pass about 10 mm below its corners (check
-  in CAD once the final cavity size is set).
+  Placed at 60, 180 and 300 deg from the pocket centreline. At r = 40 the
+  deeper 210 cm3 pocket would have left 2 mm of wall, so the radius went out
+  to 55: the two upper rods sit beside the pocket wall with ~11 mm between.
 - Magnet, 6 x 3 mm round, press fit. A small magnet gives a sharper home
   position than the 20 x 10 x 2 bar.
 - Delrin sheet, 2 mm, for the hopper walls, 60 deg or steeper.
@@ -148,7 +148,7 @@ metric hardware, bearings, Delrin sheet, and the hex shaft.
   (home, checked by the hall sensor) while the belt moves to the next row.
 - One turn in about 2 s is 30 rpm at the drum, 300 rpm at the motor.
 - Later option, not v1: a segment with two opposed pocket rows dumps every
-  half turn. It needs the rod at 180 deg moved, since it sits where the second
+  half turn. It needs the rod at 180 deg moved and a shallower pocket, since the rod sits where the second
   pocket would go.
 
 ## Interfaces

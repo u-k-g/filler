@@ -21,13 +21,13 @@
     "name": "cav_w",
     "expression": "67 mm",
     "unit": "mm",
-    "comment": "pocket width at its floor, across the drum axis; tuned for 180 cm3"
+    "comment": "pocket width at its floor, across the drum axis; kept at 67 so the opening (~75 mm) fits the throat"
   },
   {
     "name": "cav_depth",
-    "expression": "50 mm",
+    "expression": "57.5 mm",
     "unit": "mm",
-    "comment": "drum surface to pocket floor, at the pocket centre"
+    "comment": "drum surface to pocket floor, at the pocket centre; with cav_w 67 gives 210 cm3"
   },
   {
     "name": "cav_draft",
@@ -61,9 +61,9 @@
   },
   {
     "name": "rod_r",
-    "expression": "drum_d / 4",
+    "expression": "55 mm",
     "unit": "mm",
-    "comment": "clamp rod circle radius, half the drum radius"
+    "comment": "clamp rod circle radius; moved out from 40 so the rods at 60/300 deg clear the 57.5 mm deep pocket by ~11 mm"
   },
   {
     "name": "rod_d",
@@ -75,7 +75,13 @@
     "name": "rod_a0",
     "expression": "60 deg",
     "unit": "deg",
-    "comment": "first clamp rod angle from the pocket centreline; the others follow at 120 deg"
+    "comment": "first clamp rod angle from the pocket centreline; rods at 60, 180 and 300 deg"
+  },
+  {
+    "name": "rod_span",
+    "expression": "360 deg",
+    "unit": "deg",
+    "comment": "angle the 3 clamp rods are spread over (360 = evenly spaced)"
   },
   {
     "name": "cap_drive_t",
