@@ -1167,24 +1167,22 @@
       "component": 61,
       "link_faces": [
         [
-          "F1:-y",
-          "F3:side:l4",
-          "F1:-z#[F1:-x,F3:side:l4]",
-          "F1:-x",
-          "F1:+z",
-          "F1:+x",
-          "F1:-z#[F1:+x,F3:side:l2]",
-          "F3:side:l2",
-          "F4:side",
-          "F1:+y",
-          "F8:side:a1",
-          "F8:side:l1",
-          "F8:side:a2",
-          "F8:side:l2",
-          "F8:side:a3",
-          "F8:side:l4",
-          "F8:side:a4",
-          "F8:side:l5"
+          "F2:start",
+          "F2:side:l6",
+          "F2:side:l1",
+          "F2:side:l2",
+          "F2:side:l3",
+          "F3:side",
+          "F2:side:l5",
+          "F2:top",
+          "F5:side:a1",
+          "F5:side:l1",
+          "F5:side:a2",
+          "F5:side:l2",
+          "F5:side:a3",
+          "F5:side:l4",
+          "F5:side:a4",
+          "F5:side:l5"
         ]
       ],
       "type": "import",
@@ -1200,7 +1198,7 @@
             [0.0, 0.0, 0.0, 1.0]
           ],
           "bodies": [0],
-          "items": [774]
+          "items": [704]
         }
       ]
     }
@@ -1822,7 +1820,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "cae528d7e2c158dadcacacbb91cf1ae9e171c40eaa1260f415d8a7a52c4ae9a7"
+      "file_sha256": "40b11214768a3394f9776129018ef8ef24c52f461e4c893daf217dfbd867f7d7"
     }
   },
   "linked_bodies_left_out": true,
