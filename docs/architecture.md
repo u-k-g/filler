@@ -39,6 +39,6 @@
 
 | Module | Status | Plan |
 | --- | --- | --- |
-| Fill head | planning | [fill-head.md](fill-head.md) |
+| Fill head | CAD done, not built | [fill-head.md](fill-head.md) |
 | Belt and sensors | not started | |
 | Tray magazine | not started | |

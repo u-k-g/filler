@@ -1,6 +1,6 @@
 {
   "format": "solidcraft/75",
-  "name": "cross-spacer",
+  "name": "hopper-panel-long",
   "units": "mm",
   "params": [
     {
@@ -28,14 +28,14 @@
       "name": "cav_w",
       "expr": "67 mm",
       "unit": "mm",
-      "comment": "pocket width at its floor, across the drum axis; tuned for 180 cm3",
+      "comment": "pocket width at its floor, across the drum axis; kept at 67 so the opening (~75 mm) fits the throat",
       "model": false
     },
     {
       "name": "cav_depth",
-      "expr": "50 mm",
+      "expr": "57.5 mm",
       "unit": "mm",
-      "comment": "drum surface to pocket floor, at the pocket centre",
+      "comment": "drum surface to pocket floor, at the pocket centre; with cav_w 67 gives 210 cm3",
       "model": false
     },
     {
@@ -75,9 +75,9 @@
     },
     {
       "name": "rod_r",
-      "expr": "drum_d / 4",
+      "expr": "55 mm",
       "unit": "mm",
-      "comment": "clamp rod circle radius, half the drum radius",
+      "comment": "clamp rod circle radius; moved out from 40 so the rods at 60/300 deg clear the 57.5 mm deep pocket by ~11 mm",
       "model": false
     },
     {
@@ -91,7 +91,14 @@
       "name": "rod_a0",
       "expr": "60 deg",
       "unit": "deg",
-      "comment": "first clamp rod angle from the pocket centreline; the others follow at 120 deg",
+      "comment": "first clamp rod angle from the pocket centreline; rods at 60, 180 and 300 deg",
+      "model": false
+    },
+    {
+      "name": "rod_span",
+      "expr": "360 deg",
+      "unit": "deg",
+      "comment": "angle the 3 clamp rods are spread over (360 = evenly spaced)",
       "model": false
     },
     {
@@ -172,27 +179,6 @@
       "model": false
     },
     {
-      "name": "collar_d",
-      "expr": "32 mm",
-      "unit": "mm",
-      "comment": "shaft collar outside diameter",
-      "model": false
-    },
-    {
-      "name": "collar_w",
-      "expr": "10 mm",
-      "unit": "mm",
-      "comment": "shaft collar width along the shaft",
-      "model": false
-    },
-    {
-      "name": "insert_d",
-      "expr": "5.6 mm",
-      "unit": "mm",
-      "comment": "hole for an M4 heat-set insert",
-      "model": false
-    },
-    {
       "name": "end_gap",
       "expr": "1 mm",
       "unit": "mm",
@@ -200,17 +186,17 @@
       "model": false
     },
     {
-      "name": "test_drum_len",
-      "expr": "cap_drive_t + pitch + cap_idle_t",
+      "name": "hub_d",
+      "expr": "18 mm",
       "unit": "mm",
-      "comment": "test rig drum: one segment and both end caps",
+      "comment": "raised ring on each end cap's outer face; touches only the bearing's inner ring (check against the bought bearing)",
       "model": false
     },
     {
-      "name": "test_span",
-      "expr": "test_drum_len + 2 * end_gap",
+      "name": "hub_h",
+      "expr": "end_gap - 0.2 mm",
       "unit": "mm",
-      "comment": "test rig: side plate inner face to inner face",
+      "comment": "ring height; leaves 0.2 mm each side, 0.4 mm total end play between the bearings",
       "model": false
     },
     {
@@ -288,13 +274,6 @@
       "expr": "20 mm",
       "unit": "mm",
       "comment": "shaft clearance hole through the side plate",
-      "model": false
-    },
-    {
-      "name": "collar_clr",
-      "expr": "2 mm",
-      "unit": "mm",
-      "comment": "radial clearance around the shaft collar in the side plate recess",
       "model": false
     },
     {
@@ -392,21 +371,35 @@
       "name": "lip_gap",
       "expr": "0.5 mm",
       "unit": "mm",
-      "comment": "scraping lip edge to drum surface",
+      "comment": "scraping lip edge to drum surface, set by hand through slots",
+      "model": false
+    },
+    {
+      "name": "m5_insert_d",
+      "expr": "6.4 mm",
+      "unit": "mm",
+      "comment": "hole for an M5 heat-set insert",
+      "model": false
+    },
+    {
+      "name": "m5_insert_depth",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "M5 heat-set insert hole depth",
       "model": false
     },
     {
       "name": "seal_interf",
       "expr": "0.5 mm",
       "unit": "mm",
-      "comment": "TPU rear seal presses this far into the drum radius",
+      "comment": "TPU rear seal flap presses this far into the drum radius",
       "model": false
     },
     {
       "name": "lip_t",
       "expr": "3 mm",
       "unit": "mm",
-      "comment": "scraping lip and rear seal thickness",
+      "comment": "scraping lip and rear seal mounting strip thickness",
       "model": false
     },
     {
@@ -427,14 +420,14 @@
       "name": "lip_slot",
       "expr": "4 mm",
       "unit": "mm",
-      "comment": "lip slot travel up and down from centre",
+      "comment": "lip and seal slot travel up and down from centre",
       "model": false
     },
     {
       "name": "m3_insert_d",
       "expr": "4 mm",
       "unit": "mm",
-      "comment": "hole for an M3 heat-set insert",
+      "comment": "hole for an M3 heat-set insert (throat walls, shaft collars, crank)",
       "model": false
     },
     {
@@ -445,93 +438,282 @@
       "model": false
     },
     {
-      "name": "m5_insert_d",
-      "expr": "6.4 mm",
+      "name": "gb_flange",
+      "expr": "57 mm",
       "unit": "mm",
-      "comment": "hole for an M5 heat-set insert",
+      "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)",
       "model": false
     },
     {
-      "name": "m5_insert_depth",
-      "expr": "10 mm",
+      "name": "gb_flange_t",
+      "expr": "8 mm",
       "unit": "mm",
-      "comment": "M5 heat-set insert hole depth",
+      "comment": "gearbox flange thickness (assumed; check on arrival)",
       "model": false
     },
     {
-      "name": "span",
-      "expr": "test_span",
+      "name": "gb_hole_sq",
+      "expr": "47.14 mm",
       "unit": "mm",
-      "comment": "side plate inner face to inner face",
+      "comment": "gearbox flange hole square, 4 x 5.2 mm through",
+      "model": false
+    },
+    {
+      "name": "gb_pilot_d",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "gearbox centring boss diameter",
+      "model": false
+    },
+    {
+      "name": "gb_pilot_h",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "gearbox centring boss height",
+      "model": false
+    },
+    {
+      "name": "gb_len",
+      "expr": "54 mm",
+      "unit": "mm",
+      "comment": "gearbox length including flange",
+      "model": false
+    },
+    {
+      "name": "gb_shaft_d",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "gearbox output shaft, 5 x 5 key",
+      "model": false
+    },
+    {
+      "name": "gb_shaft_l",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "gearbox output shaft length from the boss face",
+      "model": false
+    },
+    {
+      "name": "motor_len",
+      "expr": "55 mm",
+      "unit": "mm",
+      "comment": "NEMA23 motor body length",
+      "model": false
+    },
+    {
+      "name": "cpl_d",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "jaw coupling hub diameter",
+      "model": false
+    },
+    {
+      "name": "cpl_base",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "jaw coupling hub base length (the part that grips the shaft)",
+      "model": false
+    },
+    {
+      "name": "cpl_jaw",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "jaw length",
+      "model": false
+    },
+    {
+      "name": "cpl_gap",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "hub base face to hub base face; the TPU spider fills it",
+      "model": false
+    },
+    {
+      "name": "mm_t",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "motor mount front plate thickness",
+      "model": false
+    },
+    {
+      "name": "mm_size",
+      "expr": "106 mm",
+      "unit": "mm",
+      "comment": "motor mount front plate square",
+      "model": false
+    },
+    {
+      "name": "mm_leg",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "motor mount leg square",
+      "model": false
+    },
+    {
+      "name": "mm_leg_off",
+      "expr": "45 mm",
+      "unit": "mm",
+      "comment": "motor mount leg centres and side plate inserts, either side of the shaft",
+      "model": false
+    },
+    {
+      "name": "funnel_top_r",
+      "expr": "82 mm",
+      "unit": "mm",
+      "comment": "funnel top edge follows the drum at this radius (2 mm clear)",
+      "model": false
+    },
+    {
+      "name": "funnel_out",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "funnel outlet square",
+      "model": false
+    },
+    {
+      "name": "funnel_h",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "drum bottom to funnel outlet",
+      "model": false
+    },
+    {
+      "name": "funnel_wall",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "funnel wall",
+      "model": false
+    },
+    {
+      "name": "hop_h",
+      "expr": "196 mm",
+      "unit": "mm",
+      "comment": "hopper height above the throat; with 60 deg long walls gives 11 L",
+      "model": false
+    },
+    {
+      "name": "hop_slope",
+      "expr": "60 deg",
+      "unit": "deg",
+      "comment": "hopper long wall angle from horizontal",
+      "model": false
+    },
+    {
+      "name": "hop_sheet",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Delrin sheet for hopper panels",
       "model": false
     }
   ],
   "features": [
     {
       "id": 1,
-      "name": "SpacerBlank",
+      "name": "PanelSection",
       "suppressed": false,
-      "body_names": [
-        "CrossSpacer"
-      ],
       "param_names": [
-        "d1",
-        "d2",
-        "d3"
+        "d1"
       ],
-      "type": "box",
-      "corner": [0.0, 0.0, 0.0],
-      "length": "20 mm",
-      "width": "span",
-      "height": "20 mm",
-      "operation": "new_body",
-      "centred": true
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-(head_span/2 + hop_sheet)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [42.0, -115.0],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [44.3094, -115.0],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [157.4701, -311.0],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [155.1607, -311.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4
+        }
+      }
     },
     {
       "id": 2,
-      "name": "InsertA",
+      "name": "Panel",
       "suppressed": false,
+      "body_names": [
+        "HopperPanelLong"
+      ],
       "param_names": [
-        "d4",
-        "d5"
+        "d2"
       ],
-      "participants": [
-        "CrossSpacer"
-      ],
-      "type": "cylinder",
-      "base": [
-        0.0,
-        "-span/2 - 1 mm",
-        0.0
-      ],
-      "axis": [0.0, 1.0, 0.0],
-      "radius": "(m5_insert_d) / 2",
-      "height": "m5_insert_depth + 1 mm",
-      "operation": "cut"
-    },
-    {
-      "id": 3,
-      "name": "InsertB",
-      "suppressed": false,
-      "param_names": [
-        "d6",
-        "d7"
-      ],
-      "participants": [
-        "CrossSpacer"
-      ],
-      "type": "cylinder",
-      "base": [
-        0.0,
-        "span/2 + 1 mm",
-        0.0
-      ],
-      "axis": [0.0, -1.0, 0.0],
-      "radius": "(m5_insert_d) / 2",
-      "height": "m5_insert_depth + 1 mm",
-      "operation": "cut"
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "head_span + 2*hop_sheet",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
     }
   ],
-  "next_id": 4,
+  "next_id": 3,
   "next_component_color_index": 0
 }

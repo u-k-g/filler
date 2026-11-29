@@ -168,18 +168,6 @@
     "comment": "ring height; leaves 0.2 mm each side, 0.4 mm total end play between the bearings"
   },
   {
-    "name": "test_drum_len",
-    "expression": "cap_drive_t + pitch + cap_idle_t",
-    "unit": "mm",
-    "comment": "test rig drum: one segment and both end caps"
-  },
-  {
-    "name": "test_span",
-    "expression": "test_drum_len + 2 * end_gap",
-    "unit": "mm",
-    "comment": "test rig: side plate inner face to inner face"
-  },
-  {
     "name": "head_span",
     "expression": "drum_len + 2 * end_gap",
     "unit": "mm",
@@ -382,5 +370,149 @@
     "expression": "5 mm",
     "unit": "mm",
     "comment": "M3 heat-set insert hole depth"
+  },
+  {
+    "name": "gb_flange",
+    "expression": "57 mm",
+    "unit": "mm",
+    "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)"
+  },
+  {
+    "name": "gb_flange_t",
+    "expression": "8 mm",
+    "unit": "mm",
+    "comment": "gearbox flange thickness (assumed; check on arrival)"
+  },
+  {
+    "name": "gb_hole_sq",
+    "expression": "47.14 mm",
+    "unit": "mm",
+    "comment": "gearbox flange hole square, 4 x 5.2 mm through"
+  },
+  {
+    "name": "gb_pilot_d",
+    "expression": "40 mm",
+    "unit": "mm",
+    "comment": "gearbox centring boss diameter"
+  },
+  {
+    "name": "gb_pilot_h",
+    "expression": "2.5 mm",
+    "unit": "mm",
+    "comment": "gearbox centring boss height"
+  },
+  {
+    "name": "gb_len",
+    "expression": "54 mm",
+    "unit": "mm",
+    "comment": "gearbox length including flange"
+  },
+  {
+    "name": "gb_shaft_d",
+    "expression": "14 mm",
+    "unit": "mm",
+    "comment": "gearbox output shaft, 5 x 5 key"
+  },
+  {
+    "name": "gb_shaft_l",
+    "expression": "34 mm",
+    "unit": "mm",
+    "comment": "gearbox output shaft length from the boss face"
+  },
+  {
+    "name": "motor_len",
+    "expression": "55 mm",
+    "unit": "mm",
+    "comment": "NEMA23 motor body length"
+  },
+  {
+    "name": "cpl_d",
+    "expression": "40 mm",
+    "unit": "mm",
+    "comment": "jaw coupling hub diameter"
+  },
+  {
+    "name": "cpl_base",
+    "expression": "20 mm",
+    "unit": "mm",
+    "comment": "jaw coupling hub base length (the part that grips the shaft)"
+  },
+  {
+    "name": "cpl_jaw",
+    "expression": "12 mm",
+    "unit": "mm",
+    "comment": "jaw length"
+  },
+  {
+    "name": "cpl_gap",
+    "expression": "14 mm",
+    "unit": "mm",
+    "comment": "hub base face to hub base face; the TPU spider fills it"
+  },
+  {
+    "name": "mm_t",
+    "expression": "12 mm",
+    "unit": "mm",
+    "comment": "motor mount front plate thickness"
+  },
+  {
+    "name": "mm_size",
+    "expression": "106 mm",
+    "unit": "mm",
+    "comment": "motor mount front plate square"
+  },
+  {
+    "name": "mm_leg",
+    "expression": "14 mm",
+    "unit": "mm",
+    "comment": "motor mount leg square"
+  },
+  {
+    "name": "mm_leg_off",
+    "expression": "45 mm",
+    "unit": "mm",
+    "comment": "motor mount leg centres and side plate inserts, either side of the shaft"
+  },
+  {
+    "name": "funnel_top_r",
+    "expression": "82 mm",
+    "unit": "mm",
+    "comment": "funnel top edge follows the drum at this radius (2 mm clear)"
+  },
+  {
+    "name": "funnel_out",
+    "expression": "50 mm",
+    "unit": "mm",
+    "comment": "funnel outlet square"
+  },
+  {
+    "name": "funnel_h",
+    "expression": "30 mm",
+    "unit": "mm",
+    "comment": "drum bottom to funnel outlet"
+  },
+  {
+    "name": "funnel_wall",
+    "expression": "1.6 mm",
+    "unit": "mm",
+    "comment": "funnel wall"
+  },
+  {
+    "name": "hop_h",
+    "expression": "196 mm",
+    "unit": "mm",
+    "comment": "hopper height above the throat; with 60 deg long walls gives 11 L"
+  },
+  {
+    "name": "hop_slope",
+    "expression": "60 deg",
+    "unit": "deg",
+    "comment": "hopper long wall angle from horizontal"
+  },
+  {
+    "name": "hop_sheet",
+    "expression": "2 mm",
+    "unit": "mm",
+    "comment": "Delrin sheet for hopper panels"
   }
 ]

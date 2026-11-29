@@ -1,6 +1,6 @@
 {
   "format": "solidcraft/75",
-  "name": "rear-seal",
+  "name": "throat-wall",
   "units": "mm",
   "params": [
     {
@@ -460,67 +460,131 @@
     },
     {
       "name": "span",
-      "expr": "test_span",
+      "expr": "head_span",
       "unit": "mm",
-      "comment": "side plate inner face to inner face",
+      "comment": "side plate inner face to inner face this wall spans",
       "model": false
-    },
-    {
-      "name": "d6",
-      "expr": "1.7 mm",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d7",
-      "expr": "span/2 - 15 mm",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d8",
-      "expr": "lip_screw_z",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d9",
-      "expr": "2*lip_slot",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d10",
-      "expr": "1.7 mm",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d11",
-      "expr": "span/2 - 15 mm",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d12",
-      "expr": "lip_screw_z",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d13",
-      "expr": "2*lip_slot",
-      "unit": "mm",
-      "model": true
     }
   ],
   "features": [
     {
       "id": 1,
-      "name": "SealProfile",
+      "name": "WallBlank",
+      "suppressed": false,
+      "body_names": [
+        "ThroatWall"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [
+        "throat_x + wall_t/2",
+        0.0,
+        "(plate_zmax + wall_z0)/2"
+      ],
+      "length": "wall_t",
+      "width": "span + 2*groove_d - 2*groove_clr",
+      "height": "plate_zmax - wall_z0",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "InsertA",
       "suppressed": false,
       "param_names": [
-        "d1"
+        "d4",
+        "d5"
+      ],
+      "participants": [
+        "ThroatWall"
+      ],
+      "type": "cylinder",
+      "base": [
+        "throat_x - 1 mm",
+        "span/2 - 15 mm",
+        "lip_screw_z"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(m3_insert_d) / 2",
+      "height": "m3_insert_depth + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 3,
+      "name": "InsertB",
+      "suppressed": false,
+      "param_names": [
+        "d6",
+        "d7"
+      ],
+      "participants": [
+        "ThroatWall"
+      ],
+      "type": "cylinder",
+      "base": [
+        "throat_x - 1 mm",
+        "-(span/2 - 15 mm)",
+        "lip_screw_z"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(m3_insert_d) / 2",
+      "height": "m3_insert_depth + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 4,
+      "name": "InsertC",
+      "suppressed": false,
+      "param_names": [
+        "d8",
+        "d9"
+      ],
+      "participants": [
+        "ThroatWall"
+      ],
+      "type": "cylinder",
+      "base": [
+        "throat_x - 1 mm",
+        "span/6",
+        "lip_screw_z"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(m3_insert_d) / 2",
+      "height": "m3_insert_depth + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 5,
+      "name": "InsertD",
+      "suppressed": false,
+      "param_names": [
+        "d10",
+        "d11"
+      ],
+      "participants": [
+        "ThroatWall"
+      ],
+      "type": "cylinder",
+      "base": [
+        "throat_x - 1 mm",
+        "-span/6",
+        "lip_screw_z"
+      ],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(m3_insert_d) / 2",
+      "height": "m3_insert_depth + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 6,
+      "name": "HopperLedgeSketch",
+      "suppressed": false,
+      "param_names": [
+        "d12"
       ],
       "type": "sketch",
       "plane": {
@@ -529,7 +593,7 @@
           "type": "origin",
           "name": "XZ"
         },
-        "distance": "-(span/2 - groove_clr)"
+        "distance": "-span/2"
       },
       "sketch": {
         "points": [
@@ -540,32 +604,22 @@
           },
           {
             "id": "l1.start",
-            "pos": [-42.0, -94.0],
+            "pos": [44.3094, -115.0],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [-39.0, -94.0],
+            "pos": [58.0, -115.0],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [-39.0, -74.2039],
+            "pos": [58.0, -130.0],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [-33.9608, -65.476],
-            "fixed": false
-          },
-          {
-            "id": "l4.end",
-            "pos": [-35.0, -64.876],
-            "fixed": false
-          },
-          {
-            "id": "l5.end",
-            "pos": [-42.0, -77.0],
+            "pos": [52.9697, -130.0],
             "fixed": false
           }
         ],
@@ -598,22 +652,6 @@
             "id": "l4",
             "type": "line",
             "a": 4,
-            "b": 5,
-            "construction": false,
-            "fixed": true
-          },
-          {
-            "id": "l5",
-            "type": "line",
-            "a": 5,
-            "b": 6,
-            "construction": false,
-            "fixed": true
-          },
-          {
-            "id": "l6",
-            "type": "line",
-            "a": 6,
             "b": 1,
             "construction": false,
             "fixed": true
@@ -621,396 +659,87 @@
         ],
         "constraints": [],
         "counters": {
-          "l": 6
+          "l": 4
         }
       }
     },
     {
-      "id": 2,
-      "name": "SealBody",
+      "id": 7,
+      "name": "HopperLedge",
       "suppressed": false,
-      "body_names": [
-        "Seal"
-      ],
       "param_names": [
-        "d2"
+        "d13"
       ],
       "type": "extrude",
-      "sketch": 1,
+      "sketch": 6,
       "profiles": {
         "type": "all"
       },
       "extent": {
-        "distance": "span - 2*groove_clr",
+        "distance": "span",
         "convention": "total_distance",
         "direction": "positive"
       },
-      "operation": "new_body"
+      "operation": "join",
+      "targets": [
+        "ThroatWall"
+      ]
     },
     {
-      "id": 3,
-      "name": "DrumContact",
+      "id": 8,
+      "name": "PanelInsertMid",
       "suppressed": false,
       "param_names": [
-        "d3",
-        "d4"
+        "d14",
+        "d15"
       ],
       "participants": [
-        "Seal"
+        "ThroatWall"
       ],
       "type": "cylinder",
-      "base": [
-        0.0,
-        "-(span/2 + 1 mm)",
-        0.0
-      ],
-      "axis": [0.0, 1.0, 0.0],
-      "radius": "(drum_d - 2*seal_interf) / 2",
-      "height": "span + 2 mm",
+      "base": [48.2065, 0.0, 122.75],
+      "axis": [0.8660253028382761, 0.0, -0.5000001748438417],
+      "radius": "(m3_insert_d) / 2",
+      "height": "6.5 mm",
       "operation": "cut"
     },
     {
-      "id": 4,
-      "name": "SlotSketch",
+      "id": 9,
+      "name": "PanelInsertA",
       "suppressed": false,
       "param_names": [
-        "d5"
+        "d16",
+        "d17"
       ],
-      "type": "sketch",
-      "plane": {
-        "type": "offset",
-        "base": {
-          "type": "origin",
-          "name": "YZ"
-        },
-        "distance": "-(throat_x + 1 mm)"
-      },
-      "sketch": {
-        "points": [
-          {
-            "id": "origin",
-            "pos": [0.0, 0.0],
-            "fixed": true
-          },
-          {
-            "id": "p1",
-            "pos": [34.2, 81.0],
-            "fixed": false
-          },
-          {
-            "id": "p2",
-            "pos": [34.2, 89.0],
-            "fixed": false
-          },
-          {
-            "id": "p3",
-            "pos": [30.8, 89.0],
-            "fixed": false
-          },
-          {
-            "id": "p4",
-            "pos": [30.8, 81.0],
-            "fixed": false
-          },
-          {
-            "id": "a1.center",
-            "pos": [32.5, 89.0],
-            "fixed": false
-          },
-          {
-            "id": "a2.center",
-            "pos": [32.5, 81.0],
-            "fixed": false
-          },
-          {
-            "id": "p5",
-            "pos": [32.5, 85.0],
-            "fixed": false
-          },
-          {
-            "id": "p6",
-            "pos": [-30.8, 81.0],
-            "fixed": false
-          },
-          {
-            "id": "p7",
-            "pos": [-30.8, 89.0],
-            "fixed": false
-          },
-          {
-            "id": "p8",
-            "pos": [-34.2, 89.0],
-            "fixed": false
-          },
-          {
-            "id": "p9",
-            "pos": [-34.2, 81.0],
-            "fixed": false
-          },
-          {
-            "id": "a3.center",
-            "pos": [-32.5, 89.0],
-            "fixed": false
-          },
-          {
-            "id": "a4.center",
-            "pos": [-32.5, 81.0],
-            "fixed": false
-          },
-          {
-            "id": "p10",
-            "pos": [-32.5, 85.0],
-            "fixed": false
-          }
-        ],
-        "curves": [
-          {
-            "id": "l1",
-            "type": "line",
-            "a": 1,
-            "b": 2,
-            "construction": false
-          },
-          {
-            "id": "a1",
-            "type": "arc",
-            "c": 5,
-            "a": 2,
-            "b": 3,
-            "construction": false
-          },
-          {
-            "id": "l2",
-            "type": "line",
-            "a": 3,
-            "b": 4,
-            "construction": false
-          },
-          {
-            "id": "a2",
-            "type": "arc",
-            "c": 6,
-            "a": 4,
-            "b": 1,
-            "construction": false
-          },
-          {
-            "id": "l3",
-            "type": "line",
-            "a": 6,
-            "b": 5,
-            "construction": true
-          },
-          {
-            "id": "l4",
-            "type": "line",
-            "a": 8,
-            "b": 9,
-            "construction": false
-          },
-          {
-            "id": "a3",
-            "type": "arc",
-            "c": 12,
-            "a": 9,
-            "b": 10,
-            "construction": false
-          },
-          {
-            "id": "l5",
-            "type": "line",
-            "a": 10,
-            "b": 11,
-            "construction": false
-          },
-          {
-            "id": "a4",
-            "type": "arc",
-            "c": 13,
-            "a": 11,
-            "b": 8,
-            "construction": false
-          },
-          {
-            "id": "l6",
-            "type": "line",
-            "a": 13,
-            "b": 12,
-            "construction": true
-          }
-        ],
-        "constraints": [
-          {
-            "id": "k1",
-            "type": "tangent",
-            "a": 0,
-            "b": 1
-          },
-          {
-            "id": "k2",
-            "type": "tangent",
-            "a": 2,
-            "b": 1
-          },
-          {
-            "id": "k3",
-            "type": "tangent",
-            "a": 0,
-            "b": 3
-          },
-          {
-            "id": "k4",
-            "type": "tangent",
-            "a": 2,
-            "b": 3
-          },
-          {
-            "id": "k5",
-            "type": "equal",
-            "a": 3,
-            "b": 1
-          },
-          {
-            "id": "k6",
-            "type": "midpoint",
-            "p": 7,
-            "l": 4
-          },
-          {
-            "id": "k7",
-            "type": "tangent",
-            "a": 5,
-            "b": 6
-          },
-          {
-            "id": "k8",
-            "type": "tangent",
-            "a": 7,
-            "b": 6
-          },
-          {
-            "id": "k9",
-            "type": "tangent",
-            "a": 5,
-            "b": 8
-          },
-          {
-            "id": "k10",
-            "type": "tangent",
-            "a": 7,
-            "b": 8
-          },
-          {
-            "id": "k11",
-            "type": "equal",
-            "a": 8,
-            "b": 6
-          },
-          {
-            "id": "k12",
-            "type": "midpoint",
-            "p": 14,
-            "l": 9
-          },
-          {
-            "id": "k13",
-            "type": "radius",
-            "c": 1,
-            "value": 1.7,
-            "param": "d6"
-          },
-          {
-            "id": "k14",
-            "type": "distance_x",
-            "p": 0,
-            "q": 7,
-            "value": 32.5,
-            "param": "d7"
-          },
-          {
-            "id": "k15",
-            "type": "distance_y",
-            "p": 0,
-            "q": 7,
-            "value": 85.0,
-            "param": "d8"
-          },
-          {
-            "id": "k16",
-            "type": "length",
-            "l": 4,
-            "value": 8.0,
-            "param": "d9"
-          },
-          {
-            "id": "k17",
-            "type": "vertical",
-            "l": 4
-          },
-          {
-            "id": "k18",
-            "type": "radius",
-            "c": 6,
-            "value": 1.7,
-            "param": "d10"
-          },
-          {
-            "id": "k19",
-            "type": "distance_x",
-            "p": 0,
-            "q": 14,
-            "value": 32.5,
-            "param": "d11"
-          },
-          {
-            "id": "k20",
-            "type": "distance_y",
-            "p": 0,
-            "q": 14,
-            "value": 85.0,
-            "param": "d12"
-          },
-          {
-            "id": "k21",
-            "type": "length",
-            "l": 9,
-            "value": 8.0,
-            "param": "d13"
-          },
-          {
-            "id": "k22",
-            "type": "vertical",
-            "l": 9
-          }
-        ],
-        "counters": {
-          "a": 4,
-          "k": 22,
-          "l": 6,
-          "p": 10
-        }
-      }
+      "participants": [
+        "ThroatWall"
+      ],
+      "type": "cylinder",
+      "base": [48.2065, 95.0, 122.75],
+      "axis": [0.8660253028382761, 0.0, -0.5000001748438417],
+      "radius": "(m3_insert_d) / 2",
+      "height": "6.5 mm",
+      "operation": "cut"
     },
     {
-      "id": 5,
-      "name": "Slots",
+      "id": 10,
+      "name": "PanelInsertB",
       "suppressed": false,
       "param_names": [
-        "d14"
+        "d18",
+        "d19"
       ],
-      "type": "extrude",
-      "sketch": 4,
-      "profiles": {
-        "type": "all"
-      },
-      "extent": {
-        "distance": "lip_t + 2 mm",
-        "convention": "total_distance",
-        "direction": "positive"
-      },
+      "participants": [
+        "ThroatWall"
+      ],
+      "type": "cylinder",
+      "base": [48.2065, -95.0, 122.75],
+      "axis": [0.8660253028382761, 0.0, -0.5000001748438417],
+      "radius": "(m3_insert_d) / 2",
+      "height": "6.5 mm",
       "operation": "cut"
     }
   ],
-  "next_id": 6,
+  "next_id": 11,
   "next_component_color_index": 0
 }

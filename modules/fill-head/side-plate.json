@@ -422,6 +422,27 @@
       "unit": "mm",
       "comment": "M3 heat-set insert hole depth",
       "model": false
+    },
+    {
+      "name": "mm_leg_off",
+      "expr": "45 mm",
+      "unit": "mm",
+      "comment": "motor mount leg centres, either side of the shaft",
+      "model": false
+    },
+    {
+      "name": "m5_insert_d",
+      "expr": "6.4 mm",
+      "unit": "mm",
+      "comment": "hole for an M5 heat-set insert",
+      "model": false
+    },
+    {
+      "name": "m5_insert_depth",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "M5 heat-set insert hole depth",
+      "model": false
     }
   ],
   "features": [
@@ -812,8 +833,96 @@
       "radius": "(shaft_clr_d) / 2",
       "height": "plate_t + 2 mm",
       "operation": "cut"
+    },
+    {
+      "id": 19,
+      "name": "MotorInsertA",
+      "suppressed": false,
+      "param_names": [
+        "d42",
+        "d43"
+      ],
+      "participants": [
+        "SidePlate"
+      ],
+      "type": "cylinder",
+      "base": [
+        "mm_leg_off",
+        "-plate_t - 1 mm",
+        "mm_leg_off"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(m5_insert_d) / 2",
+      "height": "m5_insert_depth + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 20,
+      "name": "MotorInsertB",
+      "suppressed": false,
+      "param_names": [
+        "d44",
+        "d45"
+      ],
+      "participants": [
+        "SidePlate"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-mm_leg_off",
+        "-plate_t - 1 mm",
+        "mm_leg_off"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(m5_insert_d) / 2",
+      "height": "m5_insert_depth + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 21,
+      "name": "MotorInsertC",
+      "suppressed": false,
+      "param_names": [
+        "d46",
+        "d47"
+      ],
+      "participants": [
+        "SidePlate"
+      ],
+      "type": "cylinder",
+      "base": [
+        "mm_leg_off",
+        "-plate_t - 1 mm",
+        "-mm_leg_off"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(m5_insert_d) / 2",
+      "height": "m5_insert_depth + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 22,
+      "name": "MotorInsertD",
+      "suppressed": false,
+      "param_names": [
+        "d48",
+        "d49"
+      ],
+      "participants": [
+        "SidePlate"
+      ],
+      "type": "cylinder",
+      "base": [
+        "-mm_leg_off",
+        "-plate_t - 1 mm",
+        "-mm_leg_off"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(m5_insert_d) / 2",
+      "height": "m5_insert_depth + 1 mm",
+      "operation": "cut"
     }
   ],
-  "next_id": 19,
+  "next_id": 23,
   "next_component_color_index": 0
 }

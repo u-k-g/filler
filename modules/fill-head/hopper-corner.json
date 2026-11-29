@@ -1,6 +1,6 @@
 {
   "format": "solidcraft/75",
-  "name": "throat-wall",
+  "name": "hopper-corner",
   "units": "mm",
   "params": [
     {
@@ -28,14 +28,14 @@
       "name": "cav_w",
       "expr": "67 mm",
       "unit": "mm",
-      "comment": "pocket width at its floor, across the drum axis; tuned for 180 cm3",
+      "comment": "pocket width at its floor, across the drum axis; kept at 67 so the opening (~75 mm) fits the throat",
       "model": false
     },
     {
       "name": "cav_depth",
-      "expr": "50 mm",
+      "expr": "57.5 mm",
       "unit": "mm",
-      "comment": "drum surface to pocket floor, at the pocket centre",
+      "comment": "drum surface to pocket floor, at the pocket centre; with cav_w 67 gives 210 cm3",
       "model": false
     },
     {
@@ -75,9 +75,9 @@
     },
     {
       "name": "rod_r",
-      "expr": "drum_d / 4",
+      "expr": "55 mm",
       "unit": "mm",
-      "comment": "clamp rod circle radius, half the drum radius",
+      "comment": "clamp rod circle radius; moved out from 40 so the rods at 60/300 deg clear the 57.5 mm deep pocket by ~11 mm",
       "model": false
     },
     {
@@ -91,7 +91,14 @@
       "name": "rod_a0",
       "expr": "60 deg",
       "unit": "deg",
-      "comment": "first clamp rod angle from the pocket centreline; the others follow at 120 deg",
+      "comment": "first clamp rod angle from the pocket centreline; rods at 60, 180 and 300 deg",
+      "model": false
+    },
+    {
+      "name": "rod_span",
+      "expr": "360 deg",
+      "unit": "deg",
+      "comment": "angle the 3 clamp rods are spread over (360 = evenly spaced)",
       "model": false
     },
     {
@@ -172,27 +179,6 @@
       "model": false
     },
     {
-      "name": "collar_d",
-      "expr": "32 mm",
-      "unit": "mm",
-      "comment": "shaft collar outside diameter",
-      "model": false
-    },
-    {
-      "name": "collar_w",
-      "expr": "10 mm",
-      "unit": "mm",
-      "comment": "shaft collar width along the shaft",
-      "model": false
-    },
-    {
-      "name": "insert_d",
-      "expr": "5.6 mm",
-      "unit": "mm",
-      "comment": "hole for an M4 heat-set insert",
-      "model": false
-    },
-    {
       "name": "end_gap",
       "expr": "1 mm",
       "unit": "mm",
@@ -200,17 +186,17 @@
       "model": false
     },
     {
-      "name": "test_drum_len",
-      "expr": "cap_drive_t + pitch + cap_idle_t",
+      "name": "hub_d",
+      "expr": "18 mm",
       "unit": "mm",
-      "comment": "test rig drum: one segment and both end caps",
+      "comment": "raised ring on each end cap's outer face; touches only the bearing's inner ring (check against the bought bearing)",
       "model": false
     },
     {
-      "name": "test_span",
-      "expr": "test_drum_len + 2 * end_gap",
+      "name": "hub_h",
+      "expr": "end_gap - 0.2 mm",
       "unit": "mm",
-      "comment": "test rig: side plate inner face to inner face",
+      "comment": "ring height; leaves 0.2 mm each side, 0.4 mm total end play between the bearings",
       "model": false
     },
     {
@@ -288,13 +274,6 @@
       "expr": "20 mm",
       "unit": "mm",
       "comment": "shaft clearance hole through the side plate",
-      "model": false
-    },
-    {
-      "name": "collar_clr",
-      "expr": "2 mm",
-      "unit": "mm",
-      "comment": "radial clearance around the shaft collar in the side plate recess",
       "model": false
     },
     {
@@ -448,7 +427,7 @@
       "name": "m3_insert_d",
       "expr": "4 mm",
       "unit": "mm",
-      "comment": "hole for an M3 heat-set insert",
+      "comment": "hole for an M3 heat-set insert (throat walls, shaft collars, crank)",
       "model": false
     },
     {
@@ -459,83 +438,424 @@
       "model": false
     },
     {
-      "name": "span",
-      "expr": "test_span",
+      "name": "gb_flange",
+      "expr": "57 mm",
       "unit": "mm",
-      "comment": "side plate inner face to inner face this wall spans",
+      "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)",
+      "model": false
+    },
+    {
+      "name": "gb_flange_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "gearbox flange thickness (assumed; check on arrival)",
+      "model": false
+    },
+    {
+      "name": "gb_hole_sq",
+      "expr": "47.14 mm",
+      "unit": "mm",
+      "comment": "gearbox flange hole square, 4 x 5.2 mm through",
+      "model": false
+    },
+    {
+      "name": "gb_pilot_d",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "gearbox centring boss diameter",
+      "model": false
+    },
+    {
+      "name": "gb_pilot_h",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "gearbox centring boss height",
+      "model": false
+    },
+    {
+      "name": "gb_len",
+      "expr": "54 mm",
+      "unit": "mm",
+      "comment": "gearbox length including flange",
+      "model": false
+    },
+    {
+      "name": "gb_shaft_d",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "gearbox output shaft, 5 x 5 key",
+      "model": false
+    },
+    {
+      "name": "gb_shaft_l",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "gearbox output shaft length from the boss face",
+      "model": false
+    },
+    {
+      "name": "motor_len",
+      "expr": "55 mm",
+      "unit": "mm",
+      "comment": "NEMA23 motor body length",
+      "model": false
+    },
+    {
+      "name": "cpl_d",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "jaw coupling hub diameter",
+      "model": false
+    },
+    {
+      "name": "cpl_base",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "jaw coupling hub base length (the part that grips the shaft)",
+      "model": false
+    },
+    {
+      "name": "cpl_jaw",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "jaw length",
+      "model": false
+    },
+    {
+      "name": "cpl_gap",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "hub base face to hub base face; the TPU spider fills it",
+      "model": false
+    },
+    {
+      "name": "mm_t",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "motor mount front plate thickness",
+      "model": false
+    },
+    {
+      "name": "mm_size",
+      "expr": "106 mm",
+      "unit": "mm",
+      "comment": "motor mount front plate square",
+      "model": false
+    },
+    {
+      "name": "mm_leg",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "motor mount leg square",
+      "model": false
+    },
+    {
+      "name": "mm_leg_off",
+      "expr": "45 mm",
+      "unit": "mm",
+      "comment": "motor mount leg centres and side plate inserts, either side of the shaft",
+      "model": false
+    },
+    {
+      "name": "funnel_top_r",
+      "expr": "82 mm",
+      "unit": "mm",
+      "comment": "funnel top edge follows the drum at this radius (2 mm clear)",
+      "model": false
+    },
+    {
+      "name": "funnel_out",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "funnel outlet square",
+      "model": false
+    },
+    {
+      "name": "funnel_h",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "drum bottom to funnel outlet",
+      "model": false
+    },
+    {
+      "name": "funnel_wall",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "funnel wall",
+      "model": false
+    },
+    {
+      "name": "hop_h",
+      "expr": "196 mm",
+      "unit": "mm",
+      "comment": "hopper height above the throat; with 60 deg long walls gives 11 L",
+      "model": false
+    },
+    {
+      "name": "hop_slope",
+      "expr": "60 deg",
+      "unit": "deg",
+      "comment": "hopper long wall angle from horizontal",
+      "model": false
+    },
+    {
+      "name": "hop_sheet",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Delrin sheet for hopper panels",
       "model": false
     }
   ],
   "features": [
     {
       "id": 1,
-      "name": "WallBlank",
+      "name": "AngleSection",
       "suppressed": false,
-      "body_names": [
-        "ThroatWall"
-      ],
       "param_names": [
-        "d1",
-        "d2",
-        "d3"
+        "d1"
       ],
-      "type": "box",
-      "corner": [
-        "throat_x + wall_t/2",
-        0.0,
-        "(plate_zmax + wall_z0)/2"
-      ],
-      "length": "wall_t",
-      "width": "span + 2*groove_d - 2*groove_clr",
-      "height": "plate_zmax - wall_z0",
-      "operation": "new_body",
-      "centred": true
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-98 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [-20.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [6.0, -6.0],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [6.0, 20.0],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [0.0, 20.0],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [-20.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "coincident",
+            "p": 0,
+            "q": 5
+          }
+        ],
+        "counters": {
+          "k": 1,
+          "l": 6
+        }
+      }
     },
     {
       "id": 2,
-      "name": "InsertA",
+      "name": "Angle",
       "suppressed": false,
+      "body_names": [
+        "HopperCorner"
+      ],
       "param_names": [
-        "d4",
-        "d5"
+        "d2"
       ],
-      "participants": [
-        "ThroatWall"
-      ],
-      "type": "cylinder",
-      "base": [
-        "throat_x - 1 mm",
-        "span/2 - 15 mm",
-        "lip_screw_z"
-      ],
-      "axis": [1.0, 0.0, 0.0],
-      "radius": "(m3_insert_d) / 2",
-      "height": "m3_insert_depth + 1 mm",
-      "operation": "cut"
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "196 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
     },
     {
       "id": 3,
-      "name": "InsertB",
+      "name": "LongInsert1",
       "suppressed": false,
       "param_names": [
-        "d6",
-        "d7"
+        "d3",
+        "d4"
       ],
       "participants": [
-        "ThroatWall"
+        "HopperCorner"
       ],
       "type": "cylinder",
-      "base": [
-        "throat_x - 1 mm",
-        "-(span/2 - 15 mm)",
-        "lip_screw_z"
-      ],
+      "base": [-0.5, 10.0, -60.0],
       "axis": [1.0, 0.0, 0.0],
       "radius": "(m3_insert_d) / 2",
-      "height": "m3_insert_depth + 1 mm",
+      "height": "5.5 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 4,
+      "name": "LongInsert2",
+      "suppressed": false,
+      "param_names": [
+        "d5",
+        "d6"
+      ],
+      "participants": [
+        "HopperCorner"
+      ],
+      "type": "cylinder",
+      "base": [-0.5, 10.0, 0.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(m3_insert_d) / 2",
+      "height": "5.5 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 5,
+      "name": "LongInsert3",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8"
+      ],
+      "participants": [
+        "HopperCorner"
+      ],
+      "type": "cylinder",
+      "base": [-0.5, 10.0, 60.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "(m3_insert_d) / 2",
+      "height": "5.5 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 6,
+      "name": "EndInsert1",
+      "suppressed": false,
+      "param_names": [
+        "d9",
+        "d10"
+      ],
+      "participants": [
+        "HopperCorner"
+      ],
+      "type": "cylinder",
+      "base": [-11.0, 0.5, -60.0],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(m3_insert_d) / 2",
+      "height": "5.5 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 7,
+      "name": "EndInsert2",
+      "suppressed": false,
+      "param_names": [
+        "d11",
+        "d12"
+      ],
+      "participants": [
+        "HopperCorner"
+      ],
+      "type": "cylinder",
+      "base": [-11.0, 0.5, 0.0],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(m3_insert_d) / 2",
+      "height": "5.5 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 8,
+      "name": "EndInsert3",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14"
+      ],
+      "participants": [
+        "HopperCorner"
+      ],
+      "type": "cylinder",
+      "base": [-11.0, 0.5, 60.0],
+      "axis": [0.0, -1.0, 0.0],
+      "radius": "(m3_insert_d) / 2",
+      "height": "5.5 mm",
       "operation": "cut"
     }
   ],
-  "next_id": 4,
+  "next_id": 9,
   "next_component_color_index": 0
 }

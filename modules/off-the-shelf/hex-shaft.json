@@ -12,7 +12,7 @@
     },
     {
       "name": "len",
-      "expr": "360 mm",
+      "expr": "345 mm",
       "unit": "mm",
       "comment": "cut length",
       "model": false
@@ -277,7 +277,7 @@
       "operation": "new_body"
     }
   ],
-  "next_id": 5,
+  "next_id": 6,
   "next_component_color_index": 0,
   "configs": {
     "columns": [
@@ -287,16 +287,16 @@
     ],
     "rows": [
       {
-        "id": 4,
-        "name": "L360",
+        "id": 5,
+        "name": "L345",
         "cells": [
-          "360 mm"
+          "345 mm"
         ]
       }
     ],
     "row_identities": {
-      "4": 18266891010933604565
+      "5": 9474502480298859609
     },
-    "active": "L360"
+    "active": "L345"
   }
 }

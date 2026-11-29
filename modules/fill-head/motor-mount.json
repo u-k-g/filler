@@ -1,0 +1,871 @@
+{
+  "format": "solidcraft/75",
+  "name": "motor-mount",
+  "units": "mm",
+  "params": [
+    {
+      "name": "pitch",
+      "expr": "63.5 mm",
+      "unit": "mm",
+      "comment": "cell pitch, both directions",
+      "model": false
+    },
+    {
+      "name": "drum_d",
+      "expr": "160 mm",
+      "unit": "mm",
+      "comment": "drum outside diameter",
+      "model": false
+    },
+    {
+      "name": "cav_ax",
+      "expr": "54 mm",
+      "unit": "mm",
+      "comment": "pocket length along the drum axis",
+      "model": false
+    },
+    {
+      "name": "cav_w",
+      "expr": "67 mm",
+      "unit": "mm",
+      "comment": "pocket width at its floor, across the drum axis; kept at 67 so the opening (~75 mm) fits the throat",
+      "model": false
+    },
+    {
+      "name": "cav_depth",
+      "expr": "57.5 mm",
+      "unit": "mm",
+      "comment": "drum surface to pocket floor, at the pocket centre; with cav_w 67 gives 210 cm3",
+      "model": false
+    },
+    {
+      "name": "cav_draft",
+      "expr": "5 deg",
+      "unit": "deg",
+      "comment": "pocket side walls open outward",
+      "model": false
+    },
+    {
+      "name": "cav_fillet",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "pocket floor corners",
+      "model": false
+    },
+    {
+      "name": "web",
+      "expr": "pitch - cav_ax",
+      "unit": "mm",
+      "comment": "solid wall between neighbouring pockets",
+      "model": false
+    },
+    {
+      "name": "hex_af",
+      "expr": "0.5 in",
+      "unit": "mm",
+      "comment": "hex shaft across flats",
+      "model": false
+    },
+    {
+      "name": "hex_clr",
+      "expr": "0.25 mm",
+      "unit": "mm",
+      "comment": "added to hex_af for the printed hex hole",
+      "model": false
+    },
+    {
+      "name": "rod_r",
+      "expr": "55 mm",
+      "unit": "mm",
+      "comment": "clamp rod circle radius; moved out from 40 so the rods at 60/300 deg clear the 57.5 mm deep pocket by ~11 mm",
+      "model": false
+    },
+    {
+      "name": "rod_d",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "M5 clearance hole",
+      "model": false
+    },
+    {
+      "name": "rod_a0",
+      "expr": "60 deg",
+      "unit": "deg",
+      "comment": "first clamp rod angle from the pocket centreline; rods at 60, 180 and 300 deg",
+      "model": false
+    },
+    {
+      "name": "rod_span",
+      "expr": "360 deg",
+      "unit": "deg",
+      "comment": "angle the 3 clamp rods are spread over (360 = evenly spaced)",
+      "model": false
+    },
+    {
+      "name": "cap_drive_t",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "drive end cap thickness",
+      "model": false
+    },
+    {
+      "name": "cap_idle_t",
+      "expr": "cap_drive_t + web",
+      "unit": "mm",
+      "comment": "idle end cap closes the last open pocket, so it carries one extra web",
+      "model": false
+    },
+    {
+      "name": "drum_len",
+      "expr": "cap_drive_t + 4 * pitch + cap_idle_t",
+      "unit": "mm",
+      "comment": "overall drum length",
+      "model": false
+    },
+    {
+      "name": "nut_af",
+      "expr": "8.2 mm",
+      "unit": "mm",
+      "comment": "M5 nut pocket across flats, 0.2 mm over the nut",
+      "model": false
+    },
+    {
+      "name": "nut_depth",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "comment": "M5 nut pocket depth in the idle end cap",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "13 mm",
+      "unit": "mm",
+      "comment": "round counterbore for the tightened M5 nut and washer, room for a socket",
+      "model": false
+    },
+    {
+      "name": "cb_depth",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "counterbore depth in the drive end cap, nut plus washer below the face",
+      "model": false
+    },
+    {
+      "name": "mag_d",
+      "expr": "6.1 mm",
+      "unit": "mm",
+      "comment": "press-fit hole for a 6 x 3 mm round magnet",
+      "model": false
+    },
+    {
+      "name": "mag_t",
+      "expr": "3.2 mm",
+      "unit": "mm",
+      "comment": "magnet hole depth, magnet sits just below the face",
+      "model": false
+    },
+    {
+      "name": "mag_r",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "magnet radius on the drive end cap",
+      "model": false
+    },
+    {
+      "name": "mag_a",
+      "expr": "90 deg",
+      "unit": "deg",
+      "comment": "magnet angle from the pocket centreline; the hall sensor sits here when the drum is home",
+      "model": false
+    },
+    {
+      "name": "end_gap",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "drum end cap face to side plate inner face",
+      "model": false
+    },
+    {
+      "name": "hub_d",
+      "expr": "18 mm",
+      "unit": "mm",
+      "comment": "raised ring on each end cap's outer face; touches only the bearing's inner ring (check against the bought bearing)",
+      "model": false
+    },
+    {
+      "name": "hub_h",
+      "expr": "end_gap - 0.2 mm",
+      "unit": "mm",
+      "comment": "ring height; leaves 0.2 mm each side, 0.4 mm total end play between the bearings",
+      "model": false
+    },
+    {
+      "name": "head_span",
+      "expr": "drum_len + 2 * end_gap",
+      "unit": "mm",
+      "comment": "full fill head: side plate inner face to inner face",
+      "model": false
+    },
+    {
+      "name": "plate_t",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "side plate thickness",
+      "model": false
+    },
+    {
+      "name": "plate_w",
+      "expr": "200 mm",
+      "unit": "mm",
+      "comment": "side plate width along belt travel",
+      "model": false
+    },
+    {
+      "name": "plate_zmin",
+      "expr": "-100 mm",
+      "unit": "mm",
+      "comment": "side plate bottom edge, from the drum axis",
+      "model": false
+    },
+    {
+      "name": "plate_zmax",
+      "expr": "115 mm",
+      "unit": "mm",
+      "comment": "side plate top edge, from the drum axis; also the throat wall top",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "1.125 in",
+      "unit": "mm",
+      "comment": "flanged 1/2 in hex bearing outside diameter",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "0.3125 in",
+      "unit": "mm",
+      "comment": "bearing overall width including flange",
+      "model": false
+    },
+    {
+      "name": "brg_fl_d",
+      "expr": "1.25 in",
+      "unit": "mm",
+      "comment": "bearing flange diameter",
+      "model": false
+    },
+    {
+      "name": "brg_fl_t",
+      "expr": "0.0625 in",
+      "unit": "mm",
+      "comment": "bearing flange thickness",
+      "model": false
+    },
+    {
+      "name": "brg_fit",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "added to brg_od for the printed press-fit bore",
+      "model": false
+    },
+    {
+      "name": "shaft_clr_d",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "shaft clearance hole through the side plate",
+      "model": false
+    },
+    {
+      "name": "throat_x",
+      "expr": "42 mm",
+      "unit": "mm",
+      "comment": "throat wall inner face, either side of the drum axis",
+      "model": false
+    },
+    {
+      "name": "wall_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "throat wall thickness",
+      "model": false
+    },
+    {
+      "name": "wall_z0",
+      "expr": "72 mm",
+      "unit": "mm",
+      "comment": "throat wall bottom edge, clear of the drum",
+      "model": false
+    },
+    {
+      "name": "groove_d",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "depth of the side plate grooves that hold the throat walls",
+      "model": false
+    },
+    {
+      "name": "groove_clr",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "clearance each side of a throat wall in its groove",
+      "model": false
+    },
+    {
+      "name": "ext_x",
+      "expr": "90 mm",
+      "unit": "mm",
+      "comment": "2020 cross member centres, either side of the drum axis",
+      "model": false
+    },
+    {
+      "name": "ext_z_lo",
+      "expr": "-90 mm",
+      "unit": "mm",
+      "comment": "lower 2020 cross member centre height",
+      "model": false
+    },
+    {
+      "name": "ext_z_hi",
+      "expr": "105 mm",
+      "unit": "mm",
+      "comment": "upper 2020 cross member centre height",
+      "model": false
+    },
+    {
+      "name": "post_x",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "vertical 2020 post bolt holes, either side of the drum axis",
+      "model": false
+    },
+    {
+      "name": "post_z_lo",
+      "expr": "-60 mm",
+      "unit": "mm",
+      "comment": "lower post bolt height",
+      "model": false
+    },
+    {
+      "name": "post_z_hi",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "upper post bolt height",
+      "model": false
+    },
+    {
+      "name": "hall_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "hall sensor hole in the drive side plate, from the outer face",
+      "model": false
+    },
+    {
+      "name": "hall_wall",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "plastic left between the hall sensor and the drum",
+      "model": false
+    },
+    {
+      "name": "lip_gap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "scraping lip edge to drum surface, set by hand through slots",
+      "model": false
+    },
+    {
+      "name": "m5_insert_d",
+      "expr": "6.4 mm",
+      "unit": "mm",
+      "comment": "hole for an M5 heat-set insert",
+      "model": false
+    },
+    {
+      "name": "m5_insert_depth",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "M5 heat-set insert hole depth",
+      "model": false
+    },
+    {
+      "name": "seal_interf",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "TPU rear seal flap presses this far into the drum radius",
+      "model": false
+    },
+    {
+      "name": "lip_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "scraping lip and rear seal mounting strip thickness",
+      "model": false
+    },
+    {
+      "name": "lip_top",
+      "expr": "94 mm",
+      "unit": "mm",
+      "comment": "scraping lip and rear seal top edge height",
+      "model": false
+    },
+    {
+      "name": "lip_screw_z",
+      "expr": "85 mm",
+      "unit": "mm",
+      "comment": "lip and seal screw height",
+      "model": false
+    },
+    {
+      "name": "lip_slot",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "lip and seal slot travel up and down from centre",
+      "model": false
+    },
+    {
+      "name": "m3_insert_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "hole for an M3 heat-set insert (throat walls, shaft collars, crank)",
+      "model": false
+    },
+    {
+      "name": "m3_insert_depth",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "M3 heat-set insert hole depth",
+      "model": false
+    },
+    {
+      "name": "gb_flange",
+      "expr": "57 mm",
+      "unit": "mm",
+      "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)",
+      "model": false
+    },
+    {
+      "name": "gb_flange_t",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "gearbox flange thickness (assumed; check on arrival)",
+      "model": false
+    },
+    {
+      "name": "gb_hole_sq",
+      "expr": "47.14 mm",
+      "unit": "mm",
+      "comment": "gearbox flange hole square, 4 x 5.2 mm through",
+      "model": false
+    },
+    {
+      "name": "gb_pilot_d",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "gearbox centring boss diameter",
+      "model": false
+    },
+    {
+      "name": "gb_pilot_h",
+      "expr": "2.5 mm",
+      "unit": "mm",
+      "comment": "gearbox centring boss height",
+      "model": false
+    },
+    {
+      "name": "gb_len",
+      "expr": "54 mm",
+      "unit": "mm",
+      "comment": "gearbox length including flange",
+      "model": false
+    },
+    {
+      "name": "gb_shaft_d",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "gearbox output shaft, 5 x 5 key",
+      "model": false
+    },
+    {
+      "name": "gb_shaft_l",
+      "expr": "34 mm",
+      "unit": "mm",
+      "comment": "gearbox output shaft length from the boss face",
+      "model": false
+    },
+    {
+      "name": "motor_len",
+      "expr": "55 mm",
+      "unit": "mm",
+      "comment": "NEMA23 motor body length",
+      "model": false
+    },
+    {
+      "name": "cpl_d",
+      "expr": "40 mm",
+      "unit": "mm",
+      "comment": "jaw coupling hub diameter",
+      "model": false
+    },
+    {
+      "name": "cpl_base",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "jaw coupling hub base length (the part that grips the shaft)",
+      "model": false
+    },
+    {
+      "name": "cpl_jaw",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "jaw length",
+      "model": false
+    },
+    {
+      "name": "cpl_gap",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "hub base face to hub base face; the TPU spider fills it",
+      "model": false
+    },
+    {
+      "name": "mm_t",
+      "expr": "12 mm",
+      "unit": "mm",
+      "comment": "motor mount front plate thickness",
+      "model": false
+    },
+    {
+      "name": "mm_size",
+      "expr": "106 mm",
+      "unit": "mm",
+      "comment": "motor mount front plate square",
+      "model": false
+    },
+    {
+      "name": "mm_leg",
+      "expr": "14 mm",
+      "unit": "mm",
+      "comment": "motor mount leg square",
+      "model": false
+    },
+    {
+      "name": "mm_leg_off",
+      "expr": "45 mm",
+      "unit": "mm",
+      "comment": "motor mount leg centres and side plate inserts, either side of the shaft",
+      "model": false
+    },
+    {
+      "name": "funnel_top_r",
+      "expr": "82 mm",
+      "unit": "mm",
+      "comment": "funnel top edge follows the drum at this radius (2 mm clear)",
+      "model": false
+    },
+    {
+      "name": "funnel_out",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "funnel outlet square",
+      "model": false
+    },
+    {
+      "name": "funnel_h",
+      "expr": "30 mm",
+      "unit": "mm",
+      "comment": "drum bottom to funnel outlet",
+      "model": false
+    },
+    {
+      "name": "funnel_wall",
+      "expr": "1.6 mm",
+      "unit": "mm",
+      "comment": "funnel wall",
+      "model": false
+    },
+    {
+      "name": "hop_h",
+      "expr": "196 mm",
+      "unit": "mm",
+      "comment": "hopper height above the throat; with 60 deg long walls gives 11 L",
+      "model": false
+    },
+    {
+      "name": "hop_slope",
+      "expr": "60 deg",
+      "unit": "deg",
+      "comment": "hopper long wall angle from horizontal",
+      "model": false
+    },
+    {
+      "name": "hop_sheet",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "Delrin sheet for hopper panels",
+      "model": false
+    },
+    {
+      "name": "plate_out_y",
+      "expr": "-(head_span/2 + plate_t)",
+      "unit": "mm",
+      "comment": "drive side plate outer face",
+      "model": false
+    },
+    {
+      "name": "gb_face_y",
+      "expr": "plate_out_y - 1 mm - cpl_base - cpl_gap - 1 mm - gb_shaft_l - gb_pilot_h",
+      "unit": "mm",
+      "comment": "gearbox flange face: coupling hubs and shafts set the stack-up",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "FrontPlate",
+      "suppressed": false,
+      "body_names": [
+        "MotorMount"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [
+        0.0,
+        "gb_face_y + mm_t/2",
+        0.0
+      ],
+      "length": "mm_size",
+      "width": "mm_t",
+      "height": "mm_size",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "LegA",
+      "suppressed": false,
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "participants": [
+        "MotorMount"
+      ],
+      "type": "box",
+      "corner": [
+        "mm_leg_off",
+        "(plate_out_y + gb_face_y + mm_t)/2",
+        "mm_leg_off"
+      ],
+      "length": "mm_leg",
+      "width": "plate_out_y - gb_face_y - mm_t",
+      "height": "mm_leg",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 3,
+      "name": "LegB",
+      "suppressed": false,
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "participants": [
+        "MotorMount"
+      ],
+      "type": "box",
+      "corner": [
+        "-mm_leg_off",
+        "(plate_out_y + gb_face_y + mm_t)/2",
+        "mm_leg_off"
+      ],
+      "length": "mm_leg",
+      "width": "plate_out_y - gb_face_y - mm_t",
+      "height": "mm_leg",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 4,
+      "name": "LegC",
+      "suppressed": false,
+      "param_names": [
+        "d10",
+        "d11",
+        "d12"
+      ],
+      "participants": [
+        "MotorMount"
+      ],
+      "type": "box",
+      "corner": [
+        "mm_leg_off",
+        "(plate_out_y + gb_face_y + mm_t)/2",
+        "-mm_leg_off"
+      ],
+      "length": "mm_leg",
+      "width": "plate_out_y - gb_face_y - mm_t",
+      "height": "mm_leg",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 5,
+      "name": "LegD",
+      "suppressed": false,
+      "param_names": [
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "participants": [
+        "MotorMount"
+      ],
+      "type": "box",
+      "corner": [
+        "-mm_leg_off",
+        "(plate_out_y + gb_face_y + mm_t)/2",
+        "-mm_leg_off"
+      ],
+      "length": "mm_leg",
+      "width": "plate_out_y - gb_face_y - mm_t",
+      "height": "mm_leg",
+      "operation": "join",
+      "centred": true
+    },
+    {
+      "id": 6,
+      "name": "PilotHole",
+      "suppressed": false,
+      "param_names": [
+        "d16",
+        "d17"
+      ],
+      "participants": [
+        "MotorMount"
+      ],
+      "type": "cylinder",
+      "base": [
+        0.0,
+        "gb_face_y - 1 mm",
+        0.0
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(gb_pilot_d + 0.4 mm) / 2",
+      "height": "mm_t + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 7,
+      "name": "GbInsertA",
+      "suppressed": false,
+      "param_names": [
+        "d18",
+        "d19"
+      ],
+      "participants": [
+        "MotorMount"
+      ],
+      "type": "cylinder",
+      "base": [
+        "gb_hole_sq/2",
+        "gb_face_y - 1 mm",
+        "gb_hole_sq/2"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(m5_insert_d) / 2",
+      "height": "m5_insert_depth + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 8,
+      "name": "GbInserts",
+      "suppressed": false,
+      "param_names": [
+        "d20",
+        "d21"
+      ],
+      "type": "pattern",
+      "features": [7],
+      "pattern": {
+        "type": "circular",
+        "origin": [0.0, 0.0, 0.0],
+        "axis": [0.0, 1.0, 0.0],
+        "count": "4",
+        "angle": "360 deg"
+      }
+    },
+    {
+      "id": 9,
+      "name": "LegHoleA",
+      "suppressed": false,
+      "param_names": [
+        "d22",
+        "d23"
+      ],
+      "participants": [
+        "MotorMount"
+      ],
+      "type": "cylinder",
+      "base": [
+        "mm_leg_off",
+        "gb_face_y - 1 mm",
+        "mm_leg_off"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(5.5 mm) / 2",
+      "height": "plate_out_y - gb_face_y + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 10,
+      "name": "LegCboreA",
+      "suppressed": false,
+      "param_names": [
+        "d24",
+        "d25"
+      ],
+      "participants": [
+        "MotorMount"
+      ],
+      "type": "cylinder",
+      "base": [
+        "mm_leg_off",
+        "gb_face_y - 1 mm",
+        "mm_leg_off"
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(9.5 mm) / 2",
+      "height": "5.5 mm + 1 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 11,
+      "name": "LegHoles",
+      "suppressed": false,
+      "param_names": [
+        "d26",
+        "d27"
+      ],
+      "type": "pattern",
+      "features": [9, 10],
+      "pattern": {
+        "type": "circular",
+        "origin": [0.0, 0.0, 0.0],
+        "axis": [0.0, 1.0, 0.0],
+        "count": "4",
+        "angle": "360 deg"
+      }
+    }
+  ],
+  "next_id": 12,
+  "next_component_color_index": 0
+}
