@@ -1,0 +1,901 @@
+{
+  "format": "solidcraft/68",
+  "name": "scraping-lip",
+  "units": "mm",
+  "params": [
+    {
+      "name": "pitch",
+      "expr": "63.5 mm",
+      "unit": "mm",
+      "comment": "cell pitch, both directions",
+      "model": false
+    },
+    {
+      "name": "drum_d",
+      "expr": "160 mm",
+      "unit": "mm",
+      "comment": "drum outside diameter",
+      "model": false
+    },
+    {
+      "name": "cav_ax",
+      "expr": "54 mm",
+      "unit": "mm",
+      "comment": "pocket length along the drum axis",
+      "model": false
+    },
+    {
+      "name": "cav_w",
+      "expr": "67 mm",
+      "unit": "mm",
+      "comment": "pocket width at its floor, across the drum axis; tuned for 180 cm3",
+      "model": false
+    },
+    {
+      "name": "cav_depth",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "drum surface to pocket floor, at the pocket centre",
+      "model": false
+    },
+    {
+      "name": "cav_draft",
+      "expr": "5 deg",
+      "unit": "deg",
+      "comment": "pocket side walls open outward",
+      "model": false
+    },
+    {
+      "name": "cav_fillet",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "pocket floor corners",
+      "model": false
+    },
+    {
+      "name": "web",
+      "expr": "pitch - cav_ax",
+      "unit": "mm",
+      "comment": "solid wall between neighbouring pockets",
+      "model": false
+    },
+    {
+      "name": "hex_af",
+      "expr": "0.5 in",
+      "unit": "mm",
+      "comment": "hex shaft across flats",
+      "model": false
+    },
+    {
+      "name": "hex_clr",
+      "expr": "0.25 mm",
+      "unit": "mm",
+      "comment": "added to hex_af for the printed hex hole",
+      "model": false
+    },
+    {
+      "name": "rod_r",
+      "expr": "drum_d / 4",
+      "unit": "mm",
+      "comment": "clamp rod circle radius, half the drum radius",
+      "model": false
+    },
+    {
+      "name": "rod_d",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "M5 clearance hole",
+      "model": false
+    },
+    {
+      "name": "rod_a0",
+      "expr": "60 deg",
+      "unit": "deg",
+      "comment": "first clamp rod angle from the pocket centreline; the others follow at 120 deg",
+      "model": false
+    },
+    {
+      "name": "cap_drive_t",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "drive end cap thickness",
+      "model": false
+    },
+    {
+      "name": "cap_idle_t",
+      "expr": "cap_drive_t + web",
+      "unit": "mm",
+      "comment": "idle end cap closes the last open pocket, so it carries one extra web",
+      "model": false
+    },
+    {
+      "name": "drum_len",
+      "expr": "cap_drive_t + 4 * pitch + cap_idle_t",
+      "unit": "mm",
+      "comment": "overall drum length",
+      "model": false
+    },
+    {
+      "name": "nut_af",
+      "expr": "8.2 mm",
+      "unit": "mm",
+      "comment": "M5 nut pocket across flats, 0.2 mm over the nut",
+      "model": false
+    },
+    {
+      "name": "nut_depth",
+      "expr": "4.5 mm",
+      "unit": "mm",
+      "comment": "M5 nut pocket depth in the idle end cap",
+      "model": false
+    },
+    {
+      "name": "cb_d",
+      "expr": "13 mm",
+      "unit": "mm",
+      "comment": "round counterbore for the tightened M5 nut and washer, room for a socket",
+      "model": false
+    },
+    {
+      "name": "cb_depth",
+      "expr": "5.5 mm",
+      "unit": "mm",
+      "comment": "counterbore depth in the drive end cap, nut plus washer below the face",
+      "model": false
+    },
+    {
+      "name": "mag_d",
+      "expr": "6.1 mm",
+      "unit": "mm",
+      "comment": "press-fit hole for a 6 x 3 mm round magnet",
+      "model": false
+    },
+    {
+      "name": "mag_t",
+      "expr": "3.2 mm",
+      "unit": "mm",
+      "comment": "magnet hole depth, magnet sits just below the face",
+      "model": false
+    },
+    {
+      "name": "mag_r",
+      "expr": "60 mm",
+      "unit": "mm",
+      "comment": "magnet radius on the drive end cap",
+      "model": false
+    },
+    {
+      "name": "mag_a",
+      "expr": "90 deg",
+      "unit": "deg",
+      "comment": "magnet angle from the pocket centreline; the hall sensor sits here when the drum is home",
+      "model": false
+    },
+    {
+      "name": "collar_d",
+      "expr": "32 mm",
+      "unit": "mm",
+      "comment": "shaft collar outside diameter",
+      "model": false
+    },
+    {
+      "name": "collar_w",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "shaft collar width along the shaft",
+      "model": false
+    },
+    {
+      "name": "insert_d",
+      "expr": "5.6 mm",
+      "unit": "mm",
+      "comment": "hole for an M4 heat-set insert",
+      "model": false
+    },
+    {
+      "name": "end_gap",
+      "expr": "1 mm",
+      "unit": "mm",
+      "comment": "drum end cap face to side plate inner face",
+      "model": false
+    },
+    {
+      "name": "test_drum_len",
+      "expr": "cap_drive_t + pitch + cap_idle_t",
+      "unit": "mm",
+      "comment": "test rig drum: one segment and both end caps",
+      "model": false
+    },
+    {
+      "name": "test_span",
+      "expr": "test_drum_len + 2 * end_gap",
+      "unit": "mm",
+      "comment": "test rig: side plate inner face to inner face",
+      "model": false
+    },
+    {
+      "name": "head_span",
+      "expr": "drum_len + 2 * end_gap",
+      "unit": "mm",
+      "comment": "full fill head: side plate inner face to inner face",
+      "model": false
+    },
+    {
+      "name": "plate_t",
+      "expr": "22 mm",
+      "unit": "mm",
+      "comment": "side plate thickness",
+      "model": false
+    },
+    {
+      "name": "plate_w",
+      "expr": "200 mm",
+      "unit": "mm",
+      "comment": "side plate width along belt travel",
+      "model": false
+    },
+    {
+      "name": "plate_zmin",
+      "expr": "-100 mm",
+      "unit": "mm",
+      "comment": "side plate bottom edge, from the drum axis",
+      "model": false
+    },
+    {
+      "name": "plate_zmax",
+      "expr": "115 mm",
+      "unit": "mm",
+      "comment": "side plate top edge, from the drum axis; also the throat wall top",
+      "model": false
+    },
+    {
+      "name": "brg_od",
+      "expr": "1.125 in",
+      "unit": "mm",
+      "comment": "flanged 1/2 in hex bearing outside diameter",
+      "model": false
+    },
+    {
+      "name": "brg_w",
+      "expr": "0.3125 in",
+      "unit": "mm",
+      "comment": "bearing overall width including flange",
+      "model": false
+    },
+    {
+      "name": "brg_fl_d",
+      "expr": "1.25 in",
+      "unit": "mm",
+      "comment": "bearing flange diameter",
+      "model": false
+    },
+    {
+      "name": "brg_fl_t",
+      "expr": "0.0625 in",
+      "unit": "mm",
+      "comment": "bearing flange thickness",
+      "model": false
+    },
+    {
+      "name": "brg_fit",
+      "expr": "0.1 mm",
+      "unit": "mm",
+      "comment": "added to brg_od for the printed press-fit bore",
+      "model": false
+    },
+    {
+      "name": "shaft_clr_d",
+      "expr": "20 mm",
+      "unit": "mm",
+      "comment": "shaft clearance hole through the side plate",
+      "model": false
+    },
+    {
+      "name": "collar_clr",
+      "expr": "2 mm",
+      "unit": "mm",
+      "comment": "radial clearance around the shaft collar in the side plate recess",
+      "model": false
+    },
+    {
+      "name": "throat_x",
+      "expr": "42 mm",
+      "unit": "mm",
+      "comment": "throat wall inner face, either side of the drum axis",
+      "model": false
+    },
+    {
+      "name": "wall_t",
+      "expr": "6 mm",
+      "unit": "mm",
+      "comment": "throat wall thickness",
+      "model": false
+    },
+    {
+      "name": "wall_z0",
+      "expr": "72 mm",
+      "unit": "mm",
+      "comment": "throat wall bottom edge, clear of the drum",
+      "model": false
+    },
+    {
+      "name": "groove_d",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "depth of the side plate grooves that hold the throat walls",
+      "model": false
+    },
+    {
+      "name": "groove_clr",
+      "expr": "0.2 mm",
+      "unit": "mm",
+      "comment": "clearance each side of a throat wall in its groove",
+      "model": false
+    },
+    {
+      "name": "ext_x",
+      "expr": "90 mm",
+      "unit": "mm",
+      "comment": "2020 cross member centres, either side of the drum axis",
+      "model": false
+    },
+    {
+      "name": "ext_z_lo",
+      "expr": "-90 mm",
+      "unit": "mm",
+      "comment": "lower 2020 cross member centre height",
+      "model": false
+    },
+    {
+      "name": "ext_z_hi",
+      "expr": "105 mm",
+      "unit": "mm",
+      "comment": "upper 2020 cross member centre height",
+      "model": false
+    },
+    {
+      "name": "post_x",
+      "expr": "70 mm",
+      "unit": "mm",
+      "comment": "vertical 2020 post bolt holes, either side of the drum axis",
+      "model": false
+    },
+    {
+      "name": "post_z_lo",
+      "expr": "-60 mm",
+      "unit": "mm",
+      "comment": "lower post bolt height",
+      "model": false
+    },
+    {
+      "name": "post_z_hi",
+      "expr": "50 mm",
+      "unit": "mm",
+      "comment": "upper post bolt height",
+      "model": false
+    },
+    {
+      "name": "hall_d",
+      "expr": "8 mm",
+      "unit": "mm",
+      "comment": "hall sensor hole in the drive side plate, from the outer face",
+      "model": false
+    },
+    {
+      "name": "hall_wall",
+      "expr": "1.5 mm",
+      "unit": "mm",
+      "comment": "plastic left between the hall sensor and the drum",
+      "model": false
+    },
+    {
+      "name": "lip_gap",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "scraping lip edge to drum surface",
+      "model": false
+    },
+    {
+      "name": "seal_interf",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "comment": "TPU rear seal presses this far into the drum radius",
+      "model": false
+    },
+    {
+      "name": "lip_t",
+      "expr": "3 mm",
+      "unit": "mm",
+      "comment": "scraping lip and rear seal thickness",
+      "model": false
+    },
+    {
+      "name": "lip_top",
+      "expr": "94 mm",
+      "unit": "mm",
+      "comment": "scraping lip and rear seal top edge height",
+      "model": false
+    },
+    {
+      "name": "lip_screw_z",
+      "expr": "85 mm",
+      "unit": "mm",
+      "comment": "lip and seal screw height",
+      "model": false
+    },
+    {
+      "name": "lip_slot",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "lip slot travel up and down from centre",
+      "model": false
+    },
+    {
+      "name": "m3_insert_d",
+      "expr": "4 mm",
+      "unit": "mm",
+      "comment": "hole for an M3 heat-set insert",
+      "model": false
+    },
+    {
+      "name": "m3_insert_depth",
+      "expr": "5 mm",
+      "unit": "mm",
+      "comment": "M3 heat-set insert hole depth",
+      "model": false
+    },
+    {
+      "name": "span",
+      "expr": "test_span",
+      "unit": "mm",
+      "comment": "side plate inner face to inner face",
+      "model": false
+    },
+    {
+      "name": "edge_r",
+      "expr": "drum_d/2 + lip_gap",
+      "unit": "mm",
+      "comment": "radius of the bottom edge: drum plus gap",
+      "model": false
+    },
+    {
+      "name": "d7",
+      "expr": "1.7 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d8",
+      "expr": "span/2 - 15 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d9",
+      "expr": "lip_screw_z - lip_slot",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d10",
+      "expr": "2*lip_slot",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d11",
+      "expr": "1.7 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d12",
+      "expr": "span/2 - 15 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d13",
+      "expr": "lip_screw_z - lip_slot",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d14",
+      "expr": "2*lip_slot",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "LipBlank",
+      "suppressed": false,
+      "body_names": [
+        "Lip"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [
+        "throat_x - lip_t/2",
+        0.0,
+        "(lip_top + 60 mm)/2"
+      ],
+      "length": "lip_t",
+      "width": "span - 2*groove_clr",
+      "height": "lip_top - 60 mm",
+      "operation": "new_body",
+      "centred": true
+    },
+    {
+      "id": 2,
+      "name": "DrumClearance",
+      "suppressed": false,
+      "param_names": [
+        "d4",
+        "d5"
+      ],
+      "participants": [
+        "Lip"
+      ],
+      "type": "cylinder",
+      "base": [
+        0.0,
+        "-(span/2 + 1 mm)",
+        0.0
+      ],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(2*edge_r) / 2",
+      "height": "span + 2 mm",
+      "operation": "cut"
+    },
+    {
+      "id": 3,
+      "name": "SlotSketch",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "throat_x - lip_t - 1 mm"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [34.20000000003176, 73.00000000001953],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [34.20000000001267, 81.00000000001953],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [30.799999999974563, 80.99999999998316],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [30.799999999980997, 72.99999999998316],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [32.5, 81.0],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [32.5, 73.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [32.5, 77.0],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [-30.79999999998941, 73.00000000000666],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [-30.79999999999582, 81.00000000000666],
+            "fixed": false
+          },
+          {
+            "id": "p8",
+            "pos": [-34.20000000000851, 80.99999999999423],
+            "fixed": false
+          },
+          {
+            "id": "p9",
+            "pos": [-34.20000000000626, 72.99999999999423],
+            "fixed": false
+          },
+          {
+            "id": "a3.center",
+            "pos": [-32.5, 81.0],
+            "fixed": false
+          },
+          {
+            "id": "a4.center",
+            "pos": [-32.5, 73.0],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [-32.5, 77.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 8,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 12,
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 13,
+            "a": 11,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 13,
+            "b": 12,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          },
+          {
+            "id": "k7",
+            "type": "tangent",
+            "a": 5,
+            "b": 6
+          },
+          {
+            "id": "k8",
+            "type": "tangent",
+            "a": 7,
+            "b": 6
+          },
+          {
+            "id": "k9",
+            "type": "tangent",
+            "a": 5,
+            "b": 8
+          },
+          {
+            "id": "k10",
+            "type": "tangent",
+            "a": 7,
+            "b": 8
+          },
+          {
+            "id": "k11",
+            "type": "equal",
+            "a": 8,
+            "b": 6
+          },
+          {
+            "id": "k12",
+            "type": "midpoint",
+            "p": 14,
+            "l": 9
+          },
+          {
+            "id": "k13",
+            "type": "radius",
+            "c": 1,
+            "value": 1.7,
+            "param": "d7"
+          },
+          {
+            "id": "k14",
+            "type": "distance_x",
+            "p": 0,
+            "q": 5,
+            "value": 32.5,
+            "param": "d8"
+          },
+          {
+            "id": "k15",
+            "type": "distance_y",
+            "p": 0,
+            "q": 5,
+            "value": 81.0,
+            "param": "d9"
+          },
+          {
+            "id": "k16",
+            "type": "length",
+            "l": 4,
+            "value": 8.0,
+            "param": "d10"
+          },
+          {
+            "id": "k17",
+            "type": "vertical",
+            "l": 4
+          },
+          {
+            "id": "k18",
+            "type": "radius",
+            "c": 6,
+            "value": 1.7,
+            "param": "d11"
+          },
+          {
+            "id": "k19",
+            "type": "distance_x",
+            "p": 0,
+            "q": 12,
+            "value": 32.5,
+            "param": "d12"
+          },
+          {
+            "id": "k20",
+            "type": "distance_y",
+            "p": 0,
+            "q": 12,
+            "value": 81.0,
+            "param": "d13"
+          },
+          {
+            "id": "k21",
+            "type": "length",
+            "l": 9,
+            "value": 8.0,
+            "param": "d14"
+          },
+          {
+            "id": "k22",
+            "type": "vertical",
+            "l": 9
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "k": 22,
+          "l": 6,
+          "p": 10
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Slots",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "extrude",
+      "sketch": 3,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "lip_t + 2 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut"
+    }
+  ],
+  "next_id": 5,
+  "next_component_color_index": 0
+}

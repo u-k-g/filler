@@ -1,0 +1,64 @@
+{
+  "format": "solidcraft/68",
+  "name": "m5-threaded-rod",
+  "units": "mm",
+  "params": [
+    {
+      "name": "len",
+      "expr": "92 mm",
+      "unit": "mm",
+      "comment": "cut length",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Rod",
+      "suppressed": false,
+      "body_names": [
+        "M5Rod"
+      ],
+      "param_names": [
+        "d1",
+        "d2"
+      ],
+      "type": "cylinder",
+      "base": [0.0, 0.0, 0.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "(5 mm) / 2",
+      "height": "len",
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 4,
+  "next_component_color_index": 0,
+  "configs": {
+    "columns": [
+      {
+        "param": "len"
+      }
+    ],
+    "rows": [
+      {
+        "id": 2,
+        "name": "L92",
+        "cells": [
+          "92 mm"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "L282.5",
+        "cells": [
+          "282.5 mm"
+        ]
+      }
+    ],
+    "row_identities": {
+      "2": 14202312900791497521,
+      "3": 2678790080772127331
+    },
+    "active": "L92"
+  }
+}

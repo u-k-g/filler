@@ -89,12 +89,12 @@ bridges and no supports are needed. All shared numbers live in
 | Drum end cap, idle | 1 | PETG or ASA | 19.5 mm thick, closes the last pocket. Hex nut pockets hold the rod nuts so they can't turn; tighten from the drive end. |
 | Shaft collar | 2 | PA12-CF | 32 mm OD, 10 wide, hex bore. M4 heat-set insert and set screw pressing on a hex flat. One against each end cap, so the drum can't slide along the shaft. Side plates need a recess for them. |
 | Jaw coupling | 1 | hubs PA12-CF, spider TPU | Joins the gearbox shaft to the hex shaft. One hub keyed to the gearbox shaft, one hex. The TPU spider takes up small misalignment between gearbox and shaft. |
-| Rear seal | 2 | TPU | Printed in two halves, light contact on plain drum surface. |
-| Side plate, drive | 1 | PA12-CF or PC-CF | Hex bearing seat, extrusion slots, motor mount bosses, home sensor boss, sensor bracket datum (see interfaces). |
-| Side plate, idle | 1 | PA12-CF or PC-CF | Same minus motor. Inner face forms the throat end wall with ~1 mm to the drum end face. |
-| Throat front wall | 1 | PETG | Carries the scraping lip. Split at Y = 0 to fit the bed. |
-| Throat rear wall | 1 | PETG | Carries the rear seal. Split the same way. |
-| Scraping lip | 2 | PETG | Printed in two halves, slotted holes set `lip_gap`. Perlite crushes, so a stiff lip is fine. |
+| Rear seal | 2 | TPU | Same shape as the scraping lip, but its edge sits 0.5 mm inside the drum radius so it presses lightly on plain drum surface. Printed in two halves. |
+| Side plate | 2 | PA12-CF or PC-CF | One design for both sides; the far side is the same part turned 180 deg about Z. 200 x 215 x 22. Flat inner face 1 mm from the drum end, which also forms the throat end wall. Press-fit bearing bore from the outside, 36 mm recess for the shaft collar, 3 mm grooves that hold the throat walls, 4 counterbored M5 holes for the 2020 cross members, 4 counterbored M5 holes for a vertical 2020 post, 8 mm hall sensor hole 1.5 mm behind the inner face (unused on the far side). |
+| Throat wall | 2 | PETG | 6 mm thick, x = 42..48 either side of the drum axis, z = 72..115. Ends sit in the side plate grooves. Two M3 heat-set inserts for the lip or seal. The rear wall is the same part turned 180 deg. Full-length walls split at Y = 0 to fit the bed. |
+| Scraping lip | 2 | PETG | 3 mm strip on the front wall's inner face. Bottom edge is an arc at drum radius + 0.5 mm. Vertical slots (±4 mm) set `lip_gap`. Perlite crushes, so a stiff lip is fine. Printed in two halves for the full head. |
+| Hopper (test rig) | 1 | PETG | 1.5 L, 60 deg walls, 181 x 192 x 90. Skirt drops 10 mm inside the throat to locate it. The full head uses Delrin walls instead. |
+| Crank (test rig) | 1 | PETG | 90 mm arm, hex hub with an M4 set screw. Sits outboard of the drive bearing. |
 | Dump funnel | 4 | PETG | Top follows the drum radius with 2 mm clearance, outlet ~50 x 50, walls 60 deg or steeper. One per cell so a bad one reprints alone. |
 | Catch tray | 1-2 | PETG | Around the funnels, sheds to one side. |
 | Hopper corner brackets | 8 | PETG | Clamp the Delrin walls to the extrusion frame. |
@@ -159,63 +159,92 @@ These go into `docs/interfaces.md` when the belt module starts.
 
 ## Repo layout
 
+Built so far is marked with *.
+
 ```
+parameters.json             * shared numbers, imported into every part
 modules/
   fill-head/
-    fill-head.json          subassembly, links the parts below
-    drum.json               subassembly: segments, end caps, hex shaft, M5 rods, collars
-    drum-segment.json
-    drum-cap-drive.json
-    drum-cap-idle.json
-    shaft-collar.json
+    drum.json               * subassembly: 4 segments, end caps, collars, 3 M5 rods
+    drum-segment.json       *
+    drum-cap-drive.json     *
+    drum-cap-idle.json      *
+    shaft-collar.json       *
+    side-plate.json         * used on both sides
+    fill-head.json          * drum, side plates, bearings, 360 mm shaft, 4 x 285.5 mm V-slot; throat, hopper, motor and funnels still to add
+    throat-wall-*.json      full-length halves
+    scraping-lip-*.json     full-length halves
     jaw-coupling.json
-    side-plate-drive.json
-    side-plate-idle.json
-    throat-front.json
-    throat-rear.json
-    scraping-lip.json
     dump-funnel.json
     catch-tray.json
     hopper-corner.json
     motor-mount.json
-  purchased/                envelope proxies from datasheets, mounting features only
+  off-the-shelf/            everything bought; one design per part, cut lengths as configurations
+    vslot-2020.json         * OpenBuilds V-slot 20x20 profile (from their DXF); L95, L250, L340
+    hex-shaft.json          * 1/2 in steel hex; L180
+    m5-threaded-rod.json    * L92
+    hex-flange-bearing.json *
     nema23-pg10.json
-    hex-shaft.json
-    hex-flange-bearing.json
-    m5-rod.json
-    extrusion-2020.json
-    hall-sensor.json
-  test-stand/
-    test-stand.json         2020 base and posts, a tray placed by hand against a stop
-filler.json                 root assembly, links module subassemblies
+  test-rig/
+    test-rig.json           * assembly: one segment, both caps, plates, throat, hopper, crank, 2020 stand
+    throat-wall.json        * 95 mm span
+    scraping-lip.json       *
+    rear-seal.json          *
+    hopper.json             *
+    crank.json              *
+filler.json                 * root assembly of the whole machine; links fill-head.json (origin on the drum axis until the belt exists)
 ```
+
+A new cut length is a new configuration row on the off-the-shelf part
+(`config.row`), picked with `configuration` when the part is inserted.
 
 Shared numbers (`pitch`, `drum_d`, `drum_len`, ...) live in one parameter
 file imported into each part, so the segment, end caps, side plates and
 throat agree. `scripts/check.nu` can later compare each part's parameters
 against it.
 
-## CAD order
+## Test rig
 
-1. Parameter file and the purchased proxies.
-2. Drum segment. Check cavity volume with `measure` against 180 cm3.
-3. End caps, collars, coupling, drum subassembly on the hex shaft and rods.
-4. Side plates with bearing seats and the extrusion interface.
-5. Throat walls, scraping lip, rear seal.
-6. Funnels and catch tray.
-7. Hopper.
-8. Fill head assembly with a revolute drum joint. Motion study 0 to 180 deg,
-   interference check of drum against lip and funnels.
-9. Test stand.
+`modules/test-rig/test-rig.json`. One drum segment between the two end caps,
+on the real side plates, joined by four 95 mm 2020 cross members. Each side
+plate bolts to a vertical 2020 post (340 mm) standing on a 2020 foot
+(250 mm), so the drum bottom sits 180 mm above the table: room for a cup on
+a kitchen scale. The crank sits outboard of the drive bearing, clear of the
+post. Interference check: nothing overlaps except the TPU seal pressing
+0.5 mm into the drum, as designed. The drum envelope is a plain 160 mm
+cylinder and the lip sits at 80.5 mm, so the half turn clears at every
+angle.
 
-## Test before the full head
-
-Print one drum segment and a short throat with one scraping lip and turn it
-by hand over a single cell with the real mix. It answers:
+It answers:
 
 - Does gravity fill the pocket every time?
 - Dose repeatability: weigh 10 doses with the hopper full and 10 near empty.
   Sets `cav_vol`.
+
+Print list: 1 drum segment, 1 drive end cap, 1 idle end cap, 2 shaft
+collars, 2 side plates, 2 throat walls, 1 scraping lip, 1 rear seal (TPU),
+1 hopper, 1 crank.
+
+Buy list:
+
+- 1/2 in hex shaft, at least 180 mm
+- 2 flanged bearings, 1/2 in hex bore, 1.125 in OD, sealed
+- M5 threaded rod (3 x ~95 mm), nuts, washers
+- 2020 extrusion: 4 x 95 mm, 2 x 340 mm, 2 x 250 mm, M5 T-nuts, M5 x 30
+  socket head screws for the plate-to-extrusion end bolts (tap the 2020 ends
+  M5), M5 x 30 for the posts
+- M4 heat-set inserts and M4 set screws (collars, crank)
+- M3 heat-set inserts and M3 screws (lip, seal)
+- 6 x 3 mm magnet (for later, the hall sensor is not needed for the hand test)
+
+## Full head CAD, after the test
+
+1. Pocket size from the test (`cav_w`), then rebuild `drum.json`.
+2. Full-length throat walls, lip and seal, split at Y = 0.
+3. Gearbox choice, then motor mount and jaw coupling.
+4. Funnels and catch tray, once the tray height is measured.
+5. Hopper with Delrin walls and printed corners.
+6. `fill-head.json` assembly and interference check.
 
 ## Decided
 

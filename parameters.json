@@ -160,5 +160,221 @@
     "expression": "5.6 mm",
     "unit": "mm",
     "comment": "hole for an M4 heat-set insert"
+  },
+  {
+    "name": "end_gap",
+    "expression": "1 mm",
+    "unit": "mm",
+    "comment": "drum end cap face to side plate inner face"
+  },
+  {
+    "name": "test_drum_len",
+    "expression": "cap_drive_t + pitch + cap_idle_t",
+    "unit": "mm",
+    "comment": "test rig drum: one segment and both end caps"
+  },
+  {
+    "name": "test_span",
+    "expression": "test_drum_len + 2 * end_gap",
+    "unit": "mm",
+    "comment": "test rig: side plate inner face to inner face"
+  },
+  {
+    "name": "head_span",
+    "expression": "drum_len + 2 * end_gap",
+    "unit": "mm",
+    "comment": "full fill head: side plate inner face to inner face"
+  },
+  {
+    "name": "plate_t",
+    "expression": "22 mm",
+    "unit": "mm",
+    "comment": "side plate thickness"
+  },
+  {
+    "name": "plate_w",
+    "expression": "200 mm",
+    "unit": "mm",
+    "comment": "side plate width along belt travel"
+  },
+  {
+    "name": "plate_zmin",
+    "expression": "-100 mm",
+    "unit": "mm",
+    "comment": "side plate bottom edge, from the drum axis"
+  },
+  {
+    "name": "plate_zmax",
+    "expression": "115 mm",
+    "unit": "mm",
+    "comment": "side plate top edge, from the drum axis; also the throat wall top"
+  },
+  {
+    "name": "brg_od",
+    "expression": "1.125 in",
+    "unit": "mm",
+    "comment": "flanged 1/2 in hex bearing outside diameter"
+  },
+  {
+    "name": "brg_w",
+    "expression": "0.3125 in",
+    "unit": "mm",
+    "comment": "bearing overall width including flange"
+  },
+  {
+    "name": "brg_fl_d",
+    "expression": "1.25 in",
+    "unit": "mm",
+    "comment": "bearing flange diameter"
+  },
+  {
+    "name": "brg_fl_t",
+    "expression": "0.0625 in",
+    "unit": "mm",
+    "comment": "bearing flange thickness"
+  },
+  {
+    "name": "brg_fit",
+    "expression": "0.1 mm",
+    "unit": "mm",
+    "comment": "added to brg_od for the printed press-fit bore"
+  },
+  {
+    "name": "shaft_clr_d",
+    "expression": "20 mm",
+    "unit": "mm",
+    "comment": "shaft clearance hole through the side plate"
+  },
+  {
+    "name": "collar_clr",
+    "expression": "2 mm",
+    "unit": "mm",
+    "comment": "radial clearance around the shaft collar in the side plate recess"
+  },
+  {
+    "name": "throat_x",
+    "expression": "42 mm",
+    "unit": "mm",
+    "comment": "throat wall inner face, either side of the drum axis"
+  },
+  {
+    "name": "wall_t",
+    "expression": "6 mm",
+    "unit": "mm",
+    "comment": "throat wall thickness"
+  },
+  {
+    "name": "wall_z0",
+    "expression": "72 mm",
+    "unit": "mm",
+    "comment": "throat wall bottom edge, clear of the drum"
+  },
+  {
+    "name": "groove_d",
+    "expression": "3 mm",
+    "unit": "mm",
+    "comment": "depth of the side plate grooves that hold the throat walls"
+  },
+  {
+    "name": "groove_clr",
+    "expression": "0.2 mm",
+    "unit": "mm",
+    "comment": "clearance each side of a throat wall in its groove"
+  },
+  {
+    "name": "ext_x",
+    "expression": "90 mm",
+    "unit": "mm",
+    "comment": "2020 cross member centres, either side of the drum axis"
+  },
+  {
+    "name": "ext_z_lo",
+    "expression": "-90 mm",
+    "unit": "mm",
+    "comment": "lower 2020 cross member centre height"
+  },
+  {
+    "name": "ext_z_hi",
+    "expression": "105 mm",
+    "unit": "mm",
+    "comment": "upper 2020 cross member centre height"
+  },
+  {
+    "name": "post_x",
+    "expression": "70 mm",
+    "unit": "mm",
+    "comment": "vertical 2020 post bolt holes, either side of the drum axis"
+  },
+  {
+    "name": "post_z_lo",
+    "expression": "-60 mm",
+    "unit": "mm",
+    "comment": "lower post bolt height"
+  },
+  {
+    "name": "post_z_hi",
+    "expression": "50 mm",
+    "unit": "mm",
+    "comment": "upper post bolt height"
+  },
+  {
+    "name": "hall_d",
+    "expression": "8 mm",
+    "unit": "mm",
+    "comment": "hall sensor hole in the drive side plate, from the outer face"
+  },
+  {
+    "name": "hall_wall",
+    "expression": "1.5 mm",
+    "unit": "mm",
+    "comment": "plastic left between the hall sensor and the drum"
+  },
+  {
+    "name": "lip_gap",
+    "expression": "0.5 mm",
+    "unit": "mm",
+    "comment": "scraping lip edge to drum surface"
+  },
+  {
+    "name": "seal_interf",
+    "expression": "0.5 mm",
+    "unit": "mm",
+    "comment": "TPU rear seal presses this far into the drum radius"
+  },
+  {
+    "name": "lip_t",
+    "expression": "3 mm",
+    "unit": "mm",
+    "comment": "scraping lip and rear seal thickness"
+  },
+  {
+    "name": "lip_top",
+    "expression": "94 mm",
+    "unit": "mm",
+    "comment": "scraping lip and rear seal top edge height"
+  },
+  {
+    "name": "lip_screw_z",
+    "expression": "85 mm",
+    "unit": "mm",
+    "comment": "lip and seal screw height"
+  },
+  {
+    "name": "lip_slot",
+    "expression": "4 mm",
+    "unit": "mm",
+    "comment": "lip slot travel up and down from centre"
+  },
+  {
+    "name": "m3_insert_d",
+    "expression": "4 mm",
+    "unit": "mm",
+    "comment": "hole for an M3 heat-set insert"
+  },
+  {
+    "name": "m3_insert_depth",
+    "expression": "5 mm",
+    "unit": "mm",
+    "comment": "M3 heat-set insert hole depth"
   }
 ]
