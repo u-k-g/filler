@@ -880,92 +880,6 @@
       ]
     },
     {
-      "id": 36,
-      "name": "scraping-lip",
-      "suppressed": false,
-      "body_names": [
-        "Lip"
-      ],
-      "component": 34,
-      "link_faces": [
-        [
-          "F1:+z",
-          "F1:-y",
-          "F1:+x",
-          "F1:+y",
-          "F1:-x",
-          "F2:side",
-          "F4:side:a2",
-          "F4:side:l1",
-          "F4:side:a1",
-          "F4:side:l2",
-          "F4:side:a4",
-          "F4:side:l4",
-          "F4:side:a3",
-          "F4:side:l5"
-        ]
-      ],
-      "type": "import",
-      "file": "scraping-lip.json",
-      "step": "",
-      "components": [
-        {
-          "name": "scraping-lip",
-          "transform": [
-            [1.0, 0.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0, 0.0],
-            [0.0, 0.0, 1.0, 0.0],
-            [0.0, 0.0, 0.0, 1.0]
-          ],
-          "bodies": [0],
-          "items": [611]
-        }
-      ]
-    },
-    {
-      "id": 39,
-      "name": "rear-seal",
-      "suppressed": false,
-      "body_names": [
-        "Seal"
-      ],
-      "component": 37,
-      "link_faces": [
-        [
-          "F1:+z",
-          "F1:-y",
-          "F1:+x",
-          "F1:+y",
-          "F1:-x",
-          "F2:side",
-          "F4:side:a2",
-          "F4:side:l1",
-          "F4:side:a1",
-          "F4:side:l2",
-          "F4:side:a4",
-          "F4:side:l4",
-          "F4:side:a3",
-          "F4:side:l5"
-        ]
-      ],
-      "type": "import",
-      "file": "rear-seal.json",
-      "step": "",
-      "components": [
-        {
-          "name": "scraping-lip",
-          "transform": [
-            [1.0, 0.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0, 0.0],
-            [0.0, 0.0, 1.0, 0.0],
-            [0.0, 0.0, 0.0, 1.0]
-          ],
-          "bodies": [0],
-          "items": [613]
-        }
-      ]
-    },
-    {
       "id": 42,
       "name": "hopper",
       "suppressed": false,
@@ -1199,9 +1113,99 @@
           "items": [2656]
         }
       ]
+    },
+    {
+      "id": 60,
+      "name": "scraping-lip",
+      "suppressed": false,
+      "body_names": [
+        "Lip"
+      ],
+      "component": 58,
+      "link_faces": [
+        [
+          "F1:+z",
+          "F1:-y",
+          "F1:+x",
+          "F1:+y",
+          "F1:-x",
+          "F2:side",
+          "F6:side:a2",
+          "F6:side:l1",
+          "F6:side:a1",
+          "F6:side:l2",
+          "F6:side:a4",
+          "F6:side:l4",
+          "F6:side:a3",
+          "F6:side:l5"
+        ]
+      ],
+      "type": "import",
+      "file": "scraping-lip.json",
+      "step": "",
+      "components": [
+        {
+          "name": "scraping-lip",
+          "transform": [
+            [1.0, 0.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0, 0.0],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "bodies": [0],
+          "items": [569]
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "name": "rear-seal",
+      "suppressed": false,
+      "body_names": [
+        "Seal"
+      ],
+      "component": 61,
+      "link_faces": [
+        [
+          "F1:-y",
+          "F3:side:l4",
+          "F1:-z#[F1:-x,F3:side:l4]",
+          "F1:-x",
+          "F1:+z",
+          "F1:+x",
+          "F1:-z#[F1:+x,F3:side:l2]",
+          "F3:side:l2",
+          "F4:side",
+          "F1:+y",
+          "F8:side:a1",
+          "F8:side:l1",
+          "F8:side:a2",
+          "F8:side:l2",
+          "F8:side:a3",
+          "F8:side:l4",
+          "F8:side:a4",
+          "F8:side:l5"
+        ]
+      ],
+      "type": "import",
+      "file": "rear-seal.json",
+      "step": "",
+      "components": [
+        {
+          "name": "rear-seal",
+          "transform": [
+            [1.0, 0.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0, 0.0],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "bodies": [0],
+          "items": [774]
+        }
+      ]
     }
   ],
-  "next_id": 58,
+  "next_id": 64,
   "components": [
     {
       "id": 1,
@@ -1258,18 +1262,6 @@
       "parent": 0
     },
     {
-      "id": 34,
-      "identification_color_index": 9,
-      "name": "scraping-lip",
-      "parent": 0
-    },
-    {
-      "id": 37,
-      "identification_color_index": 10,
-      "name": "rear-seal",
-      "parent": 0
-    },
-    {
       "id": 40,
       "identification_color_index": 11,
       "name": "hopper",
@@ -1292,9 +1284,21 @@
       "identification_color_index": 14,
       "name": "vslot-2020 post",
       "parent": 0
+    },
+    {
+      "id": 58,
+      "identification_color_index": 15,
+      "name": "scraping-lip",
+      "parent": 0
+    },
+    {
+      "id": 61,
+      "identification_color_index": 16,
+      "name": "rear-seal",
+      "parent": 0
     }
   ],
-  "next_component_color_index": 15,
+  "next_component_color_index": 17,
   "occurrences": [
     {
       "id": 2,
@@ -1492,32 +1496,6 @@
       "grounded": false
     },
     {
-      "id": 35,
-      "component": 34,
-      "parent": 0,
-      "name": "scraping-lip:1",
-      "transform": [
-        [1.0, 0.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, 0.0, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
-      "id": 38,
-      "component": 37,
-      "parent": 0,
-      "name": "rear-seal:1",
-      "transform": [
-        [-1.0, 1.2246467991473532e-16, 0.0, 0.0],
-        [-1.2246467991473532e-16, -1.0, 0.0, 0.0],
-        [0.0, 0.0, 1.0, 0.0],
-        [0.0, 0.0, 0.0, 1.0]
-      ],
-      "grounded": false
-    },
-    {
       "id": 41,
       "component": 40,
       "parent": 0,
@@ -1646,6 +1624,32 @@
         [-142.75, 79.5, -235.5, 1.0]
       ],
       "grounded": false
+    },
+    {
+      "id": 59,
+      "component": 58,
+      "parent": 0,
+      "name": "scraping-lip:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 62,
+      "component": 61,
+      "parent": 0,
+      "name": "rear-seal:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
     }
   ],
   "links": {
@@ -1750,29 +1754,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "2d9648d153275a10758fc78c0c14939696d9a108a476c8d7ee22b20405105ace"
-    },
-    "34": {
-      "path": "scraping-lip.json",
-      "feature": 36,
-      "inherited": [
-        {
-          "material": "Default",
-          "faces": []
-        }
-      ],
-      "file_sha256": "8f58f495e1aa0e883b1f739298f5f1a1633c108b5abcd944a2a90e1cc4539551"
-    },
-    "37": {
-      "path": "rear-seal.json",
-      "feature": 39,
-      "inherited": [
-        {
-          "material": "Default",
-          "faces": []
-        }
-      ],
-      "file_sha256": "f0f8b427ab0a9e3f1f18bc8831bfbabdba72c0d29fb9ca390c3e68d77c458a55"
+      "file_sha256": "e170bf8f408f436044846a6f8b2d93de96d11257985684abcb58fd0c02fa5d3b"
     },
     "40": {
       "path": "hopper.json",
@@ -1819,6 +1801,28 @@
         }
       ],
       "file_sha256": "72c24a3ec8ca01300d6ed93fe694ab1d506bde4924acf8817f896aacba5a10e6"
+    },
+    "58": {
+      "path": "scraping-lip.json",
+      "feature": 60,
+      "inherited": [
+        {
+          "material": "Default",
+          "faces": []
+        }
+      ],
+      "file_sha256": "2b064bc3dcd89ed7d002074c1018b303dc33a71a7020ac8e069a39195cfdb5d6"
+    },
+    "61": {
+      "path": "rear-seal.json",
+      "feature": 63,
+      "inherited": [
+        {
+          "material": "Default",
+          "faces": []
+        }
+      ],
+      "file_sha256": "cae528d7e2c158dadcacacbb91cf1ae9e171c40eaa1260f415d8a7a52c4ae9a7"
     }
   },
   "linked_bodies_left_out": true,

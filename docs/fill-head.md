@@ -1,6 +1,6 @@
 # Fill head plan
 
-Scope: the hopper, throat and drum that dose 4 cells per half turn. It
+Scope: the hopper, throat and drum that dose 4 cells per drum turn. It
 assumes a row of cells is already centred under the drum. Belt, sensors and
 magazine come later and mount to interfaces defined here.
 
@@ -29,15 +29,19 @@ Side view, looking along the drum. The belt runs left to right underneath.
 - **Pocket (cavity):** a scoop-shaped hole in the drum's surface. There are 4
   in a line, one over each cell of a row. Each holds 180 cm3, a bit more than
   the 165 cm3 cell, because loose mix settles.
-- **Cycle:** pockets face up under the hopper and fill. The drum turns half a
-  turn, the pockets face down, and the mix falls out into the 4 cells. The
-  drum turns back and the pockets fill again.
-- **Scraping lip:** the edge of the throat where the full pockets leave. It
-  scrapes off whatever is heaped above each pocket, like levelling a
-  measuring cup with a knife, so every dose is the same. It is a printed
-  strip bolted on through slots, so the gap to the drum can be set by hand.
-- **Seal:** a printed TPU strip on the other edge so mix doesn't leak out
-  around the drum.
+- **Cycle:** the drum turns one way only, one full turn per row. Pockets
+  face up under the hopper and fill, turn down past the front wall, face down
+  and drop the mix into the 4 cells, then come back up past the rear wall
+  into the hopper. The drum stops with the pockets up while the belt moves.
+- **Scraping lip:** a stiff PETG strip on the front wall, the side the
+  pockets leave toward. Its edge sits 0.5 mm off the drum, set by hand
+  through slotted holes. As a full pocket turns away under it, it scrapes off
+  whatever is heaped above the pocket, like levelling a measuring cup with a
+  knife, so every dose is the same.
+- **Rear seal:** a TPU strip on the rear wall, the side the empty pockets come
+  back in from. A thin flap leans the way the drum surface moves and presses
+  0.5 mm into it, so mix can't leak out, and the edge of a returning pocket
+  slides under the flap instead of catching it.
 - **Throat:** the opening between hopper and drum. Its sides go straight down
   or widen slightly toward the drum, never narrow, so coir can't wedge and
   form an arch over the pockets. Gravity alone feeds the pockets.
@@ -69,7 +73,7 @@ Side view, looking along the drum. The belt runs left to right underneath.
 | `cap_idle_t` | 19.5 | idle end cap, `cap_drive_t + web`, because it closes the last open pocket |
 | `drum_len` | 283.5 | `cap_drive_t + 4 * pitch + cap_idle_t`, symmetric about the belt centreline |
 | `rod_r` | 40 | clamp rods at half the drum radius, 60/180/300 deg from the pocket centreline |
-| `lip_gap` | 0.5 | scraping lip to drum, set by hand through slots |
+| `lip_gap` | 0.5 | scraping lip edge to drum, set by hand through slots |
 | `funnel_clear` | 10 | funnel outlet above cell rim; must clear the overfill heap or the funnel becomes a strike |
 
 Each segment is one 9.5 mm web plus one 54 mm pocket that is open on one
@@ -89,10 +93,10 @@ bridges and no supports are needed. All shared numbers live in
 | Drum end cap, idle | 1 | PETG or ASA | 19.5 mm thick, closes the last pocket. Hex nut pockets hold the rod nuts so they can't turn; tighten from the drive end. |
 | Shaft collar | 2 | PA12-CF | 32 mm OD, 10 wide, hex bore. M4 heat-set insert and set screw pressing on a hex flat. One against each end cap, so the drum can't slide along the shaft. Side plates need a recess for them. |
 | Jaw coupling | 1 | hubs PA12-CF, spider TPU | Joins the gearbox shaft to the hex shaft. One hub keyed to the gearbox shaft, one hex. The TPU spider takes up small misalignment between gearbox and shaft. |
-| Rear seal | 2 | TPU | Same shape as the scraping lip, but its edge sits 0.5 mm inside the drum radius so it presses lightly on plain drum surface. Printed in two halves. |
 | Side plate | 2 | PA12-CF or PC-CF | One design for both sides; the far side is the same part turned 180 deg about Z. 200 x 215 x 22. Flat inner face 1 mm from the drum end, which also forms the throat end wall. Press-fit bearing bore from the outside, 36 mm recess for the shaft collar, 3 mm grooves that hold the throat walls, 4 counterbored M5 holes for the 2020 cross members, 4 counterbored M5 holes for a vertical 2020 post, 8 mm hall sensor hole 1.5 mm behind the inner face (unused on the far side). |
 | Throat wall | 2 | PETG | 6 mm thick, x = 42..48 either side of the drum axis, z = 72..115. Ends sit in the side plate grooves. Two M3 heat-set inserts for the lip or seal. The rear wall is the same part turned 180 deg. Full-length walls split at Y = 0 to fit the bed. |
-| Scraping lip | 2 | PETG | 3 mm strip on the front wall's inner face. Bottom edge is an arc at drum radius + 0.5 mm. Vertical slots (±4 mm) set `lip_gap`. Perlite crushes, so a stiff lip is fine. Printed in two halves for the full head. |
+| Scraping lip | 1 | PETG | Front wall. 3 mm strip, bottom edge an arc at drum radius + 0.5 mm, vertical slots (±4 mm) to set `lip_gap`. Perlite crushes, so a stiff lip is fine. |
+| Rear seal | 1 | TPU | Rear wall. 3 mm slotted mounting strip plus a 1.2 mm flap angled 60 deg from horizontal, leaning the way the drum surface moves, pressing 0.5 mm into the drum. Its tip rests at the pocket's rear edge when the drum is home. |
 | Hopper (test rig) | 1 | PETG | 1.5 L, 60 deg walls, 181 x 192 x 90. Skirt drops 10 mm inside the throat to locate it. The full head uses Delrin walls instead. |
 | Crank (test rig) | 1 | PETG | 90 mm arm, hex hub with an M4 set screw. Sits outboard of the drive bearing. |
 | Dump funnel | 4 | PETG | Top follows the drum radius with 2 mm clearance, outlet ~50 x 50, walls 60 deg or steeper. One per cell so a bad one reprints alone. |
@@ -123,7 +127,7 @@ metric hardware, bearings, Delrin sheet, and the hex shaft.
 - Magnet, 6 x 3 mm round, press fit. A small magnet gives a sharper home
   position than the 20 x 10 x 2 bar.
 - Delrin sheet, 2 mm, for the hopper walls, 60 deg or steeper.
-- Screws: M5 for the extrusion, M3/M4 for printed parts, with heat-set
+- Screws: M5 for the extrusion and spacers, M4 for collars and crank, M3 for lip and seal, with heat-set
   inserts where a printed part takes a screw more than once. Plain
   zinc-plated, since the mix is dry.
 
@@ -138,12 +142,14 @@ metric hardware, bearings, Delrin sheet, and the hex shaft.
 
 ## Motion
 
-- Drum reciprocates: fill position (cavities up), half turn to dump, half turn
-  back. Only the front lip ever sees a cavity opening, so the rear side seals
-  against plain drum surface.
-- Half a turn in about 1 s is 30 rpm at the drum, 300 rpm at the motor.
-- Later option, not v1: a segment with two opposed cavity rows dumps every
-  half turn in one direction. The segmented drum keeps this a reprint.
+- One direction only, one full turn per row. The top of the drum moves toward
+  the front (+X) wall. Pockets leave the hopper under the scraping lip, dump at
+  the bottom, and return under the TPU seal. The drum stops with pockets up
+  (home, checked by the hall sensor) while the belt moves to the next row.
+- One turn in about 2 s is 30 rpm at the drum, 300 rpm at the motor.
+- Later option, not v1: a segment with two opposed pocket rows dumps every
+  half turn. It needs the rod at 180 deg moved, since it sits where the second
+  pocket would go.
 
 ## Interfaces
 
@@ -173,7 +179,6 @@ modules/
     side-plate.json         * used on both sides
     fill-head.json          * drum, side plates, bearings, 360 mm shaft, 4 x 285.5 mm V-slot; throat, hopper, motor and funnels still to add
     throat-wall-*.json      full-length halves
-    scraping-lip-*.json     full-length halves
     jaw-coupling.json
     dump-funnel.json
     catch-tray.json
@@ -222,9 +227,9 @@ needs, so nothing is cut just for the rig:
 - The exception is the M5 rod: 3 x 92 mm, cut from the same stock as the
   real 282.5 mm rods (about 1.1 m total, so more than one 1 m length).
 
-Interference check: nothing overlaps except the TPU seal pressing 0.5 mm
-into the drum, as designed. The drum envelope is a plain 160 mm cylinder and
-the lip sits at 80.5 mm, so the half turn clears at every angle.
+Interference check: nothing overlaps except the TPU seal flap pressing
+0.5 mm into the drum, as designed. The drum envelope is a plain 160 mm
+cylinder and the scraping lip sits at 80.5 mm, so a full turn clears.
 
 It answers:
 
@@ -252,7 +257,7 @@ Buy list:
 ## Full head CAD, after the test
 
 1. Pocket size from the test (`cav_w`), then rebuild `drum.json`.
-2. Full-length throat walls, lip and seal, split at Y = 0.
+2. Full-length throat walls, scraping lip and seal, split at Y = 0.
 3. Gearbox choice, then motor mount and jaw coupling.
 4. Funnels and catch tray, once the tray height is measured.
 5. Hopper with Delrin walls and printed corners.
@@ -262,7 +267,7 @@ Buy list:
 
 - **Print volume 256 x 256 x 256 mm.**
   - Fits in one piece: drum segments (160 x 63.5), end caps, funnels, scraping
-    lip halves, motor mount.
+    motor mount.
   - Split at Y = 0 with a bolted joint: throat front and rear walls (~285 mm),
     catch tray.
   - Side plates must stay under 250 x 250. They carry only a hex bearing, the throat ends and the funnel mounts. The hopper sits on
@@ -274,7 +279,7 @@ Buy list:
   - Dry mix doesn't cling, so the pocket empties by gravity. The 5 deg draft
     stays because it costs nothing.
   - Dry coir is dusty. Both bearings are sealed.
-  - Coir fibres can drag in the lip gap. Keep the lip edge square and the
+  - Coir fibres can drag in the wall gaps. Keep the wall edges square and the
     gap at 0.5 mm.
   - Wear is not designed for. Nothing is sized as a wear part.
   - Dose depends on how packed the coir is, which depends on how full the

@@ -333,19 +333,31 @@
     "name": "lip_gap",
     "expression": "0.5 mm",
     "unit": "mm",
-    "comment": "scraping lip edge to drum surface"
+    "comment": "scraping lip edge to drum surface, set by hand through slots"
+  },
+  {
+    "name": "m5_insert_d",
+    "expression": "6.4 mm",
+    "unit": "mm",
+    "comment": "hole for an M5 heat-set insert"
+  },
+  {
+    "name": "m5_insert_depth",
+    "expression": "10 mm",
+    "unit": "mm",
+    "comment": "M5 heat-set insert hole depth"
   },
   {
     "name": "seal_interf",
     "expression": "0.5 mm",
     "unit": "mm",
-    "comment": "TPU rear seal presses this far into the drum radius"
+    "comment": "TPU rear seal flap presses this far into the drum radius"
   },
   {
     "name": "lip_t",
     "expression": "3 mm",
     "unit": "mm",
-    "comment": "scraping lip and rear seal thickness"
+    "comment": "scraping lip and rear seal mounting strip thickness"
   },
   {
     "name": "lip_top",
@@ -363,7 +375,7 @@
     "name": "lip_slot",
     "expression": "4 mm",
     "unit": "mm",
-    "comment": "lip slot travel up and down from centre"
+    "comment": "lip and seal slot travel up and down from centre"
   },
   {
     "name": "m3_insert_d",
@@ -376,17 +388,5 @@
     "expression": "5 mm",
     "unit": "mm",
     "comment": "M3 heat-set insert hole depth"
-  },
-  {
-    "name": "m5_insert_d",
-    "expression": "6.4 mm",
-    "unit": "mm",
-    "comment": "hole for an M5 heat-set insert"
-  },
-  {
-    "name": "m5_insert_depth",
-    "expression": "10 mm",
-    "unit": "mm",
-    "comment": "M5 heat-set insert hole depth"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "format": "solidcraft/68",
+  "format": "solidcraft/75",
   "name": "throat-wall",
   "units": "mm",
   "params": [
@@ -392,21 +392,35 @@
       "name": "lip_gap",
       "expr": "0.5 mm",
       "unit": "mm",
-      "comment": "scraping lip edge to drum surface",
+      "comment": "scraping lip edge to drum surface, set by hand through slots",
+      "model": false
+    },
+    {
+      "name": "m5_insert_d",
+      "expr": "6.4 mm",
+      "unit": "mm",
+      "comment": "hole for an M5 heat-set insert",
+      "model": false
+    },
+    {
+      "name": "m5_insert_depth",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "M5 heat-set insert hole depth",
       "model": false
     },
     {
       "name": "seal_interf",
       "expr": "0.5 mm",
       "unit": "mm",
-      "comment": "TPU rear seal presses this far into the drum radius",
+      "comment": "TPU rear seal flap presses this far into the drum radius",
       "model": false
     },
     {
       "name": "lip_t",
       "expr": "3 mm",
       "unit": "mm",
-      "comment": "scraping lip and rear seal thickness",
+      "comment": "scraping lip and rear seal mounting strip thickness",
       "model": false
     },
     {
@@ -427,7 +441,7 @@
       "name": "lip_slot",
       "expr": "4 mm",
       "unit": "mm",
-      "comment": "lip slot travel up and down from centre",
+      "comment": "lip and seal slot travel up and down from centre",
       "model": false
     },
     {

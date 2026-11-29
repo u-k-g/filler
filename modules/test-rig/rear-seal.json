@@ -1,6 +1,6 @@
 {
-  "format": "solidcraft/68",
-  "name": "scraping-lip",
+  "format": "solidcraft/75",
+  "name": "rear-seal",
   "units": "mm",
   "params": [
     {
@@ -392,21 +392,35 @@
       "name": "lip_gap",
       "expr": "0.5 mm",
       "unit": "mm",
-      "comment": "scraping lip edge to drum surface",
+      "comment": "scraping lip edge to drum surface, set by hand through slots",
+      "model": false
+    },
+    {
+      "name": "m5_insert_d",
+      "expr": "6.4 mm",
+      "unit": "mm",
+      "comment": "hole for an M5 heat-set insert",
+      "model": false
+    },
+    {
+      "name": "m5_insert_depth",
+      "expr": "10 mm",
+      "unit": "mm",
+      "comment": "M5 heat-set insert hole depth",
       "model": false
     },
     {
       "name": "seal_interf",
       "expr": "0.5 mm",
       "unit": "mm",
-      "comment": "TPU rear seal presses this far into the drum radius",
+      "comment": "TPU rear seal flap presses this far into the drum radius",
       "model": false
     },
     {
       "name": "lip_t",
       "expr": "3 mm",
       "unit": "mm",
-      "comment": "scraping lip and rear seal thickness",
+      "comment": "scraping lip and rear seal mounting strip thickness",
       "model": false
     },
     {
@@ -427,7 +441,7 @@
       "name": "lip_slot",
       "expr": "4 mm",
       "unit": "mm",
-      "comment": "lip slot travel up and down from centre",
+      "comment": "lip and seal slot travel up and down from centre",
       "model": false
     },
     {
@@ -452,56 +466,49 @@
       "model": false
     },
     {
-      "name": "edge_r",
-      "expr": "drum_d/2 - seal_interf",
-      "unit": "mm",
-      "comment": "radius of the bottom edge: presses into the drum by seal_interf (TPU)",
-      "model": false
-    },
-    {
-      "name": "d7",
-      "expr": "1.7 mm",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d8",
-      "expr": "span/2 - 15 mm",
-      "unit": "mm",
-      "model": true
-    },
-    {
       "name": "d9",
-      "expr": "lip_screw_z - lip_slot",
+      "expr": "1.7 mm",
       "unit": "mm",
       "model": true
     },
     {
       "name": "d10",
-      "expr": "2*lip_slot",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d11",
-      "expr": "1.7 mm",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d12",
       "expr": "span/2 - 15 mm",
       "unit": "mm",
       "model": true
     },
     {
+      "name": "d11",
+      "expr": "lip_screw_z",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d12",
+      "expr": "2*lip_slot",
+      "unit": "mm",
+      "model": true
+    },
+    {
       "name": "d13",
-      "expr": "lip_screw_z - lip_slot",
+      "expr": "1.7 mm",
       "unit": "mm",
       "model": true
     },
     {
       "name": "d14",
+      "expr": "span/2 - 15 mm",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d15",
+      "expr": "lip_screw_z",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d16",
       "expr": "2*lip_slot",
       "unit": "mm",
       "model": true
@@ -510,7 +517,7 @@
   "features": [
     {
       "id": 1,
-      "name": "LipBlank",
+      "name": "MountStrip",
       "suppressed": false,
       "body_names": [
         "Seal"
@@ -522,23 +529,129 @@
       ],
       "type": "box",
       "corner": [
-        "throat_x - lip_t/2",
+        "-(throat_x - lip_t/2)",
         0.0,
-        "(lip_top + 60 mm)/2"
+        "(lip_top + 76 mm)/2"
       ],
       "length": "lip_t",
       "width": "span - 2*groove_clr",
-      "height": "lip_top - 60 mm",
+      "height": "lip_top - 76 mm",
       "operation": "new_body",
       "centred": true
     },
     {
       "id": 2,
-      "name": "DrumClearance",
+      "name": "FlapSketch",
       "suppressed": false,
       "param_names": [
-        "d4",
+        "d4"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-(span/2 - groove_clr)"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [-41.92, -78.2],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [-40.88, -78.8],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [-34.88, -68.408],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [-35.92, -67.808],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 4
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Flap",
+      "suppressed": false,
+      "param_names": [
         "d5"
+      ],
+      "type": "extrude",
+      "sketch": 2,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "span - 2*groove_clr",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Seal"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "DrumContact",
+      "suppressed": false,
+      "param_names": [
+        "d6",
+        "d7"
       ],
       "participants": [
         "Seal"
@@ -550,16 +663,16 @@
         0.0
       ],
       "axis": [0.0, 1.0, 0.0],
-      "radius": "(2*edge_r) / 2",
+      "radius": "(drum_d - 2*seal_interf) / 2",
       "height": "span + 2 mm",
       "operation": "cut"
     },
     {
-      "id": 3,
+      "id": 7,
       "name": "SlotSketch",
       "suppressed": false,
       "param_names": [
-        "d6"
+        "d8"
       ],
       "type": "sketch",
       "plane": {
@@ -568,7 +681,7 @@
           "type": "origin",
           "name": "YZ"
         },
-        "distance": "throat_x - lip_t - 1 mm"
+        "distance": "-(throat_x + 1 mm)"
       },
       "sketch": {
         "points": [
@@ -579,72 +692,72 @@
           },
           {
             "id": "p1",
-            "pos": [34.20000000003176, 73.00000000001953],
+            "pos": [34.2, 81.0],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [34.20000000001267, 81.00000000001953],
+            "pos": [34.2, 89.0],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [30.799999999974563, 80.99999999998316],
+            "pos": [30.8, 89.0],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [30.799999999980997, 72.99999999998316],
+            "pos": [30.8, 81.0],
             "fixed": false
           },
           {
             "id": "a1.center",
-            "pos": [32.5, 81.0],
+            "pos": [32.5, 89.0],
             "fixed": false
           },
           {
             "id": "a2.center",
-            "pos": [32.5, 73.0],
+            "pos": [32.5, 81.0],
             "fixed": false
           },
           {
             "id": "p5",
-            "pos": [32.5, 77.0],
+            "pos": [32.5, 85.0],
             "fixed": false
           },
           {
             "id": "p6",
-            "pos": [-30.79999999998941, 73.00000000000666],
+            "pos": [-30.8, 81.0],
             "fixed": false
           },
           {
             "id": "p7",
-            "pos": [-30.79999999999582, 81.00000000000666],
+            "pos": [-30.8, 89.0],
             "fixed": false
           },
           {
             "id": "p8",
-            "pos": [-34.20000000000851, 80.99999999999423],
+            "pos": [-34.2, 89.0],
             "fixed": false
           },
           {
             "id": "p9",
-            "pos": [-34.20000000000626, 72.99999999999423],
+            "pos": [-34.2, 81.0],
             "fixed": false
           },
           {
             "id": "a3.center",
-            "pos": [-32.5, 81.0],
+            "pos": [-32.5, 89.0],
             "fixed": false
           },
           {
             "id": "a4.center",
-            "pos": [-32.5, 73.0],
+            "pos": [-32.5, 81.0],
             "fixed": false
           },
           {
             "id": "p10",
-            "pos": [-32.5, 77.0],
+            "pos": [-32.5, 85.0],
             "fixed": false
           }
         ],
@@ -802,30 +915,30 @@
             "type": "radius",
             "c": 1,
             "value": 1.7,
-            "param": "d7"
+            "param": "d9"
           },
           {
             "id": "k14",
             "type": "distance_x",
             "p": 0,
-            "q": 5,
+            "q": 7,
             "value": 32.5,
-            "param": "d8"
+            "param": "d10"
           },
           {
             "id": "k15",
             "type": "distance_y",
             "p": 0,
-            "q": 5,
-            "value": 81.0,
-            "param": "d9"
+            "q": 7,
+            "value": 85.0,
+            "param": "d11"
           },
           {
             "id": "k16",
             "type": "length",
             "l": 4,
             "value": 8.0,
-            "param": "d10"
+            "param": "d12"
           },
           {
             "id": "k17",
@@ -837,30 +950,30 @@
             "type": "radius",
             "c": 6,
             "value": 1.7,
-            "param": "d11"
+            "param": "d13"
           },
           {
             "id": "k19",
             "type": "distance_x",
             "p": 0,
-            "q": 12,
+            "q": 14,
             "value": 32.5,
-            "param": "d12"
+            "param": "d14"
           },
           {
             "id": "k20",
             "type": "distance_y",
             "p": 0,
-            "q": 12,
-            "value": 81.0,
-            "param": "d13"
+            "q": 14,
+            "value": 85.0,
+            "param": "d15"
           },
           {
             "id": "k21",
             "type": "length",
             "l": 9,
             "value": 8.0,
-            "param": "d14"
+            "param": "d16"
           },
           {
             "id": "k22",
@@ -877,14 +990,14 @@
       }
     },
     {
-      "id": 4,
+      "id": 8,
       "name": "Slots",
       "suppressed": false,
       "param_names": [
-        "d15"
+        "d17"
       ],
       "type": "extrude",
-      "sketch": 3,
+      "sketch": 7,
       "profiles": {
         "type": "all"
       },
@@ -896,6 +1009,6 @@
       "operation": "cut"
     }
   ],
-  "next_id": 5,
+  "next_id": 9,
   "next_component_color_index": 0
 }
