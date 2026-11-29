@@ -1,5 +1,5 @@
 {
-  "format": "solidcraft/68",
+  "format": "solidcraft/75",
   "name": "hex-shaft",
   "units": "mm",
   "params": [
@@ -12,7 +12,7 @@
     },
     {
       "name": "len",
-      "expr": "180 mm",
+      "expr": "360 mm",
       "unit": "mm",
       "comment": "cut length",
       "model": false
@@ -29,6 +29,7 @@
       "id": 1,
       "name": "HexSketch",
       "suppressed": false,
+      "least_face_piece_order": true,
       "type": "sketch",
       "plane": {
         "type": "origin",
@@ -262,6 +263,7 @@
       "param_names": [
         "d2"
       ],
+      "least_face_piece_order": true,
       "type": "extrude",
       "sketch": 1,
       "profiles": {
@@ -285,13 +287,6 @@
     ],
     "rows": [
       {
-        "id": 3,
-        "name": "L180",
-        "cells": [
-          "180 mm"
-        ]
-      },
-      {
         "id": 4,
         "name": "L360",
         "cells": [
@@ -300,9 +295,8 @@
       }
     ],
     "row_identities": {
-      "3": 5138986343474247901,
       "4": 18266891010933604565
     },
-    "active": "L180"
+    "active": "L360"
   }
 }

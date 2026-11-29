@@ -376,5 +376,17 @@
     "expression": "5 mm",
     "unit": "mm",
     "comment": "M3 heat-set insert hole depth"
+  },
+  {
+    "name": "m5_insert_d",
+    "expression": "6.4 mm",
+    "unit": "mm",
+    "comment": "hole for an M5 heat-set insert"
+  },
+  {
+    "name": "m5_insert_depth",
+    "expression": "10 mm",
+    "unit": "mm",
+    "comment": "M5 heat-set insert hole depth"
   }
 ]

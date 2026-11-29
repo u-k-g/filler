@@ -1,11 +1,11 @@
 {
-  "format": "solidcraft/68",
+  "format": "solidcraft/75",
   "name": "vslot-2020",
   "units": "mm",
   "params": [
     {
       "name": "len",
-      "expr": "95 mm",
+      "expr": "285.5 mm",
       "unit": "mm",
       "comment": "cut length",
       "model": false
@@ -16,6 +16,7 @@
       "id": 1,
       "name": "ProfileSketch",
       "suppressed": false,
+      "least_face_piece_order": true,
       "type": "sketch",
       "plane": {
         "type": "origin",
@@ -901,6 +902,7 @@
       "param_names": [
         "d1"
       ],
+      "least_face_piece_order": true,
       "type": "extrude",
       "sketch": 1,
       "profiles": {
@@ -1016,6 +1018,7 @@
         "F2:side:l40|F2:side:l41",
         "F2:side:l56|F2:side:l57"
       ],
+      "least_face_piece_order": true,
       "type": "fillet",
       "edges": [
         [10.0, 10.0, 47.5],
@@ -1037,27 +1040,6 @@
     ],
     "rows": [
       {
-        "id": 4,
-        "name": "L95",
-        "cells": [
-          "95 mm"
-        ]
-      },
-      {
-        "id": 5,
-        "name": "L250",
-        "cells": [
-          "250 mm"
-        ]
-      },
-      {
-        "id": 6,
-        "name": "L340",
-        "cells": [
-          "340 mm"
-        ]
-      },
-      {
         "id": 7,
         "name": "L285.5",
         "cells": [
@@ -1066,11 +1048,8 @@
       }
     ],
     "row_identities": {
-      "4": 238071612499749907,
-      "5": 7131209467539888911,
-      "6": 9816136812140256131,
       "7": 265393643368029709
     },
-    "active": "L95"
+    "active": "L285.5"
   }
 }

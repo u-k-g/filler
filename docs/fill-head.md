@@ -180,13 +180,14 @@ modules/
     hopper-corner.json
     motor-mount.json
   off-the-shelf/            everything bought; one design per part, cut lengths as configurations
-    vslot-2020.json         * OpenBuilds V-slot 20x20 profile (from their DXF); L95, L250, L340
-    hex-shaft.json          * 1/2 in steel hex; L180
-    m5-threaded-rod.json    * L92
+    vslot-2020.json         * OpenBuilds V-slot 20x20 profile (from their DXF); L285.5
+    hex-shaft.json          * 1/2 in steel hex; L360
+    m5-threaded-rod.json    * L92 (test rig), L282.5
     hex-flange-bearing.json *
     nema23-pg10.json
   test-rig/
     test-rig.json           * assembly: one segment, both caps, plates, throat, hopper, crank, 2020 stand
+    cross-spacer.json       * printed stand-in for the 95 mm cross members, M5 heat-set inserts both ends
     throat-wall.json        * 95 mm span
     scraping-lip.json       *
     rear-seal.json          *
@@ -206,14 +207,24 @@ against it.
 ## Test rig
 
 `modules/test-rig/test-rig.json`. One drum segment between the two end caps,
-on the real side plates, joined by four 95 mm 2020 cross members. Each side
-plate bolts to a vertical 2020 post (340 mm) standing on a 2020 foot
-(250 mm), so the drum bottom sits 180 mm above the table: room for a cup on
-a kitchen scale. The crank sits outboard of the drive bearing, clear of the
-post. Interference check: nothing overlaps except the TPU seal pressing
-0.5 mm into the drum, as designed. The drum envelope is a plain 160 mm
-cylinder and the lip sits at 80.5 mm, so the half turn clears at every
-angle.
+on the real side plates. Bought parts use only lengths the real machine
+needs, so nothing is cut just for the rig:
+
+- The plates are tied by four printed cross spacers (20 x 20 x 95, M5
+  heat-set inserts at both ends), since a 95 mm extrusion would be a
+  test-only cut.
+- Each side plate bolts to a vertical 2020 V-slot post on a 2020 foot, both
+  285.5 mm, the same length as the fill head's cross members. Post tops sit
+  60 mm above the drum axis; the drum bottom is 165 mm above the table, room
+  for a cup on a kitchen scale.
+- The shaft is the real 360 mm one; it sticks out 180 mm past the far
+  bearing.
+- The exception is the M5 rod: 3 x 92 mm, cut from the same stock as the
+  real 282.5 mm rods (about 1.1 m total, so more than one 1 m length).
+
+Interference check: nothing overlaps except the TPU seal pressing 0.5 mm
+into the drum, as designed. The drum envelope is a plain 160 mm cylinder and
+the lip sits at 80.5 mm, so the half turn clears at every angle.
 
 It answers:
 
@@ -223,16 +234,17 @@ It answers:
 
 Print list: 1 drum segment, 1 drive end cap, 1 idle end cap, 2 shaft
 collars, 2 side plates, 2 throat walls, 1 scraping lip, 1 rear seal (TPU),
-1 hopper, 1 crank.
+1 hopper, 1 crank, 4 cross spacers.
 
 Buy list:
 
-- 1/2 in hex shaft, at least 180 mm
+- 1/2 in hex shaft, 360 mm (the real fill head shaft)
 - 2 flanged bearings, 1/2 in hex bore, 1.125 in OD, sealed
-- M5 threaded rod (3 x ~95 mm), nuts, washers
-- 2020 extrusion: 4 x 95 mm, 2 x 340 mm, 2 x 250 mm, M5 T-nuts, M5 x 30
-  socket head screws for the plate-to-extrusion end bolts (tap the 2020 ends
-  M5), M5 x 30 for the posts
+- M5 threaded rod (3 x 92 mm for the rig, 3 x 282.5 mm later), nuts, washers
+- 2020 V-slot: 4 x 285.5 mm (2 posts, 2 feet; later the fill head cross
+  members), M5 T-nuts and screws, corner brackets or access holes for the
+  post-to-foot joints
+- M5 heat-set inserts (cross spacers)
 - M4 heat-set inserts and M4 set screws (collars, crank)
 - M3 heat-set inserts and M3 screws (lip, seal)
 - 6 x 3 mm magnet (for later, the hall sensor is not needed for the hand test)
