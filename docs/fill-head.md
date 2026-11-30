@@ -144,9 +144,9 @@ Drill 3.4 mm holes to match the inserts when fitting the panels.
 | M3 x 14 set screw, cup point | 1 | Hex coupling hub |
 | M3 x 12 set screw, cup point | 1 | Keyed coupling hub |
 
-Not decided: the controller that sends step pulses (any microcontroller
-with a step/dir output). Tools: M5 tap, soldering iron for the inserts,
-feeler gauge for the lip gap.
+Controller and wiring (Raspberry Pi Pico 2 H, screw-terminal breakout, WAGO
+221 buses, buttons) are in `docs/electronics.md`. Tools: M5 tap, soldering iron
+for the inserts, feeler gauge for the lip gap.
 
 Checks on arrival:
 
