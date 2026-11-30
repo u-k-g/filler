@@ -441,7 +441,7 @@
       "name": "gb_flange",
       "expr": "57 mm",
       "unit": "mm",
-      "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)",
+      "comment": "gearbox flange square (StepperOnline 23HS22-2904S-MG10 datasheet)",
       "model": false
     },
     {
@@ -460,9 +460,9 @@
     },
     {
       "name": "gb_pilot_d",
-      "expr": "40 mm",
+      "expr": "38.1 mm",
       "unit": "mm",
-      "comment": "gearbox centring boss diameter",
+      "comment": "gearbox centring boss diameter (MG23-G10)",
       "model": false
     },
     {
@@ -474,9 +474,9 @@
     },
     {
       "name": "gb_len",
-      "expr": "54 mm",
+      "expr": "55.5 mm",
       "unit": "mm",
-      "comment": "gearbox length including flange",
+      "comment": "gearbox length including flange (MG23-G10)",
       "model": false
     },
     {
@@ -495,9 +495,9 @@
     },
     {
       "name": "motor_len",
-      "expr": "55 mm",
+      "expr": "54.5 mm",
       "unit": "mm",
-      "comment": "NEMA23 motor body length",
+      "comment": "NEMA23 motor body length (23HS22-2904S)",
       "model": false
     },
     {
@@ -682,32 +682,50 @@
         "points": [
           {
             "id": "origin",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": true
           },
           {
             "id": "p1",
-            "pos": [-26.6, -26.6],
+            "pos": [
+              -26.6,
+              -26.6
+            ],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [26.6, -26.6],
+            "pos": [
+              26.6,
+              -26.6
+            ],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [26.6, 26.6],
+            "pos": [
+              26.6,
+              26.6
+            ],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [-26.6, 26.6],
+            "pos": [
+              -26.6,
+              26.6
+            ],
             "fixed": false
           },
           {
             "id": "p5",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": false
           }
         ],
@@ -830,32 +848,50 @@
         "points": [
           {
             "id": "origin",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": true
           },
           {
             "id": "p1",
-            "pos": [-41.6, -30.6],
+            "pos": [
+              -41.6,
+              -30.6
+            ],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [41.6, -30.6],
+            "pos": [
+              41.6,
+              -30.6
+            ],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [41.6, 30.6],
+            "pos": [
+              41.6,
+              30.6
+            ],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [-41.6, 30.6],
+            "pos": [
+              -41.6,
+              30.6
+            ],
             "fixed": false
           },
           {
             "id": "p5",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": false
           }
         ],
@@ -1050,32 +1086,50 @@
         "points": [
           {
             "id": "origin",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": true
           },
           {
             "id": "p1",
-            "pos": [-25.0, -25.0],
+            "pos": [
+              -25.0,
+              -25.0
+            ],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [25.0, -25.0],
+            "pos": [
+              25.0,
+              -25.0
+            ],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [25.0, 25.0],
+            "pos": [
+              25.0,
+              25.0
+            ],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [-25.0, 25.0],
+            "pos": [
+              -25.0,
+              25.0
+            ],
             "fixed": false
           },
           {
             "id": "p5",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": false
           }
         ],
@@ -1198,32 +1252,50 @@
         "points": [
           {
             "id": "origin",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": true
           },
           {
             "id": "p1",
-            "pos": [-40.0, -29.0],
+            "pos": [
+              -40.0,
+              -29.0
+            ],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [40.0, -29.0],
+            "pos": [
+              40.0,
+              -29.0
+            ],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [40.0, 29.0],
+            "pos": [
+              40.0,
+              29.0
+            ],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [-40.0, 29.0],
+            "pos": [
+              -40.0,
+              29.0
+            ],
             "fixed": false
           },
           {
             "id": "p5",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": false
           }
         ],
@@ -1367,7 +1439,11 @@
         "-50 mm",
         0.0
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(2*funnel_top_r) / 2",
       "height": "100 mm",
       "operation": "cut"
@@ -1389,7 +1465,11 @@
         0.0,
         "-(drum_d/2) - 3 mm"
       ],
-      "axis": [0.0, 0.0, 1.0],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
       "radius": "(5.5 mm) / 2",
       "height": "10 mm",
       "operation": "cut"
@@ -1411,7 +1491,11 @@
         0.0,
         "-(drum_d/2) - 3 mm"
       ],
-      "axis": [0.0, 0.0, 1.0],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
       "radius": "(5.5 mm) / 2",
       "height": "10 mm",
       "operation": "cut"
@@ -1429,47 +1513,74 @@
         "points": [
           {
             "id": "origin",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": true
           },
           {
             "id": "l1.start",
-            "pos": [42.5, -70.12667110308317],
+            "pos": [
+              42.5,
+              -70.12667110308317
+            ],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [42.5, -71.5],
+            "pos": [
+              42.5,
+              -71.5
+            ],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [45.96466033813368, -71.5],
+            "pos": [
+              45.96466033813368,
+              -71.5
+            ],
             "fixed": false
           },
           {
             "id": "a1.center",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": false
           },
           {
             "id": "a1.end",
-            "pos": [38.06573262134856, 76.0],
+            "pos": [
+              38.06573262134856,
+              76.0
+            ],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [37.3496987939662, 76.0],
+            "pos": [
+              37.3496987939662,
+              76.0
+            ],
             "fixed": false
           },
           {
             "id": "l4.end",
-            "pos": [37.3496987939662, 73.0],
+            "pos": [
+              37.3496987939662,
+              73.0
+            ],
             "fixed": false
           },
           {
             "id": "a2.center",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": false
           }
         ],

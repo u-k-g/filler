@@ -120,7 +120,7 @@ Drill 3.4 mm holes to match the inserts when fitting the panels.
 
 | Item | Qty | Use |
 | --- | --- | --- |
-| StepperOnline 23HS22-2804S-HG10 (NEMA23, 10:1 planetary, 14 mm keyed shaft) | 1 | Drum drive |
+| StepperOnline 23HS22-2904S-MG10 (NEMA23, 10:1 MG planetary, 14 mm keyed shaft) | 1 | Drum drive |
 | Stepper driver, DM542T or similar | 1 | Drives the motor |
 | Power supply, 36 V, 5 A or more | 1 | Motor |
 | Hall sensor, A3144 (TO-92) + 10 kΩ pull-up | 1 | Drum home, glued into the drive side plate |
@@ -153,7 +153,7 @@ Checks on arrival:
 - Gearbox flange thickness (modelled 8 mm) sets the M5 x 16 length.
 - Bearing inner ring diameter must be at least `hub_d` (18 mm), or the
   end-cap ring rubs the bearing seal.
-- The gearbox is rated 6 Nm output.
+- The gearbox is rated 10 Nm output.
 
 ## Motion
 

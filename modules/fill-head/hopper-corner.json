@@ -441,7 +441,7 @@
       "name": "gb_flange",
       "expr": "57 mm",
       "unit": "mm",
-      "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)",
+      "comment": "gearbox flange square (StepperOnline 23HS22-2904S-MG10 datasheet)",
       "model": false
     },
     {
@@ -460,9 +460,9 @@
     },
     {
       "name": "gb_pilot_d",
-      "expr": "40 mm",
+      "expr": "38.1 mm",
       "unit": "mm",
-      "comment": "gearbox centring boss diameter",
+      "comment": "gearbox centring boss diameter (MG23-G10)",
       "model": false
     },
     {
@@ -474,9 +474,9 @@
     },
     {
       "name": "gb_len",
-      "expr": "54 mm",
+      "expr": "55.5 mm",
       "unit": "mm",
-      "comment": "gearbox length including flange",
+      "comment": "gearbox length including flange (MG23-G10)",
       "model": false
     },
     {
@@ -495,9 +495,9 @@
     },
     {
       "name": "motor_len",
-      "expr": "55 mm",
+      "expr": "54.5 mm",
       "unit": "mm",
-      "comment": "NEMA23 motor body length",
+      "comment": "NEMA23 motor body length (23HS22-2904S)",
       "model": false
     },
     {
@@ -627,37 +627,58 @@
         "points": [
           {
             "id": "origin",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": true
           },
           {
             "id": "l1.start",
-            "pos": [-20.0, -6.0],
+            "pos": [
+              -20.0,
+              -6.0
+            ],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [6.0, -6.0],
+            "pos": [
+              6.0,
+              -6.0
+            ],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [6.0, 20.0],
+            "pos": [
+              6.0,
+              20.0
+            ],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [0.0, 20.0],
+            "pos": [
+              0.0,
+              20.0
+            ],
             "fixed": false
           },
           {
             "id": "l4.end",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": false
           },
           {
             "id": "l5.end",
-            "pos": [-20.0, 0.0],
+            "pos": [
+              -20.0,
+              0.0
+            ],
             "fixed": false
           }
         ],
@@ -759,8 +780,16 @@
         "HopperCorner"
       ],
       "type": "cylinder",
-      "base": [-0.5, 10.0, -60.0],
-      "axis": [1.0, 0.0, 0.0],
+      "base": [
+        -0.5,
+        10.0,
+        -60.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
       "radius": "(m3_insert_d) / 2",
       "height": "5.5 mm",
       "operation": "cut"
@@ -777,8 +806,16 @@
         "HopperCorner"
       ],
       "type": "cylinder",
-      "base": [-0.5, 10.0, 0.0],
-      "axis": [1.0, 0.0, 0.0],
+      "base": [
+        -0.5,
+        10.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
       "radius": "(m3_insert_d) / 2",
       "height": "5.5 mm",
       "operation": "cut"
@@ -795,8 +832,16 @@
         "HopperCorner"
       ],
       "type": "cylinder",
-      "base": [-0.5, 10.0, 60.0],
-      "axis": [1.0, 0.0, 0.0],
+      "base": [
+        -0.5,
+        10.0,
+        60.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
       "radius": "(m3_insert_d) / 2",
       "height": "5.5 mm",
       "operation": "cut"
@@ -813,8 +858,16 @@
         "HopperCorner"
       ],
       "type": "cylinder",
-      "base": [-11.0, 0.5, -60.0],
-      "axis": [0.0, -1.0, 0.0],
+      "base": [
+        -11.0,
+        0.5,
+        -60.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
       "radius": "(m3_insert_d) / 2",
       "height": "5.5 mm",
       "operation": "cut"
@@ -831,8 +884,16 @@
         "HopperCorner"
       ],
       "type": "cylinder",
-      "base": [-11.0, 0.5, 0.0],
-      "axis": [0.0, -1.0, 0.0],
+      "base": [
+        -11.0,
+        0.5,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
       "radius": "(m3_insert_d) / 2",
       "height": "5.5 mm",
       "operation": "cut"
@@ -849,8 +910,16 @@
         "HopperCorner"
       ],
       "type": "cylinder",
-      "base": [-11.0, 0.5, 60.0],
-      "axis": [0.0, -1.0, 0.0],
+      "base": [
+        -11.0,
+        0.5,
+        60.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
       "radius": "(m3_insert_d) / 2",
       "height": "5.5 mm",
       "operation": "cut"

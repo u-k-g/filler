@@ -441,7 +441,7 @@
       "name": "gb_flange",
       "expr": "57 mm",
       "unit": "mm",
-      "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)",
+      "comment": "gearbox flange square (StepperOnline 23HS22-2904S-MG10 datasheet)",
       "model": false
     },
     {
@@ -460,9 +460,9 @@
     },
     {
       "name": "gb_pilot_d",
-      "expr": "40 mm",
+      "expr": "38.1 mm",
       "unit": "mm",
-      "comment": "gearbox centring boss diameter",
+      "comment": "gearbox centring boss diameter (MG23-G10)",
       "model": false
     },
     {
@@ -474,9 +474,9 @@
     },
     {
       "name": "gb_len",
-      "expr": "54 mm",
+      "expr": "55.5 mm",
       "unit": "mm",
-      "comment": "gearbox length including flange",
+      "comment": "gearbox length including flange (MG23-G10)",
       "model": false
     },
     {
@@ -495,9 +495,9 @@
     },
     {
       "name": "motor_len",
-      "expr": "55 mm",
+      "expr": "54.5 mm",
       "unit": "mm",
-      "comment": "NEMA23 motor body length",
+      "comment": "NEMA23 motor body length (23HS22-2904S)",
       "model": false
     },
     {
@@ -758,7 +758,11 @@
         "gb_face_y - 1 mm",
         0.0
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(gb_pilot_d + 0.4 mm) / 2",
       "height": "mm_t + 2 mm",
       "operation": "cut"
@@ -780,7 +784,11 @@
         "gb_face_y - 1 mm",
         "gb_hole_sq/2"
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(m5_insert_d) / 2",
       "height": "m5_insert_depth + 1 mm",
       "operation": "cut"
@@ -794,11 +802,21 @@
         "d21"
       ],
       "type": "pattern",
-      "features": [7],
+      "features": [
+        7
+      ],
       "pattern": {
         "type": "circular",
-        "origin": [0.0, 0.0, 0.0],
-        "axis": [0.0, 1.0, 0.0],
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
         "count": "4",
         "angle": "360 deg"
       }
@@ -820,7 +838,11 @@
         "gb_face_y - 1 mm",
         "mm_leg_off"
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(5.5 mm) / 2",
       "height": "plate_out_y - gb_face_y + 2 mm",
       "operation": "cut"
@@ -842,7 +864,11 @@
         "gb_face_y - 1 mm",
         "mm_leg_off"
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(9.5 mm) / 2",
       "height": "5.5 mm + 1 mm",
       "operation": "cut"
@@ -856,11 +882,22 @@
         "d27"
       ],
       "type": "pattern",
-      "features": [9, 10],
+      "features": [
+        9,
+        10
+      ],
       "pattern": {
         "type": "circular",
-        "origin": [0.0, 0.0, 0.0],
-        "axis": [0.0, 1.0, 0.0],
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
         "count": "4",
         "angle": "360 deg"
       }

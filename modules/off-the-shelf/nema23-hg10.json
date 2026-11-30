@@ -441,7 +441,7 @@
       "name": "gb_flange",
       "expr": "57 mm",
       "unit": "mm",
-      "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)",
+      "comment": "gearbox flange square (StepperOnline 23HS22-2904S-MG10 datasheet)",
       "model": false
     },
     {
@@ -460,9 +460,9 @@
     },
     {
       "name": "gb_pilot_d",
-      "expr": "40 mm",
+      "expr": "38.1 mm",
       "unit": "mm",
-      "comment": "gearbox centring boss diameter",
+      "comment": "gearbox centring boss diameter (MG23-G10)",
       "model": false
     },
     {
@@ -474,9 +474,9 @@
     },
     {
       "name": "gb_len",
-      "expr": "54 mm",
+      "expr": "55.5 mm",
       "unit": "mm",
-      "comment": "gearbox length including flange",
+      "comment": "gearbox length including flange (MG23-G10)",
       "model": false
     },
     {
@@ -495,9 +495,9 @@
     },
     {
       "name": "motor_len",
-      "expr": "55 mm",
+      "expr": "54.5 mm",
       "unit": "mm",
-      "comment": "NEMA23 motor body length",
+      "comment": "NEMA23 motor body length (23HS22-2904S)",
       "model": false
     },
     {
@@ -648,7 +648,11 @@
         "-gb_len",
         0.0
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(gb_flange) / 2",
       "height": "gb_len - gb_flange_t",
       "operation": "join"
@@ -689,8 +693,16 @@
         "Gearmotor"
       ],
       "type": "cylinder",
-      "base": [0.0, 0.0, 0.0],
-      "axis": [0.0, 1.0, 0.0],
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(gb_pilot_d) / 2",
       "height": "gb_pilot_h",
       "operation": "join"
@@ -712,7 +724,11 @@
         "gb_pilot_h",
         0.0
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(gb_shaft_d) / 2",
       "height": "gb_shaft_l",
       "operation": "join"
@@ -758,7 +774,11 @@
         "-gb_flange_t - 1 mm",
         "gb_hole_sq/2"
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(5.2 mm) / 2",
       "height": "gb_flange_t + 2 mm",
       "operation": "cut"
@@ -780,7 +800,11 @@
         "-gb_flange_t - 1 mm",
         "gb_hole_sq/2"
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(5.2 mm) / 2",
       "height": "gb_flange_t + 2 mm",
       "operation": "cut"
@@ -802,7 +826,11 @@
         "-gb_flange_t - 1 mm",
         "-gb_hole_sq/2"
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(5.2 mm) / 2",
       "height": "gb_flange_t + 2 mm",
       "operation": "cut"
@@ -824,7 +852,11 @@
         "-gb_flange_t - 1 mm",
         "-gb_hole_sq/2"
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(5.2 mm) / 2",
       "height": "gb_flange_t + 2 mm",
       "operation": "cut"

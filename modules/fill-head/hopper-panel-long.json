@@ -441,7 +441,7 @@
       "name": "gb_flange",
       "expr": "57 mm",
       "unit": "mm",
-      "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)",
+      "comment": "gearbox flange square (StepperOnline 23HS22-2904S-MG10 datasheet)",
       "model": false
     },
     {
@@ -460,9 +460,9 @@
     },
     {
       "name": "gb_pilot_d",
-      "expr": "40 mm",
+      "expr": "38.1 mm",
       "unit": "mm",
-      "comment": "gearbox centring boss diameter",
+      "comment": "gearbox centring boss diameter (MG23-G10)",
       "model": false
     },
     {
@@ -474,9 +474,9 @@
     },
     {
       "name": "gb_len",
-      "expr": "54 mm",
+      "expr": "55.5 mm",
       "unit": "mm",
-      "comment": "gearbox length including flange",
+      "comment": "gearbox length including flange (MG23-G10)",
       "model": false
     },
     {
@@ -495,9 +495,9 @@
     },
     {
       "name": "motor_len",
-      "expr": "55 mm",
+      "expr": "54.5 mm",
       "unit": "mm",
-      "comment": "NEMA23 motor body length",
+      "comment": "NEMA23 motor body length (23HS22-2904S)",
       "model": false
     },
     {
@@ -627,27 +627,42 @@
         "points": [
           {
             "id": "origin",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": true
           },
           {
             "id": "l1.start",
-            "pos": [42.0, -115.0],
+            "pos": [
+              42.0,
+              -115.0
+            ],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [44.3094, -115.0],
+            "pos": [
+              44.3094,
+              -115.0
+            ],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [157.4701, -311.0],
+            "pos": [
+              157.4701,
+              -311.0
+            ],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [155.1607, -311.0],
+            "pos": [
+              155.1607,
+              -311.0
+            ],
             "fixed": false
           }
         ],

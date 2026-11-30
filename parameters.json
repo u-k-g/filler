@@ -375,7 +375,7 @@
     "name": "gb_flange",
     "expression": "57 mm",
     "unit": "mm",
-    "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)"
+    "comment": "gearbox flange square (StepperOnline 23HS22-2904S-MG10 datasheet)"
   },
   {
     "name": "gb_flange_t",
@@ -391,9 +391,9 @@
   },
   {
     "name": "gb_pilot_d",
-    "expression": "40 mm",
+    "expression": "38.1 mm",
     "unit": "mm",
-    "comment": "gearbox centring boss diameter"
+    "comment": "gearbox centring boss diameter (MG23-G10)"
   },
   {
     "name": "gb_pilot_h",
@@ -403,9 +403,9 @@
   },
   {
     "name": "gb_len",
-    "expression": "54 mm",
+    "expression": "55.5 mm",
     "unit": "mm",
-    "comment": "gearbox length including flange"
+    "comment": "gearbox length including flange (MG23-G10)"
   },
   {
     "name": "gb_shaft_d",
@@ -421,9 +421,9 @@
   },
   {
     "name": "motor_len",
-    "expression": "55 mm",
+    "expression": "54.5 mm",
     "unit": "mm",
-    "comment": "NEMA23 motor body length"
+    "comment": "NEMA23 motor body length (23HS22-2904S)"
   },
   {
     "name": "cpl_d",

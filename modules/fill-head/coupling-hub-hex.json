@@ -441,7 +441,7 @@
       "name": "gb_flange",
       "expr": "57 mm",
       "unit": "mm",
-      "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)",
+      "comment": "gearbox flange square (StepperOnline 23HS22-2904S-MG10 datasheet)",
       "model": false
     },
     {
@@ -460,9 +460,9 @@
     },
     {
       "name": "gb_pilot_d",
-      "expr": "40 mm",
+      "expr": "38.1 mm",
       "unit": "mm",
-      "comment": "gearbox centring boss diameter",
+      "comment": "gearbox centring boss diameter (MG23-G10)",
       "model": false
     },
     {
@@ -474,9 +474,9 @@
     },
     {
       "name": "gb_len",
-      "expr": "54 mm",
+      "expr": "55.5 mm",
       "unit": "mm",
-      "comment": "gearbox length including flange",
+      "comment": "gearbox length including flange (MG23-G10)",
       "model": false
     },
     {
@@ -495,9 +495,9 @@
     },
     {
       "name": "motor_len",
-      "expr": "55 mm",
+      "expr": "54.5 mm",
       "unit": "mm",
-      "comment": "NEMA23 motor body length",
+      "comment": "NEMA23 motor body length (23HS22-2904S)",
       "model": false
     },
     {
@@ -625,8 +625,16 @@
         "d2"
       ],
       "type": "cylinder",
-      "base": [0.0, 0.0, 0.0],
-      "axis": [0.0, 1.0, 0.0],
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(cpl_d) / 2",
       "height": "cpl_base",
       "operation": "new_body"
@@ -651,27 +659,42 @@
         "points": [
           {
             "id": "origin",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": true
           },
           {
             "id": "l1.start",
-            "pos": [9.5372, -3.0071],
+            "pos": [
+              9.5372,
+              -3.0071
+            ],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [18.5975, -5.8638],
+            "pos": [
+              18.5975,
+              -5.8638
+            ],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [18.5975, 5.8638],
+            "pos": [
+              18.5975,
+              5.8638
+            ],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [9.5372, 3.0071],
+            "pos": [
+              9.5372,
+              3.0071
+            ],
             "fixed": false
           }
         ],
@@ -746,11 +769,21 @@
         "d6"
       ],
       "type": "pattern",
-      "features": [3],
+      "features": [
+        3
+      ],
       "pattern": {
         "type": "circular",
-        "origin": [0.0, 0.0, 0.0],
-        "axis": [0.0, 1.0, 0.0],
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
         "count": "3",
         "angle": "360 deg"
       }
@@ -775,47 +808,74 @@
         "points": [
           {
             "id": "origin",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": true
           },
           {
             "id": "p1",
-            "pos": [3.738342993003477, 6.475000000000579],
+            "pos": [
+              3.738342993003477,
+              6.475000000000579
+            ],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [-3.7383429930034935, 6.475000000000575],
+            "pos": [
+              -3.7383429930034935,
+              6.475000000000575
+            ],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [-7.476685986006817, -4.958855547250201e-13],
+            "pos": [
+              -7.476685986006817,
+              -4.958855547250201e-13
+            ],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [-3.738342993003085, -6.475000000001198],
+            "pos": [
+              -3.738342993003085,
+              -6.475000000001198
+            ],
             "fixed": false
           },
           {
             "id": "p5",
-            "pos": [3.7383429930035406, -6.475000000000936],
+            "pos": [
+              3.7383429930035406,
+              -6.475000000000936
+            ],
             "fixed": false
           },
           {
             "id": "p6",
-            "pos": [7.476685986006821, -1.4329403721621343e-13],
+            "pos": [
+              7.476685986006821,
+              -1.4329403721621343e-13
+            ],
             "fixed": false
           },
           {
             "id": "c1.center",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": false
           },
           {
             "id": "c2.center",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": false
           }
         ],
@@ -1025,7 +1085,11 @@
         "cpl_base/2",
         0.0
       ],
-      "axis": [0.0, 0.0, 1.0],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
       "radius": "(m3_insert_d) / 2",
       "height": "cpl_d/2 + 1 mm",
       "operation": "cut"

@@ -441,7 +441,7 @@
       "name": "gb_flange",
       "expr": "57 mm",
       "unit": "mm",
-      "comment": "gearbox flange square (StepperOnline 23HS22-2804S-HG10 datasheet)",
+      "comment": "gearbox flange square (StepperOnline 23HS22-2904S-MG10 datasheet)",
       "model": false
     },
     {
@@ -460,9 +460,9 @@
     },
     {
       "name": "gb_pilot_d",
-      "expr": "40 mm",
+      "expr": "38.1 mm",
       "unit": "mm",
-      "comment": "gearbox centring boss diameter",
+      "comment": "gearbox centring boss diameter (MG23-G10)",
       "model": false
     },
     {
@@ -474,9 +474,9 @@
     },
     {
       "name": "gb_len",
-      "expr": "54 mm",
+      "expr": "55.5 mm",
       "unit": "mm",
-      "comment": "gearbox length including flange",
+      "comment": "gearbox length including flange (MG23-G10)",
       "model": false
     },
     {
@@ -495,9 +495,9 @@
     },
     {
       "name": "motor_len",
-      "expr": "55 mm",
+      "expr": "54.5 mm",
       "unit": "mm",
-      "comment": "NEMA23 motor body length",
+      "comment": "NEMA23 motor body length (23HS22-2904S)",
       "model": false
     },
     {
@@ -624,7 +624,11 @@
         "-(cpl_gap - 1 mm)/2",
         0.0
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(18.4 mm) / 2",
       "height": "cpl_gap - 1 mm",
       "operation": "new_body"
@@ -649,27 +653,42 @@
         "points": [
           {
             "id": "origin",
-            "pos": [0.0, 0.0],
+            "pos": [
+              0.0,
+              0.0
+            ],
             "fixed": true
           },
           {
             "id": "l1.start",
-            "pos": [8.0607, 2.6971],
+            "pos": [
+              8.0607,
+              2.6971
+            ],
             "fixed": false
           },
           {
             "id": "l1.end",
-            "pos": [18.4924, 6.1873],
+            "pos": [
+              18.4924,
+              6.1873
+            ],
             "fixed": false
           },
           {
             "id": "l2.end",
-            "pos": [14.6046, 12.9211],
+            "pos": [
+              14.6046,
+              12.9211
+            ],
             "fixed": false
           },
           {
             "id": "l3.end",
-            "pos": [6.3661, 5.6323],
+            "pos": [
+              6.3661,
+              5.6323
+            ],
             "fixed": false
           }
         ],
@@ -744,11 +763,21 @@
         "d6"
       ],
       "type": "pattern",
-      "features": [3],
+      "features": [
+        3
+      ],
       "pattern": {
         "type": "circular",
-        "origin": [0.0, 0.0, 0.0],
-        "axis": [0.0, 1.0, 0.0],
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
         "count": "6",
         "angle": "360 deg"
       }
@@ -770,7 +799,11 @@
         "-(cpl_gap + 1 mm)/2",
         0.0
       ],
-      "axis": [0.0, 1.0, 0.0],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
       "radius": "(10 mm) / 2",
       "height": "cpl_gap + 1 mm",
       "operation": "cut"
