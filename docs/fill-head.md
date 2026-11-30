@@ -104,7 +104,7 @@ Interference check: nothing overlaps except the TPU seal flap pressing
 | Coupling hub, hex | 1 | PA12-CF | 40 mm, 3 jaws. Hex bore on the drum shaft, M3 set screw on a flat. Holds the shaft endwise against the gearbox. |
 | Coupling hub, keyed | 1 | PA12-CF | 40 mm, 3 jaws. 14 mm bore with 5 mm keyway on the gearbox shaft, M3 set screw on the key. |
 | Coupling spider | 1 | TPU | 6 arms between the jaws; takes up small misalignment. |
-| Dump funnel | 4 | PETG | One per cell. Top follows the drum 2 mm off, 50 x 50 outlet 30 mm below the drum, walls 72 deg. Two tabs bolt to the lower cross members with T-nuts. |
+| Dump funnel | 4 | PETG | One per cell. Integrated 3 mm curved front shroud wraps 2 mm off the drum all the way up to the scraping lip/throat wall so mix stays in the pockets until the drop. 50 x 50 outlet 30 mm below the drum, walls 72 deg. Two tabs bolt to the lower cross members with T-nuts. |
 | Hopper corner | 4 | PETG | 196 mm angle along each sloped corner, 6 M3 inserts. Same part at all 4 corners. |
 
 ### Cut from sheet

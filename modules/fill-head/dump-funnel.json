@@ -1415,8 +1415,152 @@
       "radius": "(5.5 mm) / 2",
       "height": "10 mm",
       "operation": "cut"
+    },
+    {
+      "id": 12,
+      "name": "ShroudProfile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XZ"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [42.5, -70.12667110308317],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [42.5, -71.5],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [45.96466033813368, -71.5],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.end",
+            "pos": [38.06573262134856, 76.0],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [37.3496987939662, 76.0],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [37.3496987939662, 73.0],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 4,
+            "a": 3,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 8,
+            "a": 1,
+            "b": 7,
+            "construction": false,
+            "reversed": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "coincident",
+            "p": 0,
+            "q": 4
+          },
+          {
+            "id": "k2",
+            "type": "coincident",
+            "p": 0,
+            "q": 8
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 2,
+          "l": 4
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "FrontShroud",
+      "suppressed": false,
+      "param_names": [
+        "d25"
+      ],
+      "type": "extrude",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "60 mm",
+        "convention": "total_distance",
+        "direction": "symmetric"
+      },
+      "operation": "join"
     }
   ],
-  "next_id": 12,
+  "next_id": 14,
   "next_component_color_index": 0
 }

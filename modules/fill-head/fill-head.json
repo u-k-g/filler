@@ -1527,9 +1527,7 @@
       "link_faces": [
         [
           "F3:side:l4",
-          "F3:side:l1",
           "F3:start",
-          "F4:+z",
           "F4:+y",
           "F4:-z",
           "F4:+x",
@@ -1541,13 +1539,24 @@
           "F5:+y",
           "F8:side:l1",
           "F8:side:l4",
-          "F3:side:l3",
-          "F3:side:l2",
           "F8:side:l2",
           "F8:side:l3",
           "F9:side",
           "F10:side",
-          "F11:side"
+          "F11:side",
+          "F3:side:l1",
+          "F4:+z",
+          "F3:side:l3",
+          "F3:side:l2",
+          "F13:side:l3#[F13:top,F3:side:l3,F4:+y]",
+          "F13:side:a1",
+          "F13:side:l3#[F13:bottom,F3:side:l1,F4:-y]",
+          "F13:side:l4#[F13:bottom,F3:side:l1]",
+          "F13:side:l1",
+          "F13:bottom",
+          "F13:side:l2",
+          "F13:top",
+          "F13:side:l4#[F13:top,F3:side:l3]"
         ]
       ],
       "type": "import",
@@ -1563,7 +1572,7 @@
             [0.0, 0.0, 0.0, 1.0]
           ],
           "bodies": [0],
-          "items": [1055]
+          "items": [1499]
         }
       ]
     },
@@ -3132,7 +3141,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "5da99f4266933935420cebc4de75869c4372b3bbf79dbbcd90aef04ed5524af4"
+      "file_sha256": "000be027c1cdea74889c955023363a2ec3fc839bf68b7fbdacdd5e17b1df9db8"
     },
     "4": {
       "path": "side-plate.json",
@@ -3279,7 +3288,7 @@
           "faces": []
         }
       ],
-      "file_sha256": "386a342dec93bb9d3ac53365d1c593b5205d3f99227dcb47534b83c85ba33484"
+      "file_sha256": "76ba03c0ce728aa93a53d79b79584f2204a84b0a8322e8e74b67707e9b62b120"
     },
     "52": {
       "path": "hopper-panel-long.json",
